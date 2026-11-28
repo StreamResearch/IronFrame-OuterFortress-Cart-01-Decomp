@@ -60,3 +60,5 @@ ehthumbs.db
 !Dev/docs/findings/**
 !Dev/docs/stages/
 !Dev/docs/stages/**
+.mypy_cache/
+.ruff_cache/
