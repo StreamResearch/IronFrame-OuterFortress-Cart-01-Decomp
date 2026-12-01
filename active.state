@@ -8,7 +8,7 @@
   "ecosystemTier": "ResearchTrack",
   "appArchetype": "LAB",
   "version": "0.4.0",
-  "activeMilestone": "0.4.0",
+  "activeMilestone": "0.4.1",
   "goalMajorVersion": "1.0.0",
   "stateChangedDate": "2026-11-23",
   "lastVersionDate": "2026-11-23",
@@ -16,9 +16,9 @@
   "supersededBy": null,
   "tasklistDetailLevel": 3,
   "openTaskCount": 2,
-  "completedTaskCount": 12,
+  "completedTaskCount": 14,
   "projectLead": "Stream",
-  "openReportCount": 2,
+  "openReportCount": 1,
   "isPublicRepo": true,
   "requireHumanReviewBeforePush": true,
   "discordPost": {
@@ -39,5 +39,7 @@
     "isTessaSynced": true
   },
   "notes": "v0.4.0 (D4b Execution Parity & Format Decoders) adds clean-room C11 NesBus (650 frames / 5 scenes, $0100-$01FF hardware stack masked) achieving mismatchedFrames=0 against Mesen 2.1.1 plus read-only reCart.Core.dll InterpreterOracle witness (650f, 649 transitions, bootWram=f1e8ba9e) and 8/8 D4_CleanSource C checkpoints, 4 Bank 1..4 & BANK_06 decoders with unresolvedFieldCount=0, 4 clean-room Dev/docs/specifications/*.md spokes, 25/25 offline unittest (-W error), 17/17 full (11/11 synthetic) verify_track_d5, 26/26 0-warn 0-tell C11 + 10/10 D4a, 8/8 D5 CRC32=25ba3d04, and 55-entry strict v0.4.0 .decomp. Retaining requireHumanReviewBeforePush=true.",
-  "updatedAtUtc": "2026-11-28T20:21:00.000Z"
+  "updatedAtUtc": "2026-12-01T05:03:37.000Z",
+  "projectRole": "research",
+  "projectCluster": "Research Tracks"
 }

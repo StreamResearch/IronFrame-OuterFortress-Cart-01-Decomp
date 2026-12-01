@@ -109,11 +109,11 @@ All verification CLIs support `--data-dir`, `--out-dir`, `--log-dir`, and `--off
 ## Documentation
 
 - [Documentation Site](https://streamresearch.github.io/IronFrame-OuterFortress-Cart-01-Decomp/) — Published GitHub Pages manuals and reference views
-- [Features](FEATURES.md) — Current capabilities and module status
-- [Roadmap](ROADMAP.md) — Active goals and upcoming milestones through `v1.0.0`
+- [Features](Dev/docs/FEATURES.md) — Current capabilities and module status
+- [Roadmap](Dev/docs/ROADMAP.md) — Active goals and upcoming milestones through `v1.0.0`
 - [Changelog](CHANGELOG.md) — Version history
-- [Contributing](CONTRIBUTING.md) — Clean-room contribution guidelines and PR checklist
-- [Security Policy](SECURITY.md) — Vulnerability reporting and asset isolation rules
+- [Contributing](.github/CONTRIBUTING.md) — Clean-room contribution guidelines and PR checklist
+- [Security Policy](.github/SECURITY.md) — Vulnerability reporting and asset isolation rules
 - [Architecture](Dev/docs/ARCHITECTURE.md) — `iNES Mapper 2 / UNROM` bank topology, `26` cohesive modules, `NesBus` runtime, and decoder layout
 - [Specifications](Dev/docs/SPECIFICATIONS.md) — C11 types, 6502 memory map, Bank `1..4` & `BANK_06` format spokes, and verification schemas
 - [Findings](Dev/docs/FINDINGS.md) — Bus-conflict LUT analysis, audio sequencer recovery, timing lockstep, and 6502 assembly match
@@ -121,7 +121,7 @@ All verification CLIs support `--data-dir`, `--out-dir`, `--log-dir`, and `--off
 
 ## License & Legal
 
-Distributed under the **MIT License** ([LICENSE](LICENSE)) for all clean-room Python tooling, JSON schemas, C headers, and documentation in this repository. See [SECURITY.md](SECURITY.md) for clean-room boundaries and private vulnerability reporting.
+Distributed under the **MIT License** ([LICENSE](LICENSE)) for all clean-room Python tooling, JSON schemas, C headers, and documentation in this repository. See [SECURITY.md](.github/SECURITY.md) for clean-room boundaries and private vulnerability reporting.
 
 **No Copyrighted Assets:** This repository contains zero retail ROM images, extracted game graphics, audio data, or proprietary binaries. Any local verification against cartridge media requires a legally obtained North American `NES-ME-USA` image supplied by the user inside the gitignored `Corpus/` directory.
 
