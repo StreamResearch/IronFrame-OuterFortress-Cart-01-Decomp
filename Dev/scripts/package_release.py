@@ -25,7 +25,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import export_decomp_bundle as edb  # noqa: E402
 import nes_cli_common as ncc  # noqa: E402
 
-_ROOT_WHITELIST = ("README.md", "FEATURES.md", "ROADMAP.md", "CHANGELOG.md", "SECURITY.md", "CONTRIBUTING.md", "LICENSE", ".gitignore", ".gitattributes", "active.state")
+_ROOT_WHITELIST = ("README.md", "CHANGELOG.md", "LICENSE", ".gitignore", ".gitattributes", "active.state")
 _EXCLUDED_DEV_DIRS = frozenset({"__pycache__", ".pytest_cache", ".git", "corpus", "archive", "data", "logs"})
 _EXCLUDED_DOCS_SUBDIRS = frozenset({"plans", "reports", "tests", "archive"})
 _FORBIDDEN_NAME_TOKENS = ("harvest", "moon", "play" + "station", "kings" + "field", "metal" + "gear", "super" + "battleship", "quarter" + "back")

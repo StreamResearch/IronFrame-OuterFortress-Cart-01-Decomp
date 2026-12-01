@@ -23,7 +23,7 @@ This runbook covers clean-room ROM placement, local `Corpus/` isolation, offline
 
 ### 2.1 Offline Unit Tests & Synthetic Checks (No ROM Required)
 
-Run all `25` offline `unittest` tests (`test_nes_unpack_and_asm.py`, `test_decomp_cleanroom_and_release.py`, `test_scripts_cli_and_schemas.py`, `test_tiers_and_coalesce.py`, `test_d4b_and_decoders.py`, backed by `tests/synthetic_d4_fixtures.py`):
+Run all `27` offline `unittest` tests (`test_nes_unpack_and_asm.py`, `test_decomp_cleanroom_and_release.py`, `test_scripts_cli_and_schemas.py`, `test_tiers_and_coalesce.py`, `test_d4b_and_decoders.py`, backed by `tests/synthetic_d4_fixtures.py`):
 
 ```powershell
 python -B -W error -m unittest discover -s Dev/scripts/tests -v
@@ -120,7 +120,7 @@ clangd --tweaks=-SwapBinaryOperands --compile-commands-dir=Corpus/readable --che
 
 ### 2.9 Portable `.decomp` Export & Release Staging ([export_decomp_bundle.py](../scripts/export_decomp_bundle.py), [package_release.py](../scripts/package_release.py))
 
-Builds and strictly validates `v0.4.0` `IronFrame-OuterFortress-Cart-01.decomp` (`55` entries, `347,247` bytes, including `d4_build_report.json`, `d4b_lockstep_report.json`, decoder scripts, and the `5` `Dev/schemas/d4_rewrites/*.json` shards while excluding `d4_harness/` and `tests/`) from [decomp_recipe.json](../schemas/decomp_recipe.json) or stages a full 10-invariant clean-room release mirror (`Latest/`, `SHA256SUMS.txt`, wrapped source ZIP, optional `.7z`):
+Builds and strictly validates `v0.4.1` `IronFrame-OuterFortress-Cart-01.decomp` (`55` entries, including `d4_build_report.json`, `d4b_lockstep_report.json`, decoder scripts, and the `5` `Dev/schemas/d4_rewrites/*.json` shards while excluding `d4_harness/` and `tests/`) from [decomp_recipe.json](../schemas/decomp_recipe.json) or stages a full 10-invariant clean-room release mirror (`Latest/`, `SHA256SUMS.txt`, wrapped source ZIP, optional `.7z`):
 
 ```powershell
 python -B Dev/scripts/export_decomp_bundle.py --verify-cleanroom --strict --log-dir Dev/logs
@@ -136,7 +136,7 @@ python -B Dev/scripts/package_release.py --out-dir ./release_stage --log-dir Dev
 Every archive under `Archive/` must exclude `Corpus/`, `.git/`, `Dev/data/`, `Dev/logs/`, and `Archive/` itself so copyrighted ROM extracts and local configs never enter `.7z` snapshots:
 
 ```powershell
-7z a -t7z -mx=9 "Archive\IronFrame-OuterFortress-Cart-01-Decomp-v0.4.0-src.7z" ".\*" "-xr!Corpus" "-xr!Corpus\*" "-xr!.git" "-xr!.git\*" "-xr!Archive" "-xr!Archive\*" "-xr!Dev\data" "-xr!Dev\logs"
+7z a -t7z -mx=9 "Archive\IronFrame-OuterFortress-Cart-01-Decomp-v0.4.1-src.7z" ".\*" "-xr!Corpus" "-xr!Corpus\*" "-xr!.git" "-xr!.git\*" "-xr!Archive" "-xr!Archive\*" "-xr!Dev\data" "-xr!Dev\logs"
 ```
 
 ### 3.2 Downstream Recompilation Target (`reCart`)

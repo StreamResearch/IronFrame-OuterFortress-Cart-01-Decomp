@@ -5,10 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.1] - 2026-12-01
 
 ### Fixed
-- **Dynamic `reCart` Discovery & Clean-Root Release Packager (`Dev/scripts/d4b_oracle_bridges.py`, `Dev/scripts/package_release.py`):** Updated `resolve_recart_dir()` to probe `Builds/Latest/app`, highest `Builds/v*/app`, and `_SharedLibs/reCart`, and updated `package_release.py` to resolve `Dev/docs/FEATURES.md` under the 4-file clean outer root standard while keeping all scripts `<= 250` SLOC (`26/26` unit tests passing).
+- **GitHub Pages Clean-Root Paths & Artifact Propagation (`.github/workflows/pages.yml`):** Updated `overview_srcs`, `extra_manuals`, `NAV_LABELS`, `TOP_NAV_ITEMS`, and `out_rel()` to read `Dev/docs/{FEATURES,ROADMAP}.md` and emit `.github/{CONTRIBUTING,SECURITY}.md` at site root (`CONTRIBUTING.html` / `SECURITY.html`) so `upload-pages-artifact` does not exclude `.github/`, excluded internal governance files (`CHARTER.md`, `DESIGN.md`) from the public Pages build, and added a 5-second metadata propagation pause before `deploy-pages@v4`.
+- **Broken Repo-Relative Documentation Links & Test Counts (`Dev/AGENTS.md`, `Dev/docs/{CHARTER,DESIGN,FEATURES,OPERATIONS}.md`, `.github/CONTRIBUTING.md`, `README.md`):** Repaired relative links shifted during outer-root slimming and aligned offline `unittest` documentation counts (`27/27`).
+- **Dynamic `reCart` Discovery & Clean-Root Release Packager (`Dev/scripts/d4b_oracle_bridges.py`, `Dev/scripts/package_release.py`):** Updated `resolve_recart_dir()` to probe `Builds/Latest/app`, highest `Builds/v*/app`, and `_SharedLibs/reCart`, slimmed `_ROOT_WHITELIST` and resolved `Dev/docs/FEATURES.md` in `package_release.py`, and added a tracked Markdown link-integrity regression test (`Dev/scripts/tests/test_scripts_cli_and_schemas.py`).
+- **Refreshed `v0.4.1` `.decomp` Bundle & Clean-Room Archive (`IronFrame-OuterFortress-Cart-01.decomp`):** Re-exported the strict `55`-entry `v0.4.1` `.decomp` bundle and refreshed version lockstep across `active.state`, `Dev/research.manifest.json`, and `Dev/schemas/decomp_recipe.json`.
 
 ## [0.4.0] - 2026-11-23
 

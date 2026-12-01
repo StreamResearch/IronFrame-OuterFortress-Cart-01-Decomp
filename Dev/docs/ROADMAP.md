@@ -1,6 +1,6 @@
 # Roadmap
 
-Current baseline: **v0.4.0 (Beta — Execution Lockstep & Format Decoders)** | Active target: **v1.0.0** | See [CHANGELOG.md](../../CHANGELOG.md) for release notes.
+Current baseline: **v0.4.1 (Beta — Execution Lockstep, Format Decoders & Clean-Root Polish)** | Active target: **v1.0.0** | See [CHANGELOG.md](../../CHANGELOG.md) for release notes.
 
 ## Vision
 
@@ -25,6 +25,7 @@ flowchart LR
 
 ## Completed Milestones
 
+- [x] **v0.4.1 Clean-Root Pages Alignment, Link Hygiene & `reCart` Auto-Discovery (`2026-12-01`):** Aligned `.github/workflows/pages.yml` (`Dev/docs/{FEATURES,ROADMAP}.md`, `.github/{CONTRIBUTING,SECURITY}.md` -> site-root `CONTRIBUTING.html`/`SECURITY.html`) with clean-root docs, healed broken repository-relative links across `Dev/AGENTS.md` and manuals, added dynamic `reCart` build discovery (`Builds/Latest/app`, `Builds/v*/app`, `_SharedLibs/reCart`) and clean-root `FEATURES.md` staging in `package_release.py`, and expanded offline `unittest` coverage to `27/27` (`-W error`). ([Notes](../../CHANGELOG.md#041---2026-12-01))
 - [x] **v0.4.0 Execution Lockstep & Format Decoders (`2026-11-23`):** Verified `650`-frame / `5`-scene C11 `NesBus` execution lockstep (`mismatchedFrames: 0` against Mesen 2.1.1 with `$0100-$01FF` hardware stack masked, read-only `reCart` `InterpreterOracle` differential witness, and `8/8` linked clean C11 checkpoints in `Dev/schemas/d4b_lockstep_report.json`), delivered `4` clean-room Bank `1..4` and `BANK_06` table decoders (`decode_all_bank_tables.py` + `decode_{rooms_and_metatiles,guards_and_weapons,codec_and_audio}.py`, `unresolvedFieldCount: 0`) alongside `4` `Dev/docs/specifications/*.md` chapters (`Dev/schemas/spec_coverage.json`), passed `25/25` offline `unittest` cases (`-W error`) and `17/17` `verify_track_d5.py` checks (`11/11` synthetic), and exported the strict `55`-entry `v0.4.0` `.decomp` bundle (Execution Lockstep). ([Notes](../../CHANGELOG.md#040---2026-11-23))
   - [x] **Multi-Scene `NesBus` Runtime & RAM-Oracle Lockstep:** Built clean-room C11 `NesBus` (`Dev/scripts/d4_harness/`) + `d4b_oracle_bridges.py` + `run_d4b_lockstep.py` (`mismatchedFrames: 0` over `650` frames / `5` scenes, `$0100-$01FF` stack masked).
   - [x] **Bank `1..4` & `BANK_06` Decoders + Spec Spokes:** Authored `4` `<= 250`-SLOC clean-room decoders + `3` new `Dev/docs/specifications/*.md` chapters (`4/4` spokes, `unresolvedFieldCount: 0`).

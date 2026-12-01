@@ -164,6 +164,23 @@ class TestSchemasAndSlocLimits(unittest.TestCase):
             if fp.is_file() and fp.suffix.lower() in (".c", ".h"):
                 self.assertLessEqual(len(fp.read_text(encoding="utf-8").splitlines()), 250)
 
+    def test_active_markdown_relative_links(self) -> None:
+        link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+        skip_parts = {"Corpus", ".git", "Archive", "plans", "reports", "archive"}
+        broken: list[str] = []
+        for mf in sorted(REPO_ROOT.rglob("*.md")):
+            if any(part in skip_parts for part in mf.parts):
+                continue
+            text = mf.read_text(encoding="utf-8", errors="ignore")
+            for match in link_re.finditer(text):
+                raw = match.group(1).strip()
+                if not raw or raw.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target = raw.split("#", 1)[0].strip()
+                if target and not (mf.parent / target).resolve().exists():
+                    broken.append(f"{mf.relative_to(REPO_ROOT).as_posix()}:{raw}")
+        self.assertEqual(broken, [])
+
 
 if __name__ == "__main__":
     unittest.main()

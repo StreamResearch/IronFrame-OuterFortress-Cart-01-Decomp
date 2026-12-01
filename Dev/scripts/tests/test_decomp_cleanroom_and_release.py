@@ -51,7 +51,7 @@ class TestDecompBundleCleanroom(unittest.TestCase):
         self.assertEqual(manifest["moduleId"], "ironframe-outerfortress-cart-01")
         self.assertEqual(manifest["engineId"], "reCart")
         self.assertEqual(manifest["upstreamResearchPath"], "IronFrame-OuterFortress-Cart-01-Decomp")
-        self.assertEqual(manifest["packageVersion"], "0.4.0")
+        self.assertEqual(manifest["packageVersion"], "0.4.1")
         self.assertEqual(manifest["targetDecompTier"], "D4")
         self.assertEqual(manifest["decompSchemaVersion"], "1.0.0")
 

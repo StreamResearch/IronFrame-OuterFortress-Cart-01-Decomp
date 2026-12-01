@@ -95,12 +95,13 @@ jobs:
           # Collect strictly public Markdown sources
           overview_srcs = [
               Path("README.md"),
-              Path("FEATURES.md"),
-              Path("ROADMAP.md"),
+              Path("Dev/docs/FEATURES.md"),
+              Path("Dev/docs/ROADMAP.md"),
               Path("CHANGELOG.md"),
-              Path("CONTRIBUTING.md"),
-              Path("SECURITY.md"),
+              Path(".github/CONTRIBUTING.md"),
+              Path(".github/SECURITY.md"),
           ]
+          overview_set = set(overview_srcs)
           manual_order = [
               Path("Dev/docs/ARCHITECTURE.md"),
               Path("Dev/docs/SPECIFICATIONS.md"),
@@ -109,7 +110,7 @@ jobs:
           ]
           extra_manuals = [
               p for p in sorted(Path("Dev/docs").glob("*.md"))
-              if p not in manual_order and p.name.upper() != "AGENTS.MD"
+              if p not in manual_order and p not in overview_set and p.name.upper() not in {"AGENTS.MD", "CHARTER.MD", "DESIGN.MD"}
           ]
           manual_srcs = [p for p in (*manual_order, *extra_manuals) if p.is_file()]
           spoke_srcs = []
@@ -129,17 +130,24 @@ jobs:
           all_docs = [*overview_srcs, *manual_srcs, *spoke_srcs]
 
           def out_rel(src: Path) -> Path:
-              return Path("index.html") if src.as_posix() == "README.md" else src.with_suffix(".html")
+              posix = src.as_posix()
+              if posix == "README.md":
+                  return Path("index.html")
+              if posix == ".github/CONTRIBUTING.md":
+                  return Path("CONTRIBUTING.html")
+              if posix == ".github/SECURITY.md":
+                  return Path("SECURITY.html")
+              return src.with_suffix(".html")
 
           published_map = {p.as_posix(): out_rel(p).as_posix() for p in all_docs}
 
           NAV_LABELS = {
               "README.md": "Home",
-              "FEATURES.md": "Features",
-              "ROADMAP.md": "Roadmap",
+              "Dev/docs/FEATURES.md": "Features",
+              "Dev/docs/ROADMAP.md": "Roadmap",
               "CHANGELOG.md": "Changelog",
-              "CONTRIBUTING.md": "Contributing",
-              "SECURITY.md": "Security",
+              ".github/CONTRIBUTING.md": "Contributing",
+              ".github/SECURITY.md": "Security",
               "Dev/docs/ARCHITECTURE.md": "Architecture",
               "Dev/docs/SPECIFICATIONS.md": "Specifications",
               "Dev/docs/FINDINGS.md": "Findings",
@@ -392,8 +400,8 @@ jobs:
 
           TOP_NAV_ITEMS = [
               ("README.md", "Home"),
-              ("FEATURES.md", "Features"),
-              ("ROADMAP.md", "Roadmap"),
+              ("Dev/docs/FEATURES.md", "Features"),
+              ("Dev/docs/ROADMAP.md", "Roadmap"),
               ("CHANGELOG.md", "Changelog"),
               ("Dev/docs/ARCHITECTURE.md", "Architecture"),
               ("Dev/docs/SPECIFICATIONS.md", "Specs"),
@@ -602,6 +610,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site
+
+      - name: Allow artifact metadata propagation
+        run: sleep 5
 
       - name: Deploy to GitHub Pages
         id: deployment

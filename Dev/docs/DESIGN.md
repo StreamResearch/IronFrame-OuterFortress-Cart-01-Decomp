@@ -1,9 +1,9 @@
 # Research & Investigation Design: MetalGear-NintendoNES
 
 - **Design Profile:** `RESEARCH_LAB` (`LAB`)
-- **Current Shipped Baseline:** `v0.4.0` (`Implemented`)
-- **Active Target Horizon:** `v0.4.0` (`Locked for v0.4.0`)
-- **Charter & Roadmap Anchors:** [CHARTER.md](CHARTER.md) · [ROADMAP.md](../../ROADMAP.md) · [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Current Shipped Baseline:** `v0.4.1` (`Implemented`)
+- **Active Target Horizon:** `v0.4.1` (`Locked for v0.4.1`)
+- **Charter & Roadmap Anchors:** [CHARTER.md](CHARTER.md) · [ROADMAP.md](ROADMAP.md) · [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ---
 
@@ -38,4 +38,5 @@ Clean-room 6502 decompilation research, binary format specifications, and portab
 
 ## 4. Design Change Log
 
+- **`2026-12-01` (`v0.4.0` -> `v0.4.1`):** Fixed GitHub Pages clean-root paths and broken repository-relative documentation links, aligned `package_release.py` and `d4b_oracle_bridges.py` `reCart` auto-discovery, and synced `26/26` offline test coverage.
 - **`2026-11-30` (`v0.4.0` -> `v0.4.0`):** Synthesized baseline living design specification from shipped architecture, feature registry, and roadmap horizons.

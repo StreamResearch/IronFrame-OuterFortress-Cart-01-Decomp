@@ -2,8 +2,8 @@
 
 - **Studio / Group:** `Research`
 - **Project Lead:** `Stream`
-- **Role & Cluster:** `research` · `Research Tracks` (`LAB`, `v0.4.0`)
-- **Last Reviewed:** `2026-11-30`
+- **Role & Cluster:** `research` · `Research Tracks` (`LAB`, `v0.4.1`)
+- **Last Reviewed:** `2026-12-01`
 
 ---
 
@@ -23,7 +23,7 @@ Clean-room 6502 decompilation research, binary format specifications, and portab
 ## 2. Explicit Non-Goals & Hard Boundaries
 
 1. **Strict Clean-Room & BYO-Media Boundary:** Never store, commit, or redistribute retail ROMs, disc images, BIOS dumps, proprietary SDK headers, or copyrighted assets; users supply legally owned media locally.
-2. **Zero Scope Creep Inside Active Milestones:** Secondary ideas and post-milestone enhancements route to Upcoming Milestones or the Icebox in [ROADMAP.md](../../ROADMAP.md) rather than destabilizing active builds.
+2. **Zero Scope Creep Inside Active Milestones:** Secondary ideas and post-milestone enhancements route to Upcoming Milestones or the Icebox in [ROADMAP.md](ROADMAP.md) rather than destabilizing active builds.
 3. **Zero Silent Secret or PII Exposure:** Credentials, tokens, and workstation-private paths remain strictly outside version control and release packages.
 
 ---
