@@ -36,7 +36,7 @@ def _stage_temp_repo_copy(dst_root: Path) -> None:
         src_d = REPO_ROOT / rel_dir
         if src_d.is_dir():
             shutil.copytree(src_d, dst_root / rel_dir, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.tmp*"))
-    for doc_md in ("ARCHITECTURE.md", "SPECIFICATIONS.md", "FINDINGS.md", "OPERATIONS.md"):
+    for doc_md in ("FEATURES.md", "ROADMAP.md", "ARCHITECTURE.md", "SPECIFICATIONS.md", "FINDINGS.md", "OPERATIONS.md"):
         src_f = REPO_ROOT / "Dev" / "docs" / doc_md
         if src_f.is_file():
             (dst_root / "Dev" / "docs").mkdir(parents=True, exist_ok=True)

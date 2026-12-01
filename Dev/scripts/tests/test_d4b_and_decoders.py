@@ -194,5 +194,27 @@ class TestD4bLockstepAndDecoderClis(unittest.TestCase):
                 self.assertEqual(json.loads(miss.stdout)["errorCode"], "MISSING_CORPUS_MEDIA")
 
 
+    def test_resolve_recart_dir_prefers_highest_versioned_build(self) -> None:
+        import os
+        import d4b_oracle_bridges as dob
+        with tempfile.TemporaryDirectory(prefix="t_recart_res_") as tmp:
+            fake_projects = Path(tmp) / "Projects"
+            fake_repo = fake_projects / "Research" / "SampleRepo"
+            fake_repo.mkdir(parents=True)
+            v012 = fake_projects / "Personal" / "reCartOne" / "Builds" / "v0.1.2" / "app"
+            v014 = fake_projects / "Personal" / "reCartOne" / "Builds" / "v0.1.4" / "app"
+            for d in (v012, v014):
+                d.mkdir(parents=True)
+                (d / "reCart.Core.dll").write_bytes(b"MZ")
+                (d / "reCart.Contracts.dll").write_bytes(b"MZ")
+            old_env = os.environ.pop("RECART_DIR", None)
+            try:
+                resolved = dob.resolve_recart_dir(project_root=fake_repo)
+                self.assertEqual(resolved, v014.resolve())
+            finally:
+                if old_env is not None:
+                    os.environ["RECART_DIR"] = old_env
+
+
 if __name__ == "__main__":
     unittest.main()

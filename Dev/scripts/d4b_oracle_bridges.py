@@ -180,16 +180,21 @@ def ensure_mesen_io_access(mesen_exe: Path) -> Path:
     return cfg_path
 
 
+def _ver_key(p: Path) -> tuple[int, ...]:
+    pts = [int(x) if x.isdigit() else 0 for x in p.name.lstrip("vV").split("-", 1)[0].split(".")]
+    return tuple((pts + [0, 0, 0])[:3])
+
+
 def resolve_recart_dir(recart_dir: str | Path | None = None, project_root: Path | None = None) -> Path:
     """Resolve read-only reCartOne app directory containing reCart.Core.dll and reCart.Contracts.dll."""
     root = Path(project_root).resolve() if project_root else _SCRIPTS_DIR.parents[1]
-    cands: list[Path] = []
-    if recart_dir:
-        cands.append(Path(recart_dir))
-    if env_val := os.environ.get("RECART_DIR", "").strip():
-        cands.append(Path(env_val))
+    cands = [Path(x) for x in (recart_dir, os.environ.get("RECART_DIR", "").strip()) if x]
     if root.parent.parent != root.parent:
-        cands.append(root.parent.parent / "Personal" / "reCartOne" / "Builds" / "v0.1.0" / "app")
+        b_root, s_root = root.parent.parent / "Personal" / "reCartOne" / "Builds", root.parent.parent / "_SharedLibs" / "reCart"
+        if b_root.is_dir():
+            cands.extend([b_root / "Latest" / "app", *(d / "app" for d in sorted((p for p in b_root.iterdir() if p.is_dir() and p.name[:1].lower() == "v"), key=_ver_key, reverse=True))])
+        if s_root.is_dir():
+            cands.extend(sub for d in sorted((p for p in s_root.iterdir() if p.is_dir()), key=_ver_key, reverse=True) for sub in (d / "app", d))
     for cand in cands:
         if cand.is_dir() and (cand / "reCart.Core.dll").is_file() and (cand / "reCart.Contracts.dll").is_file():
             return cand.resolve()

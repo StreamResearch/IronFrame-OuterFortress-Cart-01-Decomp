@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Dynamic `reCart` Discovery & Clean-Root Release Packager (`Dev/scripts/d4b_oracle_bridges.py`, `Dev/scripts/package_release.py`):** Updated `resolve_recart_dir()` to probe `Builds/Latest/app`, highest `Builds/v*/app`, and `_SharedLibs/reCart`, and updated `package_release.py` to resolve `Dev/docs/FEATURES.md` under the 4-file clean outer root standard while keeping all scripts `<= 250` SLOC (`26/26` unit tests passing).
+
 ## [0.4.0] - 2026-11-23
 
 ### Added
