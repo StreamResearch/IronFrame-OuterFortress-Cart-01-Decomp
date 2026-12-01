@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-11-22T11:08:34.411Z",
-  "updatedAtUtc": "2026-11-22T11:08:34.411Z",
+  "generatedAtUtc": "2026-12-01T08:10:48.547Z",
+  "updatedAtUtc": "2026-12-01T08:10:48.547Z",
   "fileCount": 5,
   "symbolCount": 118,
   "files": [
@@ -32,8 +32,8 @@
           "symbol": "main_game_state_tick",
           "signature": "void main_game_state_tick(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -150,8 +150,8 @@
           "symbol": "mg_fxa_dispatch_submode_c1d6",
           "signature": "void mg_fxa_dispatch_submode_c1d6(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -224,8 +224,8 @@
           "symbol": "mg_fxa_dispatch_submode_c20d",
           "signature": "void mg_fxa_dispatch_submode_c20d(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -343,8 +343,8 @@
           "symbol": "mg_fxa_dispatch_submode_c2bd",
           "signature": "void mg_fxa_dispatch_submode_c2bd(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -403,8 +403,8 @@
           "symbol": "mg_fxa_dispatch_submode_c348",
           "signature": "void mg_fxa_dispatch_submode_c348(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -766,8 +766,8 @@
           "signature": "void mg_fxb_draw_metasprite_to_oam(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "LAB_cb0e": "step_a",
             "LAB_cae9": "step_b"
           },
@@ -860,9 +860,9 @@
           "signature": "s8 build_oam_sprite_list(void)",
           "localRenames": {
             "sVar2": "signed_lo",
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
-            "cVar4": "signed_flag",
-            "bVar3": "mask_byte"
+            "cVar4": "signed_flag"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1049,8 +1049,8 @@
           "signature": "void mg_fxa_ppu_stream_default_layout(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1068,8 +1068,8 @@
           "signature": "void mg_fxa_ppu_stream_screen_reset(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1086,9 +1086,9 @@
           "symbol": "mg_fxa_ppu_stream_indexed_layout",
           "signature": "void mg_fxa_ppu_stream_indexed_layout(u8 layout_offset)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -1216,8 +1216,8 @@
           "symbol": "ppu_upload_chunked_nametable_slice",
           "signature": "void ppu_upload_chunked_nametable_slice(void)",
           "localRenames": {
-            "uVar2": "next_byte",
-            "bVar1": "temp_byte"
+            "bVar1": "temp_byte",
+            "uVar2": "next_byte"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1312,11 +1312,11 @@
           "symbol": "mul_u8_u16_shift_add",
           "signature": "u8 mul_u8_u16_shift_add(u8 multiplicand,u8 passthrough_y)",
           "localRenames": {
-            "bVar5": "flag_byte",
-            "cVar4": "signed_flag",
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
+            "bVar5": "flag_byte",
+            "bVar2": "step_byte",
+            "cVar4": "signed_flag",
             "in_C": "cpu_carry"
           },
           "transformsApplied": [
@@ -1649,9 +1649,9 @@
           "signature": "void vec_reset(void)",
           "localRenames": {
             "uStack0000": "saved_acc",
-            "sVar3": "signed_hi",
             "bVar2": "step_byte",
             "cVar1": "signed_val",
+            "sVar3": "signed_hi",
             "LAB_c04e": "step_a"
           },
           "transformsApplied": [
@@ -1669,13 +1669,13 @@
           "signature": "u8 vec_nmi_handler(u8 saved_a)",
           "localRenames": {
             "bVar1": "temp_byte",
-            "in_C": "cpu_carry",
             "in_V": "cpu_overflow",
-            "in_N": "cpu_neg",
-            "in_Z": "cpu_zero",
             "in_D": "cpu_decimal",
             "in_I": "cpu_irq_mask",
-            "in_B": "cpu_brk"
+            "in_C": "cpu_carry",
+            "in_Z": "cpu_zero",
+            "in_B": "cpu_brk",
+            "in_N": "cpu_neg"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1788,8 +1788,8 @@
           "symbol": "mg_fxb_clear_ram_and_enable_nmi",
           "signature": "void mg_fxb_clear_ram_and_enable_nmi(void)",
           "localRenames": {
-            "bVar2": "step_byte",
             "cVar1": "signed_val",
+            "bVar2": "step_byte",
             "in_A": "cpu_a"
           },
           "transformsApplied": [

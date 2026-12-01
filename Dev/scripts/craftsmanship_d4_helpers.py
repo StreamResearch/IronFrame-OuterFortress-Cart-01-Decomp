@@ -1,7 +1,7 @@
 # @module: IronFrame.Dev.scripts.craftsmanship_d4_helpers
 # @purpose: Shared C span utilities, D4 block extraction, strict SixTell detector, and schema/config validators
 # @depends-on: json, pathlib, re, typing, nes_cli_common
-# @exports: STRICT_D4_FLAGS, C_KEYWORDS, code_spans, map_code, mask_non_code, match_fwd, match_back, has_top_comma, extract_d4_func_blocks, find_d4_craftsmanship_tells, count_d4_craftsmanship_tells, is_clangd_clean, validate_d4_rewrites_dir
+# @exports: STRICT_D4_FLAGS, C_KEYWORDS, code_spans, map_code, mask_non_code, match_fwd, match_back, has_top_comma, extract_d4_func_blocks, find_d4_craftsmanship_tells, count_d4_craftsmanship_tells, is_clangd_clean, scrub_coded_doc_text, validate_d4_rewrites_dir
 
 from __future__ import annotations
 
@@ -58,8 +58,27 @@ _TELL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("abi_tells", re.compile(r"\b(?:__stdcall|__cdecl|__fastcall|__thiscall|WINAPI|APIENTRY)\b|\(\s*(?:uintptr_t|intptr_t|uint64_t|u64)\s*\)\s*0x[0-9A-Fa-f]{4}\b|\(\s*(?:volatile\s+)?(?:u?int(?:16|32|64)_t|[us](?:16|32|64)|ushort|uint|ulong)\s*\*\s*\)\s*0x(?:200[0-7]|40[01][0-9A-Fa-f])\b")),
 )
 _CBODY_RE = re.compile(r"\b(?:void|int|uint|short|ushort|char|long|byte|u8|s8|u16|u32|uint8_t|uint16_t|uint32_t|int32_t)\s+[A-Za-z_]\w*\s*\([^;{]*\)\s*\{")
-_BRAND_WORDS = ("kon" + "ami", "metal" + "gear", "metal " + "gear")
+_BRAND_WORDS = (
+    "kon" + "ami", "metal" + "gear", "metal " + "gear", "big " + "boss",
+    "solid " + "sna" + "ke", "outer " + "heaven", "fox" + "hound", "schne" + "ider",
+    "petro" + "vich", "jenni" + "fer",
+)
+_BRAND_WORD_RE = re.compile(r"\b" + "sna" + r"ke\b", re.I)
+_CODED_DOC_SUBS = (
+    (re.compile(r"metal\s*" + "gear|" + "kon" + "ami", re.I), "target"),
+    (re.compile(r"\bbig\s+" + r"boss\b", re.I), "commander"),
+    (re.compile(r"\bouter\s+" + r"heaven\b", re.I), "outer fortress"),
+    (re.compile(r"\b(?:solid\s+)?" + "sna" + r"ke's\b", re.I), "the player's"),
+    (re.compile(r"\b(?:solid\s+)?" + "sna" + r"ke\b", re.I), "the player"),
+)
 _FRAG_RE = re.compile(r"_(?:0[1-9]|[1-9]\d+)\.c$", re.I)
+
+
+def scrub_coded_doc_text(text: str) -> str:
+    """Replace uncoded brand or character references with clean-room neutral terms."""
+    for rx, rep in _CODED_DOC_SUBS:
+        text = rx.sub(rep, text)
+    return text
 
 
 def code_spans(text: str) -> list[tuple[int, int, bool]]:
@@ -254,7 +273,7 @@ def validate_d4_rewrites_dir(rewrites_dir: Path) -> tuple[bool, dict[str, Any]]:
             continue
         raw = fp.read_text(encoding="utf-8")
         low = raw.lower()
-        if '"cbody"' in low or '"functionbody"' in low or _CBODY_RE.search(raw) or any(b in low for b in _BRAND_WORDS):
+        if '"cbody"' in low or '"functionbody"' in low or _CBODY_RE.search(raw) or any(b in low for b in _BRAND_WORDS) or _BRAND_WORD_RE.search(low):
             errs.append(f"cleanroom_leak:{name}")
         data = json.loads(raw)
         if data.get("schemaVersion") != 2 or data.get("gameId") != ncc.GAME_ID or not data.get("isZeroDecompilerTellsVerified") or not data.get("isZeroWarningsVerified"):

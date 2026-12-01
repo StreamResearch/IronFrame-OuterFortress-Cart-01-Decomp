@@ -85,6 +85,9 @@ class TestDecompBundleCleanroom(unittest.TestCase):
         self.assertTrue(edb.validate_cleanroom_bytes("Dev/schemas/call_graph.json", b'{"functions": {}, "strings": ["s"]}'))
         self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.md", ("C:\\Use" + "rs\\ja" + "nov\\x").encode("utf-8"), strict=True))
         self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.md", ("brand " + "kon" + "ami").encode("utf-8"), strict=True))
+        self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.md", ("contact " + "big " + "boss").encode("utf-8"), strict=True))
+        self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.md", ("zone " + "outer " + "heaven").encode("utf-8"), strict=True))
+        self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.json", ("tests " + "sna" + "ke coords").encode("utf-8"), strict=True))
         self.assertTrue(edb.validate_cleanroom_bytes("Dev/x.g.cs", b"// generated"))
 
         with tempfile.TemporaryDirectory(prefix="t_decomp_bad_") as tmp:

@@ -18,7 +18,7 @@ from typing import Any
 
 import nes_cli_common as ncc
 from craftsmanship_d4_ast_cleaner import clean_function_block
-from craftsmanship_d4_helpers import STRICT_D4_FLAGS, count_d4_craftsmanship_tells, extract_d4_func_blocks, mask_non_code
+from craftsmanship_d4_helpers import STRICT_D4_FLAGS, count_d4_craftsmanship_tells, extract_d4_func_blocks, mask_non_code, scrub_coded_doc_text
 
 SHARD_NAMES = (
     ("core_runtime.json", frozenset({
@@ -33,7 +33,6 @@ SHARD_NAMES = (
     ("overlays_b03_b04.json", ("overlays/BANK_03.prg/", "overlays/BANK_04.prg/")),
     ("overlays_b05_b06.json", ("overlays/BANK_05.prg/", "overlays/BANK_06.prg/")),
 )
-_BRAND_RX = re.compile(r"metal\s*" + "gear|" + "kon" + "ami", re.I)
 _GHIDRA_COMPAT_D4 = """/* @module: IronFrame.NES.GhidraCompat */
 /* @purpose: Fixed-width freestanding scalar aliases shared across clean-room NES translation units. */
 #pragma once
@@ -126,7 +125,7 @@ def _clean_doc_summary(doc_blk: str) -> str:
     for ln in doc_blk.splitlines():
         s = ln.strip().lstrip("/*").strip()
         if s and not s.startswith("@"):
-            return _BRAND_RX.sub("target", re.sub(r"[{};]", " ", s)).strip()[:140]
+            return scrub_coded_doc_text(re.sub(r"[{};]", " ", s)).strip()[:140]
     return "Clean-room subsystem function."
 
 
@@ -148,6 +147,9 @@ def normalize_d3_to_d4(src_dir: Path, out_dir: Path, schemas_dir: Path, *, heart
             if name in sub_ovr and "arg0" in blk:
                 blk = re.sub(r"\barg0\b", sub_ovr[name].get("argName", "param_val"), blk)
             cleaned, info = clean_function_block(blk, g_addrs, known_globals)
+            if "/*" in cleaned and "*/" in cleaned:
+                head, tail = cleaned.split("*/", 1)
+                cleaned = scrub_coded_doc_text(head) + "*/" + tail
             out_blocks.append(cleaned)
             sym_records.append({
                 "addressHex": f"0x{addr:08x}", "symbol": info["symbol"], "signature": info["signature"],

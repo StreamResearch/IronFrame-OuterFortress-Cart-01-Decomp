@@ -13,11 +13,11 @@
 
 /* Building / zone identifiers */
 typedef enum MgBuildingId {
-    MG_BLDG_OUTER_HEAVEN_EXT = 0x00, /* Fortress Exterior */
-    MG_BLDG_BUILDING_1       = 0x01,
-    MG_BLDG_BUILDING_2       = 0x02,
-    MG_BLDG_BUILDING_3       = 0x03,
-    MG_BLDG_UNDERGROUND      = 0x04
+    MG_BLDG_OUTER_FORTRESS_EXT = 0x00, /* Fortress Exterior */
+    MG_BLDG_BUILDING_1         = 0x01,
+    MG_BLDG_BUILDING_2         = 0x02,
+    MG_BLDG_BUILDING_3         = 0x03,
+    MG_BLDG_UNDERGROUND        = 0x04
 } MgBuildingId;
 
 /* Alert state */
@@ -29,11 +29,11 @@ typedef enum MgAlertState {
 
 /* Transceiver / Codec contact frequencies */
 typedef enum MgCodecContact {
-    MG_CODEC_BIG_BOSS    = 0x00, /* Commander contact (120.85) */
-    MG_CODEC_SCHNEIDER   = 0x01, /* Field contact A (120.79) */
-    MG_CODEC_DIANE       = 0x02, /* Field contact B (120.91) */
-    MG_CODEC_JENNIFER    = 0x03, /* Field contact C (120.48) */
-    MG_CODEC_PETROVICH   = 0x04  /* Technical specialist contact */
+    MG_CODEC_COMMANDER   = 0x00, /* Commander contact (120.85) */
+    MG_CODEC_CONTACT_A   = 0x01, /* Field contact A (120.79) */
+    MG_CODEC_CONTACT_B   = 0x02, /* Field contact B (120.91) */
+    MG_CODEC_CONTACT_C   = 0x03, /* Field contact C (120.48) */
+    MG_CODEC_SPECIALIST  = 0x04  /* Technical specialist contact */
 } MgCodecContact;
 
 /* Special room / encounter dispatch values in ZP $3A */

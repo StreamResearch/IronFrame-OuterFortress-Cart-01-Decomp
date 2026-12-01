@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-11-22T11:08:34.411Z",
-  "updatedAtUtc": "2026-11-22T11:08:34.411Z",
+  "generatedAtUtc": "2026-12-01T08:10:48.547Z",
+  "updatedAtUtc": "2026-12-01T08:10:48.547Z",
   "fileCount": 4,
   "symbolCount": 57,
   "files": [
@@ -32,8 +32,8 @@
           "symbol": "mg_b56_ending_sequence_dispatch",
           "signature": "void mg_b56_ending_sequence_dispatch(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -88,7 +88,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Selects Big Boss frequency 0x0D, initializes the transceiver screen layout, decrements play substate 0x002C, and optionally plays ring sound",
+          "docstringSummary": "Selects commander frequency 0x0D, initializes the transceiver screen layout, decrements play substate 0x002C, and optionally plays ring soun",
           "isZeroTellsVerified": true
         },
         {
@@ -237,8 +237,8 @@
           "symbol": "mg_b56_transceiver_state_dispatch",
           "signature": "void mg_b56_transceiver_state_dispatch(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -284,8 +284,8 @@
           "signature": "void mg_b56_transceiver_match_call(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte",
             "LAB_b72d": "step_a",
             "LAB_b78e": "step_b",
@@ -306,8 +306,8 @@
           "signature": "void mg_b56_transceiver_stream_dialog(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
             "bVar3": "mask_byte",
+            "cVar1": "signed_val",
             "code_r0xc76d": "step_a",
             "code_r0xc7ee": "step_b"
           },
@@ -699,9 +699,9 @@
           "symbol": "mg_b56_audio_play_bgm_note",
           "signature": "void mg_b56_audio_play_bgm_note(u8 channel_idx,u8 seq_offset)",
           "localRenames": {
-            "cVar2": "signed_step",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
+            "cVar2": "signed_step",
             "bVar4": "idx_byte",
             "in_Y": "cpu_y"
           },
@@ -926,9 +926,9 @@
           "signature": "u8 audio_trigger_sound_or_bgm(u8 sound_id,u8 channel_flags)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "uVar3": "slot_byte",
             "bVar2": "step_byte",
             "bVar1": "temp_byte",
+            "uVar3": "slot_byte",
             "LAB_9a15": "step_a",
             "LAB_9a7c": "step_b"
           },
@@ -947,9 +947,9 @@
           "signature": "u8 mg_b56_audio_init_track_channels(u8 sound_id,u8 passthrough_y)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "uVar3": "slot_byte",
             "bVar2": "step_byte",
             "bVar1": "temp_byte",
+            "uVar3": "slot_byte",
             "LAB_9a15": "step_a",
             "LAB_9a7c": "step_b"
           },

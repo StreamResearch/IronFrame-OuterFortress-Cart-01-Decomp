@@ -1,7 +1,7 @@
 # Context: IronFrame-OuterFortress-Cart-01-Decomp
 
 - **Tier R (`nes`):** `D4/S4/R0` (`D4b` Execution Parity: `5` scenes `650f`, `4` decoders, `4` spec spokes; `goal: D5/S5/R3`, target engine `reCart` `0.1.x`, `v0.4.1` `26` `D4_CleanSource` modules). Zero `Builds`/`Releases`; `Corpus` & `Dev/data/` gitignored (`-xr!Corpus\*`, `standalone/` RO).
-- **Control:** [research.manifest.json](research.manifest.json) | [decomp_recipe.json](schemas/decomp_recipe.json) | [IronFrame-OuterFortress-Cart-01-Decomp.code-workspace](IronFrame-OuterFortress-Cart-01-Decomp.code-workspace) | Downstream: `MetalGearRecomp` (`read-only`)
+- **Control:** [research.manifest.json](research.manifest.json) | [decomp_recipe.json](schemas/decomp_recipe.json) | [IronFrame-OuterFortress-Cart-01-Decomp.code-workspace](IronFrame-OuterFortress-Cart-01-Decomp.code-workspace) | Downstream: `IronFrame-OuterFortress-Cart-01-Recomp` (`read-only`)
 
 ## 1. Quartet, Security & State
 - [README.md](../README.md) | [FEATURES.md](docs/FEATURES.md) | [ROADMAP.md](docs/ROADMAP.md) | [CHANGELOG.md](../CHANGELOG.md) | [SECURITY.md](../.github/SECURITY.md) | [CONTRIBUTING.md](../.github/CONTRIBUTING.md) | [active.state](../active.state)

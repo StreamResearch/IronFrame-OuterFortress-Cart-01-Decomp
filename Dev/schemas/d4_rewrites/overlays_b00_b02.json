@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-11-22T11:08:34.411Z",
-  "updatedAtUtc": "2026-11-22T11:08:34.411Z",
+  "generatedAtUtc": "2026-12-01T08:10:48.547Z",
+  "updatedAtUtc": "2026-12-01T08:10:48.547Z",
   "fileCount": 6,
   "symbolCount": 123,
   "files": [
@@ -78,10 +78,10 @@
           "symbol": "mg_b034_update_hazard_damage_and_fx",
           "signature": "void mg_b034_update_hazard_damage_and_fx(s8 pattern_id)",
           "localRenames": {
-            "cVar1": "signed_val",
             "bVar3": "mask_byte",
-            "bVar4": "idx_byte",
             "uVar2": "next_byte",
+            "cVar1": "signed_val",
+            "bVar4": "idx_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -146,9 +146,9 @@
           "symbol": "mg_b034_update_timed_explosions",
           "signature": "void mg_b034_update_timed_explosions(s8 layout_idx)",
           "localRenames": {
+            "bVar2": "step_byte",
             "cVar1": "signed_val",
             "uVar3": "slot_byte",
-            "bVar2": "step_byte",
             "bVar4": "idx_byte",
             "in_X": "cpu_x",
             "LAB_b5d2": "step_a"
@@ -184,11 +184,11 @@
           "symbol": "mg_b034_clear_rect_room_tiles_and_queue",
           "signature": "void mg_b034_clear_rect_room_tiles_and_queue(void)",
           "localRenames": {
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
-            "in_X": "cpu_x",
-            "in_A": "cpu_a"
+            "bVar1": "temp_byte",
+            "bVar2": "step_byte",
+            "in_A": "cpu_a",
+            "in_X": "cpu_x"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -221,9 +221,9 @@
           "symbol": "mg_b034_clear_room_tiles_and_queue_vram",
           "signature": "void mg_b034_clear_room_tiles_and_queue_vram(s8 draw_mode,u8 queue_offset)",
           "localRenames": {
-            "uVar1": "byte_val",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "uVar1": "byte_val",
             "in_Y": "cpu_y"
           },
           "transformsApplied": [
@@ -240,8 +240,8 @@
           "symbol": "mg_b034_check_laser_or_blast_player_hit",
           "signature": "void mg_b034_check_laser_or_blast_player_hit(u8 max_slot)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
+            "bVar1": "temp_byte",
             "cVar3": "signed_delta",
             "in_X": "cpu_x"
           },
@@ -252,7 +252,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Tests active hazard bounding boxes against Snake's coordinates, applying instant death, triggering cutscene state in room 0xBD, or starting ",
+          "docstringSummary": "Tests active hazard bounding boxes against the player's coordinates, applying instant death, triggering cutscene state in room 0xBD, or star",
           "isZeroTellsVerified": true
         },
         {
@@ -292,8 +292,8 @@
           "signature": "void mg_b034_update_random_hazard_spawns(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_C": "cpu_carry"
           },
           "transformsApplied": [
@@ -311,9 +311,9 @@
           "symbol": "mg_b034_update_pattern_hazard_spawns",
           "signature": "void mg_b034_update_pattern_hazard_spawns(s8 pattern_idx)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -323,7 +323,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Places room hazard sprites from table 0xB890, checks Snake hitbox overlap to trigger alert alarm SFX 0x49, or spawns an alert guard.",
+          "docstringSummary": "Places room hazard sprites from table 0xB890, checks the player hitbox overlap to trigger alert alarm SFX 0x49, or spawns an alert guard.",
           "isZeroTellsVerified": true
         },
         {
@@ -355,7 +355,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Animates 6 moving bridge platform slots and triggers a fatal pitfall transition to room 5 if Snake is outside safe bounds.",
+          "docstringSummary": "Animates 6 moving bridge platform slots and triggers a fatal pitfall transition to room 5 if the player is outside safe bounds.",
           "isZeroTellsVerified": true
         },
         {
@@ -380,8 +380,8 @@
           "symbol": "mg_b034_update_hazard_and_palette_cycle",
           "signature": "void mg_b034_update_hazard_and_palette_cycle(u8 zone_table_idx)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -399,9 +399,9 @@
           "symbol": "mg_b034_check_room_hazard_zones_and_hits",
           "signature": "void mg_b034_check_room_hazard_zones_and_hits(s8 zone_table_idx)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x",
             "LAB_ba6f": "step_a"
           },
@@ -412,7 +412,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Checks Snake against room hazard rectangles in table 0xBAA7 to deal periodic damage and detects projectile type 0x29 hits to clear hazard st",
+          "docstringSummary": "Checks the player against room hazard rectangles in table 0xBAA7 to deal periodic damage and detects projectile type 0x29 hits to clear haza",
           "isZeroTellsVerified": true
         },
         {
@@ -452,8 +452,8 @@
           "signature": "void mg_b034_tick_countdown_timer_and_hud(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "cVar1": "signed_val"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -559,9 +559,9 @@
           "symbol": "mg_b034_hud_refresh_equip_and_ammo",
           "signature": "void mg_b034_hud_refresh_equip_and_ammo(void)",
           "localRenames": {
-            "uVar1": "byte_val",
             "bVar2": "step_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "uVar1": "byte_val"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -705,8 +705,8 @@
           "symbol": "mg_b12_dispatch_boss_state_b2aa",
           "signature": "void mg_b12_dispatch_boss_state_b2aa(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -806,9 +806,9 @@
           "symbol": "mg_b12_boss_patrol_branch_stub",
           "signature": "u8 mg_b12_boss_patrol_branch_stub(void)",
           "localRenames": {
-            "bVar2": "step_byte",
             "bVar1": "temp_byte",
             "cVar3": "signed_delta",
+            "bVar2": "step_byte",
             "in_A": "cpu_a"
           },
           "transformsApplied": [
@@ -1019,8 +1019,8 @@
           "symbol": "mg_b12_shift_zp4c_and_halt_stub",
           "signature": "void mg_b12_shift_zp4c_and_halt_stub(s8 zp_offset)",
           "localRenames": {
-            "in_C": "cpu_carry",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_C": "cpu_carry"
           },
           "transformsApplied": [
             "local_rename",
@@ -1052,9 +1052,9 @@
           "symbol": "mg_b12_move_actor_toward_center_y",
           "signature": "void mg_b12_move_actor_toward_center_y(void)",
           "localRenames": {
-            "uVar3": "slot_byte",
             "bVar2": "step_byte",
-            "bVar1": "temp_byte"
+            "bVar1": "temp_byte",
+            "uVar3": "slot_byte"
           },
           "transformsApplied": [
             "local_rename",
@@ -1132,8 +1132,8 @@
           "symbol": "mg_b12_play_periodic_sfx9_and_dispatch",
           "signature": "void mg_b12_play_periodic_sfx9_and_dispatch(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1258,8 +1258,8 @@
           "symbol": "mg_b12_expand_orbit_ring_phase",
           "signature": "void mg_b12_expand_orbit_ring_phase(u8 slot_multiplier)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -1328,8 +1328,8 @@
           "symbol": "mg_b12_contract_orbit_ring_phase",
           "signature": "void mg_b12_contract_orbit_ring_phase(u8 start_slot)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -1407,8 +1407,8 @@
           "symbol": "mg_b12_check_drop_bomb_and_dispatch",
           "signature": "void mg_b12_check_drop_bomb_and_dispatch(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
             "in_X": "cpu_x",
+            "in_Y": "cpu_y",
             "LAB_b808": "step_a"
           },
           "transformsApplied": [
@@ -1426,8 +1426,8 @@
           "symbol": "mg_b12_init_b2_bomb_slot_and_dispatch",
           "signature": "void mg_b12_init_b2_bomb_slot_and_dispatch(u8 projectile_slot)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1511,8 +1511,8 @@
           "symbol": "mg_b12_drift_four_sprites_and_dispatch",
           "signature": "void mg_b12_drift_four_sprites_and_dispatch(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1745,8 +1745,8 @@
           "signature": "void mg_b12_spawn_boss_projectile(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1894,8 +1894,8 @@
           "symbol": "mg_b12_dispatch_boss_state_b019",
           "signature": "void mg_b12_dispatch_boss_state_b019(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1936,7 +1936,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Streams 6 intro packets every 4 frames and initializes Snake's starting health (0x96), rank (1), and room mode (3) at step 16.",
+          "docstringSummary": "Streams 6 intro packets every 4 frames and initializes the player's starting health (0x96), rank (1), and room mode (3) at step 16.",
           "isZeroTellsVerified": true
         },
         {
@@ -1958,9 +1958,9 @@
           "symbol": "mg_b12_load_counted_packet_by_index",
           "signature": "void mg_b12_load_counted_packet_by_index(s8 packet_index)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
-            "cVar2": "signed_step",
-            "bVar3": "mask_byte"
+            "cVar2": "signed_step"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1977,9 +1977,9 @@
           "symbol": "mg_b12_load_counted_packet_by_offset",
           "signature": "void mg_b12_load_counted_packet_by_offset(u8 table_offset)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -2050,9 +2050,9 @@
           "symbol": "mg_b12_build_menu_vram_row_packets",
           "signature": "void mg_b12_build_menu_vram_row_packets(void)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte",
             "LAB_be63": "step_a",
             "LAB_be40": "step_b",
@@ -2073,8 +2073,8 @@
           "signature": "void mg_b12_flush_menu_vram_step_and_exit(u8 ppu_addr_hi)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "local_rename",

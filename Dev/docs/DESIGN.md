@@ -1,4 +1,4 @@
-# Research & Investigation Design: MetalGear-NintendoNES
+# Research & Investigation Design: IronFrame-OuterFortress-Cart-01-Decomp
 
 - **Design Profile:** `RESEARCH_LAB` (`LAB`)
 - **Current Shipped Baseline:** `v0.4.1` (`Implemented`)

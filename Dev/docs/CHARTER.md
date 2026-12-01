@@ -1,4 +1,4 @@
-# Project Charter: MetalGear-NintendoNES
+# Project Charter: IronFrame-OuterFortress-Cart-01-Decomp
 
 - **Studio / Group:** `Research`
 - **Project Lead:** `Stream`

@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-11-22T11:08:34.411Z",
-  "updatedAtUtc": "2026-11-22T11:08:34.411Z",
+  "generatedAtUtc": "2026-12-01T08:10:48.547Z",
+  "updatedAtUtc": "2026-12-01T08:10:48.547Z",
   "fileCount": 6,
   "symbolCount": 73,
   "files": [
@@ -49,8 +49,8 @@
           "symbol": "mg_b034_bank03_dispatch_actor_state",
           "signature": "void mg_b034_bank03_dispatch_actor_state(s8 slot_idx)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -84,8 +84,8 @@
           "symbol": "mg_b034_bank03_check_actor_player_hit",
           "signature": "void mg_b034_bank03_check_actor_player_hit(u8 slot_idx)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "uVar2": "next_byte",
             "bVar4": "idx_byte",
             "in_X": "cpu_x"
@@ -97,7 +97,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Checks 8-pixel proximity between Snake and actor slot_idx, decrementing health with SFX 0x2A on hit and updating actor state and sprite.",
+          "docstringSummary": "Checks 8-pixel proximity between the player and actor slot_idx, decrementing health with SFX 0x2A on hit and updating actor state and sprite",
           "isZeroTellsVerified": true
         },
         {
@@ -197,8 +197,8 @@
           "symbol": "mg_b034_pw_dispatch_submode",
           "signature": "void mg_b034_pw_dispatch_submode(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -336,9 +336,9 @@
           "symbol": "mg_b034_pw_compute_checksum",
           "signature": "u8 mg_b034_pw_compute_checksum(void)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
@@ -659,9 +659,9 @@
           "symbol": "mg_b034_ppu_flush_vram_queue_from",
           "signature": "u8 mg_b034_ppu_flush_vram_queue_from(u8 queue_offset)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "in_Y": "cpu_y",
             "LAB_bfb5": "step_a",
             "LAB_bf6b": "step_b"
@@ -681,8 +681,8 @@
           "signature": "u8 mg_b034_ppu_flush_vram_queue(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
             "bVar3": "mask_byte",
+            "cVar1": "signed_val",
             "bVar4": "idx_byte",
             "LAB_bf6b": "step_a"
           },
@@ -709,8 +709,8 @@
           "symbol": "mg_b034_dialog_dispatch_phase",
           "signature": "void mg_b034_dialog_dispatch_phase(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -727,8 +727,8 @@
           "symbol": "mg_b034_dialog_dispatch_speaker",
           "signature": "void mg_b034_dialog_dispatch_speaker(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -759,8 +759,8 @@
           "signature": "void mg_b034_dialog_draw_box_frame_6step(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "local_rename",
@@ -777,8 +777,8 @@
           "signature": "void mg_b034_dialog_draw_box_frame_8step(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "local_rename",
@@ -794,11 +794,11 @@
           "symbol": "mg_b034_dialog_tick_typewriter_and_prompt",
           "signature": "void mg_b034_dialog_tick_typewriter_and_prompt(void)",
           "localRenames": {
-            "cVar1": "signed_val",
-            "bVar2": "step_byte",
             "bVar3": "mask_byte",
-            "in_Y": "cpu_y",
+            "bVar2": "step_byte",
+            "cVar1": "signed_val",
             "in_X": "cpu_x",
+            "in_Y": "cpu_y",
             "code_r0xc74e": "step_a",
             "code_r0xc7ee": "step_b"
           },
@@ -891,8 +891,8 @@
           "symbol": "mg_b034_dialog_dispatch_close",
           "signature": "void mg_b034_dialog_dispatch_close(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -924,8 +924,8 @@
           "signature": "void mg_b034_dialog_restore_bg_and_close(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -951,9 +951,9 @@
           "symbol": "mg_b034_tick_binoculars_room_peek",
           "signature": "void mg_b034_tick_binoculars_room_peek(void)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
-            "cVar2": "signed_step",
-            "bVar3": "mask_byte"
+            "cVar2": "signed_step"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -970,8 +970,8 @@
           "symbol": "mg_b034_bank04_dispatch_actor_state",
           "signature": "void mg_b034_bank04_dispatch_actor_state(s8 slot_idx)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1014,7 +1014,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Checks proximity to Snake and, on odd frames, steps the actor along its scripted path in 0xBCA7 while updating its directional sprite.",
+          "docstringSummary": "Checks proximity to the player and, on odd frames, steps the actor along its scripted path in 0xBCA7 while updating its directional sprite.",
           "isZeroTellsVerified": true
         },
         {
@@ -1071,8 +1071,8 @@
           "signature": "void mg_b034_calc_player_to_actor_delta(u8 slot_idx)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -1081,7 +1081,7 @@
             "pcode_and_ptrs",
             "idiomatic_flow"
           ],
-          "docstringSummary": "Computes signed quadrant bits in 0xB0+slot_idx and absolute Y/X distances between Snake and actor slot_idx.",
+          "docstringSummary": "Computes signed quadrant bits in 0xB0+slot_idx and absolute Y/X distances between the player and actor slot_idx.",
           "isZeroTellsVerified": true
         }
       ]
@@ -1099,8 +1099,8 @@
           "signature": "u8 mg_b034_spawn_room_actors_from_table(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
@@ -1183,9 +1183,9 @@
           "symbol": "mg_b034_tick_ending_ascent_cutscene",
           "signature": "void mg_b034_tick_ending_ascent_cutscene(void)",
           "localRenames": {
-            "uVar1": "byte_val",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "uVar1": "byte_val",
             "LAB_82c3": "step_a"
           },
           "transformsApplied": [

@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-11-22T11:08:34.411Z",
-  "updatedAtUtc": "2026-11-22T11:08:34.411Z",
+  "generatedAtUtc": "2026-12-01T08:10:48.547Z",
+  "updatedAtUtc": "2026-12-01T08:10:48.547Z",
   "fileCount": 5,
   "symbolCount": 136,
   "files": [
@@ -34,8 +34,8 @@
           "localRenames": {
             "bStack0000": "saved_acc",
             "dir_index_00": "dir_index_cur",
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "local_rename",
@@ -164,10 +164,10 @@
           "signature": "void mg_fxb_pathfind_actor_to_player(s8 actor_slot)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "cVar4": "signed_flag",
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
+            "bVar2": "step_byte",
+            "cVar4": "signed_flag",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -184,10 +184,10 @@
           "symbol": "mg_fxb_calc_actor_dist_sq",
           "signature": "void mg_fxb_calc_actor_dist_sq(s8 dir_index,u8 actor_slot)",
           "localRenames": {
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar5": "flag_byte",
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
@@ -220,8 +220,8 @@
           "localRenames": {
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "in_Y": "cpu_y",
             "in_X": "cpu_x",
+            "in_Y": "cpu_y",
             "LAB_dcaa": "step_a",
             "LAB_dc6b": "step_b"
           },
@@ -254,9 +254,9 @@
           "signature": "u8 mg_fxa_step_actor_patrol_script(u8 actor_idx)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -274,9 +274,9 @@
           "signature": "u8 mg_fxb_step_actor_patrol_script(u8 actor_slot)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -360,9 +360,9 @@
           "symbol": "mg_fxb_dispatch_actor_dir_step",
           "signature": "void mg_fxb_dispatch_actor_dir_step(u8 step_flags)",
           "localRenames": {
-            "in_Y": "cpu_y",
+            "in_N": "cpu_neg",
             "in_X": "cpu_x",
-            "in_N": "cpu_neg"
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -512,8 +512,8 @@
           "signature": "void mg_fxb_update_actor_chase_step(s8 actor_slot)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
+            "bVar1": "temp_byte",
             "cVar3": "signed_delta",
             "in_X": "cpu_x"
           },
@@ -531,10 +531,10 @@
           "symbol": "mg_fxb_choose_actor_chase_dir",
           "signature": "u8 mg_fxb_choose_actor_chase_dir(u8 actor_slot)",
           "localRenames": {
-            "cVar4": "signed_flag",
-            "bVar2": "step_byte",
             "bVar3": "mask_byte",
             "bVar1": "temp_byte",
+            "bVar2": "step_byte",
+            "cVar4": "signed_flag",
             "in_X": "cpu_x",
             "in_Z": "cpu_zero"
           },
@@ -606,9 +606,9 @@
           "symbol": "mg_fxa_update_actor_projectile",
           "signature": "void mg_fxa_update_actor_projectile(u8 actor_idx)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -634,8 +634,8 @@
           "symbol": "mg_fxb_tick_demo_mode_state",
           "signature": "void mg_fxb_tick_demo_mode_state(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -777,8 +777,8 @@
           "symbol": "mg_fxa_dispatch_room_init_mode",
           "signature": "void mg_fxa_dispatch_room_init_mode(void)",
           "localRenames": {
-            "in_Y": "cpu_y",
-            "in_X": "cpu_x"
+            "in_X": "cpu_x",
+            "in_Y": "cpu_y"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -896,9 +896,9 @@
           "symbol": "mg_fxa_queue_hud_and_bank2_digits",
           "signature": "void mg_fxa_queue_hud_and_bank2_digits(s8 digit_steps)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "cVar1": "signed_val",
             "bVar2": "step_byte",
-            "bVar3": "mask_byte",
             "in_X": "cpu_x",
             "in_Z": "cpu_zero",
             "LAB_bfd0": "step_a",
@@ -948,8 +948,8 @@
           "signature": "void mg_fxb_tick_gameplay_and_score_hud(s8 bcd_steps)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
             "bVar3": "mask_byte",
+            "cVar1": "signed_val",
             "in_X": "cpu_x"
           },
           "transformsApplied": [
@@ -1028,9 +1028,9 @@
           "symbol": "mg_fxb_expand_room_metatile",
           "signature": "void mg_fxb_expand_room_metatile(u8 metatile_id)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
@@ -1089,11 +1089,11 @@
           "symbol": "mg_fxa_check_room_hostage_flag",
           "signature": "void mg_fxa_check_room_hostage_flag(void)",
           "localRenames": {
-            "bVar5": "flag_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
-            "bVar4": "idx_byte",
-            "uVar2": "next_byte"
+            "bVar1": "temp_byte",
+            "uVar2": "next_byte",
+            "bVar5": "flag_byte",
+            "bVar4": "idx_byte"
           },
           "transformsApplied": [
             "local_rename",
@@ -1109,10 +1109,10 @@
           "symbol": "mg_fxb_update_prisoners_and_objectives",
           "signature": "void mg_fxb_update_prisoners_and_objectives(void)",
           "localRenames": {
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar5": "flag_byte",
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte",
             "LAB_f77c": "step_a",
             "LAB_f80f": "step_b",
@@ -1135,8 +1135,8 @@
           "localRenames": {
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "cVar3": "signed_delta",
-            "bVar4": "idx_byte"
+            "bVar4": "idx_byte",
+            "cVar3": "signed_delta"
           },
           "transformsApplied": [
             "dead_stack_elim",
@@ -1153,10 +1153,10 @@
           "symbol": "mg_fxa_spawn_room_item_sprites",
           "signature": "void mg_fxa_spawn_room_item_sprites(void)",
           "localRenames": {
-            "cVar3": "signed_delta",
+            "bVar1": "temp_byte",
             "bVar5": "flag_byte",
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
+            "cVar3": "signed_delta",
             "bVar4": "idx_byte",
             "LAB_f992": "step_a",
             "LAB_f9c7": "step_b"
@@ -1175,10 +1175,10 @@
           "symbol": "mg_fxb_check_item_pickup",
           "signature": "void mg_fxb_check_item_pickup(void)",
           "localRenames": {
+            "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar5": "flag_byte",
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
-            "bVar3": "mask_byte",
             "bVar4": "idx_byte",
             "LAB_faa5": "step_a",
             "LAB_fa5a": "step_b",
@@ -1202,8 +1202,8 @@
           "signature": "void mg_fxa_collect_supply_item(u8 item_id)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
@@ -1280,11 +1280,11 @@
           "symbol": "mg_fxb_update_player_action_and_sprite",
           "signature": "void mg_fxb_update_player_action_and_sprite(void)",
           "localRenames": {
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
-            "in_Y": "cpu_y",
+            "bVar1": "temp_byte",
+            "bVar2": "step_byte",
             "in_X": "cpu_x",
+            "in_Y": "cpu_y",
             "LAB_e249": "step_a",
             "LAB_e22f": "step_b",
             "LAB_e210": "step_c"
@@ -1336,8 +1336,8 @@
           "symbol": "mg_fxb_update_player_movement",
           "signature": "void mg_fxb_update_player_movement(u8 move_tile)",
           "localRenames": {
-            "uVar2": "next_byte",
             "bVar1": "temp_byte",
+            "uVar2": "next_byte",
             "in_Y": "cpu_y",
             "LAB_e46b": "step_a",
             "LAB_e49f": "step_b",
@@ -1523,10 +1523,10 @@
           "symbol": "mg_fxb_update_guard_vision_and_alert",
           "signature": "void mg_fxb_update_guard_vision_and_alert(void)",
           "localRenames": {
-            "cVar2": "signed_step",
-            "bVar5": "flag_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
+            "bVar5": "flag_byte",
+            "cVar2": "signed_step",
             "bVar4": "idx_byte",
             "LAB_e814": "step_a",
             "LAB_e83c": "step_b",
@@ -1599,8 +1599,8 @@
           "signature": "void mg_fxb_update_player_damage_and_blink(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte",
             "LAB_ea54": "step_a",
             "LAB_ea90": "step_b"
@@ -1621,8 +1621,8 @@
           "signature": "void mg_fxb_check_player_actor_overlap(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte",
             "LAB_ea54": "step_a",
             "LAB_ea90": "step_b"
@@ -1848,11 +1848,11 @@
           "symbol": "mg_fxa_scan_horizontal_doors",
           "signature": "void mg_fxa_scan_horizontal_doors(void)",
           "localRenames": {
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
-            "bVar4": "idx_byte",
+            "bVar1": "temp_byte",
             "cVar5": "signed_idx",
+            "bVar2": "step_byte",
+            "bVar4": "idx_byte",
             "LAB_ed24": "step_a"
           },
           "transformsApplied": [
@@ -1870,11 +1870,11 @@
           "symbol": "mg_fxb_open_elevator_or_gate",
           "signature": "void mg_fxb_open_elevator_or_gate(u8 door_table_idx)",
           "localRenames": {
-            "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
-            "bVar4": "idx_byte",
+            "bVar1": "temp_byte",
             "cVar5": "signed_idx",
+            "bVar2": "step_byte",
+            "bVar4": "idx_byte",
             "in_Y": "cpu_y",
             "LAB_ed24": "step_a"
           },
@@ -1923,9 +1923,9 @@
           "symbol": "mg_fxb_handle_room_door_or_elevator",
           "signature": "void mg_fxb_handle_room_door_or_elevator(u8 door_offset)",
           "localRenames": {
+            "bVar3": "mask_byte",
             "bVar1": "temp_byte",
             "cVar2": "signed_step",
-            "bVar3": "mask_byte",
             "in_Y": "cpu_y",
             "LAB_edb9": "step_a"
           },
@@ -2093,9 +2093,9 @@
           "signature": "void mg_fxb_update_player_weapons_and_bombs(void)",
           "localRenames": {
             "bStack0000": "saved_acc",
-            "cVar2": "signed_step",
             "cVar1": "signed_val",
             "bVar3": "mask_byte",
+            "cVar2": "signed_step",
             "bVar4": "idx_byte",
             "LAB_f0c3": "step_a",
             "LAB_f0a8": "step_b",
@@ -2116,8 +2116,8 @@
           "signature": "void mg_fxa_step_projectile_movement(u8 direction)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
             "bVar3": "mask_byte",
+            "cVar1": "signed_val",
             "LAB_f11c": "step_a",
             "LAB_f178": "step_b"
           },
@@ -2172,8 +2172,8 @@
           "signature": "u8 mg_fxb_step_active_projectile(u8 dir_index)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte",
             "LAB_f1c6": "step_a",
             "LAB_f178": "step_b",
@@ -2196,9 +2196,9 @@
           "symbol": "mg_fxb_check_projectile_collision",
           "signature": "u8 mg_fxb_check_projectile_collision(u8 proj_slot)",
           "localRenames": {
-            "bVar1": "temp_byte",
             "bVar2": "step_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "in_X": "cpu_x",
             "LAB_f2af": "step_a",
             "LAB_f2b1": "step_b"
@@ -2275,8 +2275,8 @@
           "signature": "void mg_fxa_queue_hud_health_and_rank(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "cVar1": "signed_val",
-            "bVar3": "mask_byte"
+            "bVar3": "mask_byte",
+            "cVar1": "signed_val"
           },
           "transformsApplied": [
             "local_rename",
@@ -2292,9 +2292,9 @@
           "symbol": "mg_fxb_init_room_boss_encounter",
           "signature": "void mg_fxb_init_room_boss_encounter(void)",
           "localRenames": {
-            "cVar2": "signed_step",
             "bVar3": "mask_byte",
             "bVar1": "temp_byte",
+            "cVar2": "signed_step",
             "in_Z": "cpu_zero",
             "LAB_f451": "step_a",
             "LAB_f429": "step_b"
@@ -2314,8 +2314,8 @@
           "symbol": "mg_fxb_update_boss_encounter",
           "signature": "void mg_fxb_update_boss_encounter(void)",
           "localRenames": {
-            "bVar2": "step_byte",
             "cVar1": "signed_val",
+            "bVar2": "step_byte",
             "in_Z": "cpu_zero",
             "in_Y": "cpu_y"
           },
@@ -2335,8 +2335,8 @@
           "signature": "u8 mg_fxa_is_room_item_uncollected(void)",
           "localRenames": {
             "bVar2": "step_byte",
-            "bVar1": "temp_byte",
             "bVar3": "mask_byte",
+            "bVar1": "temp_byte",
             "bVar4": "idx_byte"
           },
           "transformsApplied": [
