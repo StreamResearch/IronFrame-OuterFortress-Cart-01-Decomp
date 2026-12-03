@@ -3,7 +3,7 @@
 - **Studio / Group:** `Research`
 - **Project Lead:** `Stream`
 - **Role & Cluster:** `research` · `Research Tracks` (`LAB`, `v0.4.1`)
-- **Last Reviewed:** `2026-12-01`
+- **Last Reviewed:** `2026-12-02`
 
 ---
 
@@ -17,6 +17,7 @@ Clean-room 6502 decompilation research, binary format specifications, and portab
 - [x] **Cohesive Domain C Modules, Resolved Symbols & Multi-Tier Snapshots (`v0.2.0`)** — Replaced all `68` line-split fragments with `26` cohesive domain C modules (`10` fixed-bank core + `16` switchable-bank overlay modules), resolved all `299` raw symbol aliases and `44` raw cross-bank declarations (`0` remaining raw tokens), synthesized `8` bank/signature adapters, preserved raw/sliced/mapped local tier snapshots, and verified `18/18` offline `unittest` cases, `14/14` integrity checks, `10/10` host parity checks, `8/8` ROM banks (`CRC32=25BA3D04`), and the strict clean-room `v0.2.0` `.decomp` bundle.
 - [x] **Clean Idiomatic C & Zero-Warning Parity (`v0.3.0`)** — AST-normalized all `26` C modules and `8` headers (`34` C/header files, `507` symbols, `0` decompiler tells), removed `.clangd` diagnostic suppressions, compiled `26/26` modules with `0` errors and `0` warnings under `-Wall -Wextra -Wno-unused-parameter`, verified `10/10` host subsystem parity assertions, `20/20` offline `unittest` cases, `15/15` `verify_track_d5.py` checks (`9/9` synthetic), `8/8` ROM banks (`CRC32=25BA3D04`), `36` files in `Corpus/readable/`, `5` zero-body rewrite shards, and the strict `47`-entry `v0.3.0` `.decomp` bundle.
 - [x] **Execution Lockstep, Bank Decoders & Specification Spokes (`v0.4.0`)** — Verified `650`-frame / `5`-scene C11 `NesBus` execution lockstep (`mismatchedFrames: 0` against Mesen 2.1.1 with `$0100-$01FF` hardware stack masked, `reCart` `InterpreterOracle` differential witness, and `8/8` linked clean C11 checkpoints), delivered `4` clean-room Bank `1..4` and `BANK_06` decoders (`unresolvedFieldCount: 0`) alongside `4` `Dev/docs/specifications/*.md` chapters, and passed `25/25` offline `unittest` cases (`-W error`), `17/17` full (`11/11` synthetic) `verify_track_d5.py` checks, and the strict `55`-entry `v0.4.0` `.decomp` bundle.
+- [ ] **Byte-Exact & Archival Gold Reference (`v1.0.0`)** — Certify fresh-clone clean-room BYO-ROM archival Gold verification (`CRC32=25BA3D04`), finalize technical manuals, and publish the non-prerelease Gold release.
 
 ---
 
