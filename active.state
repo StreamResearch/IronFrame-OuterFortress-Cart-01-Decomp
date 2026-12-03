@@ -15,8 +15,8 @@
   "productionSubpath": null,
   "supersededBy": null,
   "tasklistDetailLevel": 3,
-  "openTaskCount": 5,
-  "completedTaskCount": 16,
+  "openTaskCount": 4,
+  "completedTaskCount": 17,
   "projectLead": "Stream",
   "openReportCount": 1,
   "isPublicRepo": true,
@@ -44,7 +44,7 @@
     "isTessaSynced": true
   },
   "notes": "v0.4.1 (D4b Execution Parity, Format Decoders & Clean-Root Pages Polish) builds on v0.4.0 C11 NesBus (650 frames / 5 scenes, $0100-$01FF hardware stack masked, mismatchedFrames=0 against Mesen 2.1.1 + reCart.Core.dll InterpreterOracle witness + 8/8 D4_CleanSource C checkpoints) and 4 Bank 1..4 & BANK_06 decoders (unresolvedFieldCount=0) with clean-root GitHub Pages path alignment, repaired repo-relative doc links, dynamic reCart build discovery, 27/27 offline unittest (-W error), 16/17 full (11/11 synthetic) verify_track_d5 (external R&D study_verifier clean-root drift filed separately), 26/26 0-warn 0-tell C11 + 10/10 D4a, 8/8 D5 CRC32=25ba3d04, and 55-entry strict v0.4.1 .decomp. requireHumanReviewBeforePush=false; requireCleanRoomCheckBeforePush=true.",
-  "updatedAtUtc": "2026-12-03T04:23:19Z",
+  "updatedAtUtc": "2026-12-03T04:30:39Z",
   "projectRole": "research",
   "projectCluster": "Research Tracks",
   "requireCleanRoomCheckBeforePush": true
