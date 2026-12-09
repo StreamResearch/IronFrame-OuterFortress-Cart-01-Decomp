@@ -145,7 +145,7 @@ def rewrite_headers(inc_dir: Path, schemas: dict[str, Any]) -> None:
     ov, gmap = schemas["overrides"], schemas["globalsMap"]
     seen = {g["name"] for g in gmap}
     g_lines = [
-        '#pragma once\n#include "metalgear_types.h"\n', "/* D3 mapped globals (2324 mapped + deduplicated synthetic entries) */",
+        '#pragma once\n#include "metalgear_types.h"\n', f"/* D3 mapped globals ({len(gmap)} mapped + deduplicated synthetic entries) */",
         *[f"{_format_c_decl(g['c_type'], g['name'])} /* {g['address']} [{g['program_scope']}] */" for g in gmap],
     ]
     for ent in ov.get("syntheticGlobals") or []:

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "gameId": "ironframe-outerfortress-cart-01",
+  "generatedAtUtc": "2026-12-09T10:38:32.609Z",
+  "isPassed": true,
+  "mismatchedBytes": 0,
+  "unresolvedFieldCount": 0,
+  "matchedBinaryCount": 8,
+  "fileSizeBytes": 131088,
+  "crc32Hex": "25ba3d04",
+  "sha256Hex": "79095355436222161cb3841ff9b5c7a572e77af11461935e433bd6e8dfd0f164",
+  "assertionsPassedCount": 7,
+  "assertionsTotalCount": 7,
+  "checks": [
+    {
+      "name": "byo_rom_fresh_unpack",
+      "isPassed": true,
+      "detail": "src=IronFrame_D5.nes, prg=8/8, disasm=8/8, layout=True, bad=[]"
+    },
+    {
+      "name": "d5_clean_roundtrip_reassembly",
+      "isPassed": true,
+      "detail": "bins=8/8, diff=0, crc=25ba3d04"
+    },
+    {
+      "name": "d5_byte_exact_tier_snapshot",
+      "isPassed": true,
+      "detail": "asm=8/8 bytes=131088 crc=25ba3d04"
+    },
+    {
+      "name": "d4_clean_source_and_s4_parity",
+      "isPassed": true,
+      "detail": "d4=True(mods=26,tells=0), s4=True"
+    },
+    {
+      "name": "d4b_execution_lockstep_parity",
+      "isPassed": true,
+      "detail": "oracle=mesen, mismatched=0, assertions=7/7, checks=7"
+    },
+    {
+      "name": "bank_decoders_and_spec_spokes",
+      "isPassed": true,
+      "detail": "dec=True(unres=0), mappedGlobals=516, unresolved=0, spokes=4/4, cleanroom_spokes_ok=True"
+    },
+    {
+      "name": "decomp_bundle_cleanroom_strict",
+      "isPassed": true,
+      "detail": "entries=62, sha=2624ae0170b6d44c"
+    }
+  ],
+  "notes": "Certified clean-room D5 byte-exact BYO-ROM round-trip and S5 archival reference Gold."
+}

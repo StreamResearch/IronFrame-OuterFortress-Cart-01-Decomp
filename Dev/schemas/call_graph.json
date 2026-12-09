@@ -34,57 +34,6 @@
     ]
   },
   "functions": {
-    "BANK_00.prg@000099a8": {
-      "program": "BANK_00.prg",
-      "address": "0x000099a8",
-      "ghidra_name": "FUN_99a8",
-      "safe_name": "FUN_99a8",
-      "size": 5,
-      "signature": "void FUN_99a8(byte param_1);",
-      "is_sdk": false,
-      "is_gte": false,
-      "uses_gte_flag": false,
-      "c_lines": 15,
-      "decomp_ok": true,
-      "direct_callers": [
-        "PRG_FIXED_07.prg@0000c001",
-        "PRG_FIXED_07.prg@0000c189",
-        "PRG_FIXED_07.prg@0000c253",
-        "PRG_FIXED_07.prg@0000c5e1",
-        "PRG_FIXED_07.prg@0000d7ed",
-        "PRG_FIXED_07.prg@0000e233",
-        "PRG_FIXED_07.prg@0000e3a6",
-        "PRG_FIXED_07.prg@0000e5bf",
-        "PRG_FIXED_07.prg@0000e7fe",
-        "PRG_FIXED_07.prg@0000ea03",
-        "PRG_FIXED_07.prg@0000ea38",
-        "PRG_FIXED_07.prg@0000eb9b",
-        "PRG_FIXED_07.prg@0000ecc5",
-        "PRG_FIXED_07.prg@0000ee7a",
-        "PRG_FIXED_07.prg@0000ee9f",
-        "PRG_FIXED_07.prg@0000eebc",
-        "PRG_FIXED_07.prg@0000eef9",
-        "PRG_FIXED_07.prg@0000ef1f",
-        "PRG_FIXED_07.prg@0000ef55",
-        "PRG_FIXED_07.prg@0000ef60",
-        "PRG_FIXED_07.prg@0000f082",
-        "PRG_FIXED_07.prg@0000f1ed",
-        "PRG_FIXED_07.prg@0000f252",
-        "PRG_FIXED_07.prg@0000f4d7",
-        "PRG_FIXED_07.prg@0000f74c",
-        "PRG_FIXED_07.prg@0000f89d",
-        "PRG_FIXED_07.prg@0000f9e7",
-        "PRG_FIXED_07.prg@0000fbea",
-        "PRG_FIXED_07.prg@0000ff5d"
-      ],
-      "direct_callees": [],
-      "unresolved_callees": [],
-      "dat_refs": [],
-      "strings": [],
-      "gte_calls": [],
-      "mmio_accesses": [],
-      "wave": 0
-    },
     "BANK_00.prg@0000a73e": {
       "program": "BANK_00.prg",
       "address": "0x0000a73e",
@@ -1084,57 +1033,6 @@
       "mmio_accesses": [],
       "wave": 0
     },
-    "BANK_01.prg@000099a8": {
-      "program": "BANK_01.prg",
-      "address": "0x000099a8",
-      "ghidra_name": "FUN_99a8",
-      "safe_name": "FUN_99a8",
-      "size": 2,
-      "signature": "void FUN_99a8(undefined1 param_1,byte param_2);",
-      "is_sdk": false,
-      "is_gte": false,
-      "uses_gte_flag": false,
-      "c_lines": 17,
-      "decomp_ok": true,
-      "direct_callers": [
-        "PRG_FIXED_07.prg@0000c001",
-        "PRG_FIXED_07.prg@0000c189",
-        "PRG_FIXED_07.prg@0000c253",
-        "PRG_FIXED_07.prg@0000c5e1",
-        "PRG_FIXED_07.prg@0000d7ed",
-        "PRG_FIXED_07.prg@0000e233",
-        "PRG_FIXED_07.prg@0000e3a6",
-        "PRG_FIXED_07.prg@0000e5bf",
-        "PRG_FIXED_07.prg@0000e7fe",
-        "PRG_FIXED_07.prg@0000ea03",
-        "PRG_FIXED_07.prg@0000ea38",
-        "PRG_FIXED_07.prg@0000eb9b",
-        "PRG_FIXED_07.prg@0000ecc5",
-        "PRG_FIXED_07.prg@0000ee7a",
-        "PRG_FIXED_07.prg@0000ee9f",
-        "PRG_FIXED_07.prg@0000eebc",
-        "PRG_FIXED_07.prg@0000eef9",
-        "PRG_FIXED_07.prg@0000ef1f",
-        "PRG_FIXED_07.prg@0000ef55",
-        "PRG_FIXED_07.prg@0000ef60",
-        "PRG_FIXED_07.prg@0000f082",
-        "PRG_FIXED_07.prg@0000f1ed",
-        "PRG_FIXED_07.prg@0000f252",
-        "PRG_FIXED_07.prg@0000f4d7",
-        "PRG_FIXED_07.prg@0000f74c",
-        "PRG_FIXED_07.prg@0000f89d",
-        "PRG_FIXED_07.prg@0000f9e7",
-        "PRG_FIXED_07.prg@0000fbea",
-        "PRG_FIXED_07.prg@0000ff5d"
-      ],
-      "direct_callees": [],
-      "unresolved_callees": [],
-      "dat_refs": [],
-      "strings": [],
-      "gte_calls": [],
-      "mmio_accesses": [],
-      "wave": 0
-    },
     "BANK_01.prg@0000b7ea": {
       "program": "BANK_01.prg",
       "address": "0x0000b7ea",
@@ -1162,48 +1060,6 @@
       "gte_calls": [],
       "mmio_accesses": [],
       "wave": 3
-    },
-    "BANK_02.prg@00009956": {
-      "program": "BANK_02.prg",
-      "address": "0x00009956",
-      "ghidra_name": "FUN_9956",
-      "safe_name": "FUN_9956",
-      "size": 1,
-      "signature": "void FUN_9956(void);",
-      "is_sdk": false,
-      "is_gte": false,
-      "uses_gte_flag": false,
-      "c_lines": 15,
-      "decomp_ok": true,
-      "direct_callers": [],
-      "direct_callees": [],
-      "unresolved_callees": [],
-      "dat_refs": [],
-      "strings": [],
-      "gte_calls": [],
-      "mmio_accesses": [],
-      "wave": 0
-    },
-    "BANK_02.prg@0000ac54": {
-      "program": "BANK_02.prg",
-      "address": "0x0000ac54",
-      "ghidra_name": "FUN_ac54",
-      "safe_name": "FUN_ac54",
-      "size": 6,
-      "signature": "void FUN_ac54(void);",
-      "is_sdk": false,
-      "is_gte": false,
-      "uses_gte_flag": false,
-      "c_lines": 17,
-      "decomp_ok": true,
-      "direct_callers": [],
-      "direct_callees": [],
-      "unresolved_callees": [],
-      "dat_refs": [],
-      "strings": [],
-      "gte_calls": [],
-      "mmio_accesses": [],
-      "wave": 0
     },
     "BANK_02.prg@0000b013": {
       "program": "BANK_02.prg",
@@ -7508,8 +7364,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c0b8",
         "PRG_FIXED_07.prg@0000c0f7",
@@ -7905,8 +7759,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c42d",
         "PRG_FIXED_07.prg@0000c673",
@@ -8176,8 +8028,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -9040,8 +8890,6 @@
         "PRG_FIXED_07.prg@0000e96a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -10825,9 +10673,7 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
         "BANK_00.prg@0000aa0c",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c932",
         "PRG_FIXED_07.prg@0000c942",
@@ -12361,8 +12207,6 @@
         "PRG_FIXED_07.prg@0000e16f"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c6b7",
         "PRG_FIXED_07.prg@0000e3a6",
@@ -12410,8 +12254,6 @@
         "PRG_FIXED_07.prg@0000e233"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -12677,8 +12519,6 @@
         "PRG_FIXED_07.prg@0000e49a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e55f",
         "PRG_FIXED_07.prg@0000e640"
@@ -12839,8 +12679,6 @@
         "PRG_FIXED_07.prg@0000d80a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e55f"
       ],
@@ -13011,8 +12849,6 @@
         "PRG_FIXED_07.prg@0000d80a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000ea38"
       ],
@@ -13055,8 +12891,6 @@
         "PRG_FIXED_07.prg@0000ea03"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e968"
       ],
@@ -13202,8 +13036,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000ebc7",
         "PRG_FIXED_07.prg@0000ebce",
@@ -13485,8 +13317,6 @@
         "PRG_FIXED_07.prg@0000ece4"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000ec39",
         "PRG_FIXED_07.prg@0000ec5a"
@@ -13737,8 +13567,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -13765,8 +13593,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -13794,8 +13620,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -13825,8 +13649,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e9c1"
       ],
@@ -13855,8 +13677,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -13887,8 +13707,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -13914,8 +13732,6 @@
       "decomp_ok": true,
       "direct_callers": [],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e9c1"
       ],
@@ -13950,8 +13766,6 @@
         "PRG_FIXED_07.prg@0000d80a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e9c1",
         "PRG_FIXED_07.prg@0000f162",
@@ -14118,8 +13932,6 @@
         "PRG_FIXED_07.prg@0000da6a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000e55f",
         "PRG_FIXED_07.prg@0000f162",
@@ -14160,8 +13972,6 @@
         "PRG_FIXED_07.prg@0000f082"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000f2cc"
       ],
@@ -14388,8 +14198,6 @@
         "PRG_FIXED_07.prg@0000f469"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000f507"
       ],
@@ -14587,8 +14395,6 @@
         "PRG_FIXED_07.prg@0000d80a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000f89d"
       ],
@@ -14630,8 +14436,6 @@
         "PRG_FIXED_07.prg@0000f74c"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8"
       ],
       "unresolved_callees": [],
@@ -14702,8 +14506,6 @@
         "PRG_FIXED_07.prg@0000d80a"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000fb29"
       ],
@@ -14871,8 +14673,6 @@
         "PRG_FIXED_07.prg@0000df44"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c94a"
       ],
@@ -15074,8 +14874,6 @@
         "PRG_FIXED_07.prg@0000c104"
       ],
       "direct_callees": [
-        "BANK_00.prg@000099a8",
-        "BANK_01.prg@000099a8",
         "BANK_06.prg@000099a8",
         "PRG_FIXED_07.prg@0000c14b",
         "PRG_FIXED_07.prg@0000c43d",
@@ -15117,6 +14915,86 @@
       "gte_calls": [],
       "mmio_accesses": [],
       "wave": 0
+    },
+    "BANK_00.prg@0000ac54": {
+      "program": "BANK_00.prg",
+      "address": "0x0000ac54",
+      "ghidra_name": "FUN_ac54",
+      "safe_name": "FUN_ac54",
+      "size": 78,
+      "signature": "void FUN_ac54(void);",
+      "is_sdk": false,
+      "is_gte": false,
+      "uses_gte_flag": false,
+      "c_lines": 20,
+      "decomp_ok": true,
+      "direct_callers": [
+        "PRG_FIXED_07.prg@0000fb98"
+      ],
+      "direct_callees": [
+        "PRG_FIXED_07.prg@0000d513"
+      ],
+      "wave": 1
+    },
+    "BANK_00.prg@0000aca2": {
+      "program": "BANK_00.prg",
+      "address": "0x0000aca2",
+      "ghidra_name": "FUN_aca2",
+      "safe_name": "FUN_aca2",
+      "size": 78,
+      "signature": "void FUN_aca2(void);",
+      "is_sdk": false,
+      "is_gte": false,
+      "uses_gte_flag": false,
+      "c_lines": 20,
+      "decomp_ok": true,
+      "direct_callers": [
+        "PRG_FIXED_07.prg@0000fb98"
+      ],
+      "direct_callees": [
+        "PRG_FIXED_07.prg@0000d513"
+      ],
+      "wave": 1
+    },
+    "BANK_00.prg@0000ad1c": {
+      "program": "BANK_00.prg",
+      "address": "0x0000ad1c",
+      "ghidra_name": "FUN_ad1c",
+      "safe_name": "FUN_ad1c",
+      "size": 78,
+      "signature": "void FUN_ad1c(void);",
+      "is_sdk": false,
+      "is_gte": false,
+      "uses_gte_flag": false,
+      "c_lines": 20,
+      "decomp_ok": true,
+      "direct_callers": [
+        "PRG_FIXED_07.prg@0000fb98"
+      ],
+      "direct_callees": [
+        "PRG_FIXED_07.prg@0000d513"
+      ],
+      "wave": 1
+    },
+    "BANK_00.prg@0000adbc": {
+      "program": "BANK_00.prg",
+      "address": "0x0000adbc",
+      "ghidra_name": "FUN_adbc",
+      "safe_name": "FUN_adbc",
+      "size": 78,
+      "signature": "void FUN_adbc(void);",
+      "is_sdk": false,
+      "is_gte": false,
+      "uses_gte_flag": false,
+      "c_lines": 20,
+      "decomp_ok": true,
+      "direct_callers": [
+        "PRG_FIXED_07.prg@0000fb98"
+      ],
+      "direct_callees": [
+        "PRG_FIXED_07.prg@0000d513"
+      ],
+      "wave": 1
     }
   }
 }

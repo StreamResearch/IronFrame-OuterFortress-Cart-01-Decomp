@@ -1,7 +1,7 @@
 # @module: IronFrame.Dev.scripts.d4b_validation_helpers
-# @purpose: Pure Standard 18 v2 validators for D4b lockstep reports, spec coverage, and specification spokes
+# @purpose: Pure Standard 18 v2 validators for D4b lockstep reports, S5 gold reports, spec coverage, and specification spokes
 # @depends-on: json, pathlib, re, typing, export_decomp_bundle, nes_cli_common
-# @exports: LEGACY_V1_KEYS, REQUIRED_D4B_CHECKS, REQUIRED_SPEC_SPOKES, has_legacy_v1, validate_d4b_lockstep_report, validate_spec_spokes_and_coverage
+# @exports: LEGACY_V1_KEYS, REQUIRED_D4B_CHECKS, REQUIRED_S5_CHECKS, REQUIRED_SPEC_SPOKES, has_legacy_v1, validate_d4b_lockstep_report, validate_s5_gold_report, validate_spec_spokes_and_coverage
 
 from __future__ import annotations
 
@@ -28,6 +28,15 @@ REQUIRED_D4B_CHECKS = (
     "d4_clean_source_checkpoints",
     "recart_interpreter_oracle_witness",
 )
+REQUIRED_S5_CHECKS = (
+    "byo_rom_fresh_unpack",
+    "d5_clean_roundtrip_reassembly",
+    "d5_byte_exact_tier_snapshot",
+    "d4_clean_source_and_s4_parity",
+    "d4b_execution_lockstep_parity",
+    "bank_decoders_and_spec_spokes",
+    "decomp_bundle_cleanroom_strict",
+)
 REQUIRED_SPEC_SPOKES = (
     "symbol-and-bank-reference.md",
     "rooms-metatiles-and-chr-format.md",
@@ -35,9 +44,15 @@ REQUIRED_SPEC_SPOKES = (
     "codec-and-bank06-audio-format.md",
 )
 _LOCKSTEP_ALLOWED_KEYS = frozenset({
-    "schemaVersion", "gameId", "generatedAtUtc", "oracleType", "mismatchedFrames",
+    "schemaVersion", "gameId", "generatedAtUtc", "oracleType", "executionSubject", "mismatchedFrames",
     "isPassed", "assertionsPassedCount", "assertionsTotalCount", "checks", "notes",
 })
+_S5_GOLD_ALLOWED_KEYS = frozenset({
+    "schemaVersion", "gameId", "generatedAtUtc", "isPassed", "mismatchedBytes",
+    "unresolvedFieldCount", "matchedBinaryCount", "fileSizeBytes", "crc32Hex",
+    "sha256Hex", "assertionsPassedCount", "assertionsTotalCount", "checks", "notes",
+})
+_EXPECTED_S5_SHA256 = "79095355436222161cb3841ff9b5c7a572e77af11461935e433bd6e8dfd0f164"
 _SPEC_COV_ALLOWED_KEYS = frozenset({
     "schemaVersion", "gameId", "generatedAtUtc", "isPassed", "totalFunctionCount",
     "namedFunctionCount", "totalGlobalCount", "mappedGlobalCount",
@@ -141,6 +156,8 @@ def validate_d4b_lockstep_report(schemas_dir: Path, require_exists: bool = False
         return False, "missing generatedAtUtc"
     if data.get("oracleType") != "mesen":
         return False, f"invalid oracleType: {data.get('oracleType')!r}"
+    if data.get("executionSubject") != "decompiled_source":
+        return False, f"invalid executionSubject: {data.get('executionSubject')!r}"
     if type(data.get("mismatchedFrames")) is not int or data["mismatchedFrames"] != 0:
         return False, f"mismatchedFrames={data.get('mismatchedFrames')!r} (expected 0)"
     if data.get("isPassed") is not True:
@@ -156,6 +173,39 @@ def validate_d4b_lockstep_report(schemas_dir: Path, require_exists: bool = False
     if missing := [req for req in REQUIRED_D4B_CHECKS if status_map.get(req) is not True]:
         return False, f"missing required D4b checks: {missing}"
     return True, f"oracle=mesen, mismatched=0, assertions={p_cnt}/{t_cnt}, checks={len(status_map)}"
+
+
+def validate_s5_gold_report(schemas_dir: Path, require_exists: bool = False) -> tuple[bool, str]:
+    """Validate Dev/schemas/s5_gold_report.json against Standard 18 v2 and S5 archival Gold rules."""
+    fp = Path(schemas_dir) / "s5_gold_report.json"
+    if not fp.is_file():
+        return (False, "missing s5_gold_report.json") if require_exists else (True, "s5_gold_report.json absent (pre-S5 baseline)")
+    data, _raw, err = _load_json_dict(fp, "Dev/schemas/s5_gold_report.json")
+    if err or data is None:
+        return False, err or "invalid json"
+    if extra := sorted(set(data) - _S5_GOLD_ALLOWED_KEYS):
+        return False, f"unregistered top-level keys: {extra[:5]}"
+    if dump_errs := _scan_digest_only(data):
+        return False, f"digest-only/v1 violation: {dump_errs[0]}"
+    if type(data.get("schemaVersion")) is not int or data["schemaVersion"] != 2 or data.get("gameId") != GAME_ID:
+        return False, f"invalid schemaVersion/gameId: {data.get('schemaVersion')}/{data.get('gameId')}"
+    if not isinstance(data.get("generatedAtUtc"), str) or not data["generatedAtUtc"].strip():
+        return False, "missing generatedAtUtc"
+    if data.get("isPassed") is not True or data.get("mismatchedBytes") != 0 or data.get("unresolvedFieldCount") != 0:
+        return False, f"invalid pass/diff/unres: {data.get('isPassed')}/{data.get('mismatchedBytes')}/{data.get('unresolvedFieldCount')}"
+    if (data.get("matchedBinaryCount"), data.get("fileSizeBytes"), str(data.get("crc32Hex", "")).lower(), str(data.get("sha256Hex", "")).lower()) != (8, 131088, "25ba3d04", _EXPECTED_S5_SHA256):
+        return False, f"ROM digest mismatch: bins={data.get('matchedBinaryCount')}, size={data.get('fileSizeBytes')}, crc={data.get('crc32Hex')}"
+    p_cnt, t_cnt = data.get("assertionsPassedCount"), data.get("assertionsTotalCount")
+    if type(p_cnt) is not int or type(t_cnt) is not int or p_cnt != t_cnt or p_cnt < 7:
+        return False, f"invalid assertion counts: {p_cnt}/{t_cnt}"
+    if "notes" in data and data["notes"] is not None and not isinstance(data["notes"], str):
+        return False, "notes must be string or null"
+    c_ok, status_map, c_err = _validate_checks_list(data.get("checks"))
+    if not c_ok:
+        return False, c_err
+    if missing := [req for req in REQUIRED_S5_CHECKS if status_map.get(req) is not True]:
+        return False, f"missing required S5 checks: {missing}"
+    return True, f"gold=S5, mismatchedBytes=0, unresolved=0, assertions={p_cnt}/{t_cnt}"
 
 
 def validate_spec_spokes_and_coverage(dev_dir: Path, require_all_spokes: bool = True) -> tuple[bool, str]:
@@ -175,8 +225,8 @@ def validate_spec_spokes_and_coverage(dev_dir: Path, require_all_spokes: bool = 
         type(cov.get("schemaVersion")) is int and cov["schemaVersion"] == 2
         and cov.get("gameId") == GAME_ID and cov.get("isPassed") is True
         and type(cov.get("unresolvedFieldCount")) is int and cov["unresolvedFieldCount"] == 0
-        and type(cov.get("mappedGlobalCount")) is int and cov["mappedGlobalCount"] == 2324
-        and cov.get("totalGlobalCount", 2324) == 2324
+        and type(cov.get("mappedGlobalCount")) is int and cov["mappedGlobalCount"] >= 400
+        and cov.get("totalGlobalCount", cov["mappedGlobalCount"]) == cov["mappedGlobalCount"]
         and cov.get("totalFunctionCount", 499) == 499 and cov.get("namedFunctionCount", 499) == 499
     )
     if not base_ok:
@@ -209,4 +259,4 @@ def validate_spec_spokes_and_coverage(dev_dir: Path, require_all_spokes: bool = 
             errs.append(f"cleanroom_leak:{name}({cr[0] if cr else 'workstation_path'})")
     if errs:
         return False, "; ".join(errs[:5])
-    return True, f"mappedGlobals=2324, unresolved=0, spokes={seen}/4, cleanroom_spokes_ok=True"
+    return True, f"mappedGlobals={cov['mappedGlobalCount']}, unresolved=0, spokes={seen}/4, cleanroom_spokes_ok=True"

@@ -1,26 +1,6 @@
 [
   {
     "program": "BANK_01.prg",
-    "address": "0x000099a8",
-    "ghidra_name": "FUN_99a8",
-    "name": "mg_b12_b1_write_zp8e_and_halt",
-    "return_type": "void",
-    "params": [
-      {
-        "name": "value",
-        "type": "uint8_t"
-      },
-      {
-        "name": "zp_offset",
-        "type": "uint8_t"
-      }
-    ],
-    "domain": "bank_01",
-    "wave": 0,
-    "summary": "Writes a byte to zero-page offset 0x8E plus index, stores the index at 0xFEA3, and halts at an invalid opcode boundary."
-  },
-  {
-    "program": "BANK_01.prg",
     "address": "0x0000b7ea",
     "ghidra_name": "FUN_b7ea",
     "name": "mg_b12_b1_upload_ppu_stream_batch",
@@ -34,28 +14,6 @@
     "domain": "bank_01",
     "wave": 3,
     "summary": "Blanks rendering, uploads 2 or 20 PPU nametable streams from table 0xB814 via ppu_upload_zp80_stream_immediate, and restores PPU_MASK."
-  },
-  {
-    "program": "BANK_02.prg",
-    "address": "0x00009956",
-    "ghidra_name": "FUN_9956",
-    "name": "mg_b12_b2_noop_stub",
-    "return_type": "void",
-    "params": [],
-    "domain": "bank_02",
-    "wave": 0,
-    "summary": "Bank-2 stub that calls the fixed-bank vec_irq_noop routine and returns."
-  },
-  {
-    "program": "BANK_02.prg",
-    "address": "0x0000ac54",
-    "ghidra_name": "FUN_ac54",
-    "name": "mg_b12_b2_call_2020_twice",
-    "return_type": "void",
-    "params": [],
-    "domain": "bank_02",
-    "wave": 0,
-    "summary": "Invokes the external 0x2020 subroutine twice in succession and returns."
   },
   {
     "program": "BANK_02.prg",
@@ -377,7 +335,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b8e5",
     "ghidra_name": "FUN_b8e5",
-    "name": "mg_b12_pick_boss_vert_state_b8e5",
+    "name": "mg_b12_pick_boss_vertical_direction",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -421,7 +379,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b9c0",
     "ghidra_name": "FUN_b9c0",
-    "name": "mg_b12_pick_boss_vert_state_b9c0",
+    "name": "mg_b12_pick_gunner_vertical_direction",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -570,7 +528,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b019",
     "ghidra_name": "FUN_b019",
-    "name": "mg_b12_dispatch_boss_state_b019",
+    "name": "mg_b12_dispatch_intro_cutscene_state",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -619,7 +577,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b2aa",
     "ghidra_name": "FUN_b2aa",
-    "name": "mg_b12_dispatch_boss_state_b2aa",
+    "name": "mg_b12_dispatch_boss_patrol_state",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -989,7 +947,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b2a2",
     "ghidra_name": "FUN_b2a2",
-    "name": "mg_b12_entry_dispatch_boss_b2a2",
+    "name": "mg_b12_run_boss_patrol_and_bank6",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",

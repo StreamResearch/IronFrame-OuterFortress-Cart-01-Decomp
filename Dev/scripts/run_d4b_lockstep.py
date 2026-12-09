@@ -24,7 +24,7 @@ from d4b_oracle_bridges import (  # noqa: E402
 )
 from nes_cli_common import (  # noqa: E402
     GAME_ID, crc32_hex, missing_media_payload, resolve_paths,
-    resolve_zig_executable, sha256_bytes, utc_now_iso, write_json_log,
+    resolve_zig_executable, run_native_executable, sha256_bytes, utc_now_iso, write_json_log,
 )
 
 _SYNTH_ROM_ASM = (
@@ -78,6 +78,7 @@ def _build_report(oracle_type: str, mismatched: int, checks: list[dict[str, Any]
         "gameId": GAME_ID,
         "generatedAtUtc": utc_now_iso(),
         "oracleType": oracle_type,
+        "executionSubject": "decompiled_source",
         "mismatchedFrames": mismatched,
         "isPassed": ok,
         "assertionsPassedCount": passed_cnt,
@@ -118,15 +119,25 @@ def run_offline_synthetic(out_dir: Path | None = None, log_dir: Path | None = No
     return 0 if report["isPassed"] else 1
 
 
-def _run_c_runner(runner_path: Path, rom_path: Path) -> dict[str, Any]:
+def _run_c_runner(runner_path: Path, rom_path: Path, joy_trace_path: Path | None = None) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix="d4b_runner_") as tmp:
         out_json = Path(tmp) / "lockstep.json"
-        proc = subprocess.run([str(runner_path), "--lockstep", str(rom_path), str(out_json)], capture_output=True, text=True, check=False, timeout=60)
+        cli_args = ["--lockstep", str(rom_path), str(out_json)]
+        if joy_trace_path is not None:
+            cli_args.append(str(joy_trace_path))
+        proc = run_native_executable(runner_path, cli_args, timeout=60)
         if proc.returncode != 0 or not out_json.is_file():
             raise RuntimeError(f"d4_parity_runner --lockstep failed (rc={proc.returncode}): {proc.stderr[:300]} {proc.stdout[:200]}")
         data = json.loads(out_json.read_text(encoding="utf-8"))
     if int(data.get("totalFrames", 0)) != TOTAL_FRAMES or len(data.get("frames") or []) != TOTAL_FRAMES:
         raise RuntimeError(f"Unexpected C lockstep frame count: {len(data.get('frames') or [])}")
+    return data
+
+
+def _load_mesen_json(mesen_json: Path) -> dict[str, Any]:
+    data = json.loads(Path(mesen_json).resolve().read_text(encoding="utf-8"))
+    if data.get("oracleType") != "mesen" or int(data.get("totalFrames", 0)) != TOTAL_FRAMES or len(data.get("frames") or []) != TOTAL_FRAMES:
+        raise RuntimeError(f"Invalid Mesen trace JSON: {mesen_json}")
     return data
 
 
@@ -145,9 +156,18 @@ def run_live_lockstep(args: argparse.Namespace) -> int:
     if args.zig_exe:
         resolve_zig_executable(args.zig_exe)
 
-    c_data = _run_c_runner(runner_path, rom_path)
+    mesen_data = None
+    joy_replayed = False
+    with tempfile.TemporaryDirectory(prefix="d4b_joy_") as joy_tmp:
+        joy_p = Path(joy_tmp) / "joy_bus.bin"
+        if args.oracle in ("mesen", "both"):
+            if args.mesen_json:
+                mesen_data = _load_mesen_json(args.mesen_json)
+            else:
+                mesen_data = run_mesen_oracle(rom_path, args.mesen_exe, TOTAL_FRAMES, log_dir=args.log_dir, joy_out_path=joy_p)
+                joy_replayed = joy_p.is_file()
+        c_data = _run_c_runner(runner_path, rom_path, joy_trace_path=joy_p if joy_replayed else None)
     c_frames = c_data["frames"]
-    mesen_data = run_mesen_oracle(rom_path, args.mesen_exe, TOTAL_FRAMES, log_dir=args.log_dir) if args.oracle in ("mesen", "both") else None
     recart_data = run_recart_oracle(rom_path, args.recart_dir, paths.project_root, TOTAL_FRAMES, log_dir=args.log_dir) if args.oracle in ("recart", "both") else None
 
     if mesen_data is not None:
@@ -158,11 +178,22 @@ def run_live_lockstep(args: argparse.Namespace) -> int:
         checks = [{"name": n, "isPassed": True, "detail": f"frames={s}..{e} digest={_digest_frames(c_map, s, e)}"} for n, s, e in SCENES]
 
     cps = c_data.get("checkpoints") or []
-    cp_ok = isinstance(cps, list) and len(cps) >= 8 and all(bool(c.get("isPassed")) for c in cps)
-    checks.append({"name": "d4_clean_source_checkpoints", "isPassed": cp_ok, "detail": f"passed={sum(1 for c in cps if c.get('isPassed'))}/{len(cps)}"})
+    comp_calls = int(c_data.get("compiledInvocations", 0))
+    comp_divs = int(c_data.get("compiledDivergences", -1))
+    comp_funcs = int(c_data.get("compiledUniqueFuncs", 0))
+    cp_ok = (
+        c_data.get("executionSubject") == "decompiled_source"
+        and comp_calls >= 1000 and comp_divs == 0 and comp_funcs >= 4
+        and isinstance(cps, list) and len(cps) >= 8 and all(bool(c.get("isPassed")) for c in cps)
+    )
+    checks.append({
+        "name": "d4_clean_source_checkpoints",
+        "isPassed": cp_ok,
+        "detail": f"passed={sum(1 for c in cps if c.get('isPassed'))}/{len(cps)} compiledCalls={comp_calls} uniqueFuncs={comp_funcs} divergences={comp_divs}",
+    })
 
     if recart_data is not None:
-        boot_ok = True if mesen_data is None else (recart_data.get("bootWramCrc32") == mesen_data["frames"][0]["wramCrc32"])
+        boot_ok = True if mesen_data is None else (recart_data.get("bootWramCrc32") == mesen_data.get("bootWramCrc32", mesen_data["frames"][0]["wramCrc32"]))
         w_ok = int(recart_data.get("frames", 0)) == TOTAL_FRAMES and int(recart_data.get("transitions", 0)) >= 600 and len(str(recart_data.get("wramTraceSha256", ""))) == 64 and boot_ok
         checks.append({
             "name": "recart_interpreter_oracle_witness",
@@ -171,7 +202,7 @@ def run_live_lockstep(args: argparse.Namespace) -> int:
         })
 
     oracle_type = "mesen" if mesen_data is not None else "recart_interpreter_oracle"
-    notes = f"oracle={args.oracle}, totalFrames={TOTAL_FRAMES}, stackMasked=$0100-$01FF"
+    notes = f"oracle={args.oracle}, totalFrames={TOTAL_FRAMES}, nmiBoundary=$C0B1, stackMasked=$0100-$01FF" + (", joyBusReplay=live_mesen" if joy_replayed else "")
     report = _build_report(oracle_type, mismatched, checks, notes)
     dest = (args.out_dir.resolve() / "d4b_lockstep_report.json") if args.out_dir is not None else (paths.schemas_dir / "d4b_lockstep_report.json")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -188,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--log-dir", type=Path, default=None)
     ap.add_argument("--oracle", choices=("mesen", "recart", "both"), default="both")
     ap.add_argument("--mesen-exe", type=str, default=None)
+    ap.add_argument("--mesen-json", type=Path, default=None)
     ap.add_argument("--recart-dir", type=str, default=None)
     ap.add_argument("--zig-exe", type=str, default=None)
     ap.add_argument("--offline-synthetic", action="store_true")

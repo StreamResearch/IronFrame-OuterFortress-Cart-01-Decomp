@@ -1,6 +1,6 @@
 /*
  * @module: IronFrame.D4Harness.NesBus
- * @purpose: Clean-room C11 NES UNROM bus, PPU/APU register, and 6502 execution contract for D4b lockstep.
+ * @purpose: Clean-room C11 NES UNROM bus and hardware state contract for 100% compiled D4 C execution.
  */
 #ifndef D4B_NES_BUS_H
 #define D4B_NES_BUS_H
@@ -26,19 +26,6 @@
 #define NES_BTN_RIGHT  0x80u
 
 typedef struct {
-    uint8_t a;
-    uint8_t x;
-    uint8_t y;
-    uint8_t sp;
-    uint8_t status;
-    uint16_t pc;
-    uint8_t nmi_pending;
-    uint8_t irq_pending;
-    uint32_t stall_cycles;
-    uint64_t cycles;
-} NesCpuState;
-
-typedef struct {
     uint8_t ctrl;
     uint8_t mask;
     uint8_t status;
@@ -50,26 +37,17 @@ typedef struct {
     uint16_t tmp_addr;
     uint8_t fine_x;
     uint8_t read_buf;
-    int16_t scanline;
-    int16_t dot;
-    uint64_t frame_count;
-    uint8_t nmi_occurred;
-    uint8_t nmi_prev;
 } NesPpuState;
 
 typedef struct {
     uint8_t regs[24];
     uint8_t frame_ctrl;
     uint8_t status_ctrl;
-    uint8_t dmc_irq;
-    uint8_t frame_irq;
 } NesApuState;
 
 typedef struct {
-    NesCpuState cpu;
     NesPpuState ppu;
     NesApuState apu;
-    uint8_t wram[NES_WRAM_SIZE];
     uint8_t oam[NES_OAM_SIZE];
     uint8_t chr_ram[NES_CHR_SIZE];
     uint8_t nt_ram[NES_NT_SIZE];
@@ -81,23 +59,21 @@ typedef struct {
     uint8_t joy1_shift;
     uint8_t joy_strobe;
     uint8_t open_bus;
+    uint8_t boot_vblanks;
+    uint64_t frame_count;
+    uint64_t compiled_calls;
+    const uint8_t *joy_trace;
+    size_t joy_trace_len;
+    size_t joy_trace_pos;
 } NesBus;
 
+void nes_bus_bind(NesBus *bus);
+NesBus *nes_bus_current(void);
 int nes_bus_load_ines(NesBus *bus, const char *rom_path);
+int nes_bus_load_extracted_dir(NesBus *bus, const char *dir_path);
 void nes_bus_reset(NesBus *bus);
-uint8_t nes_bus_read(NesBus *bus, uint16_t addr);
-void nes_bus_write(NesBus *bus, uint16_t addr, uint8_t val);
-
-uint8_t nes_ppu_read(NesBus *bus, uint16_t reg);
-void nes_ppu_write(NesBus *bus, uint16_t reg, uint8_t val);
-void nes_apu_write(NesBus *bus, uint16_t addr, uint8_t val);
-uint8_t nes_apu_read(NesBus *bus, uint16_t addr);
-
-int nes_cpu_step(NesBus *bus);
-void nes_cpu_nmi(NesBus *bus);
-void nes_bus_step_frame(NesBus *bus, uint8_t joy1_mask);
-
+void nes_bus_set_input(NesBus *bus, uint8_t joy1_mask);
 uint32_t d4b_crc32(const uint8_t *data, size_t len);
-int d4b_run_lockstep_cli(const char *rom_path, const char *out_json_path);
+int d4b_run_lockstep_cli(const char *rom_path, const char *out_json_path, const char *joy_trace_path);
 
 #endif

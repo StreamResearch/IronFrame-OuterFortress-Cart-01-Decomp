@@ -52,7 +52,7 @@ class TestDecompBundleCleanroom(unittest.TestCase):
         self.assertEqual(manifest["engineId"], "reCart")
         self.assertEqual(manifest["upstreamResearchPath"], "IronFrame-OuterFortress-Cart-01-Decomp")
         self.assertEqual(manifest["packageVersion"], "0.4.1")
-        self.assertEqual(manifest["targetDecompTier"], "D4")
+        self.assertEqual(manifest["targetDecompTier"], "D5")
         self.assertEqual(manifest["decompSchemaVersion"], "1.0.0")
 
         with tempfile.TemporaryDirectory(prefix="t_decomp_exp_") as tmp:
@@ -69,10 +69,11 @@ class TestDecompBundleCleanroom(unittest.TestCase):
             self.assertIn("module.decomp.json", names)
             self.assertIn("Dev/schemas/d3_module_map.json", names)
             self.assertIn("Dev/schemas/d3_symbol_overrides.json", names)
-            self.assertIn("Dev/schemas/d4_build_report.json", names)
-            self.assertIn("Dev/schemas/d4b_lockstep_report.json", names)
+            self.assertIn("Dev/schemas/s4_verify_report.json", names)
+            self.assertIn("Dev/schemas/spec_coverage.json", names)
             self.assertIn("Dev/schemas/d4_rewrites/core_runtime.json", names)
             self.assertIn("Dev/schemas/d4_rewrites/overlays_b05_b06.json", names)
+            self.assertIn("Dev/scripts/certify_s5_gold.py", names)
             self.assertIn("Dev/scripts/d4b_oracle_bridges.py", names)
             self.assertIn("Dev/scripts/d4b_validation_helpers.py", names)
             self.assertIn("Dev/scripts/decode_all_bank_tables.py", names)

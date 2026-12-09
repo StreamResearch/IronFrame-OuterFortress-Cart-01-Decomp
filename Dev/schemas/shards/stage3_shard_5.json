@@ -280,7 +280,7 @@
     "name": "mg_b56_elevator_check_room_entry",
     "return_type": "void",
     "params": [],
-    "domain": "bank_06",
+    "domain": "core",
     "wave": 0,
     "summary": "Checks if the player's horizontal tile matches an elevator shaft in the current room and initializes elevator ride coordinates and mode 8."
   },
@@ -622,7 +622,7 @@
         "type": "uint8_t"
       }
     ],
-    "domain": "bank_06",
+    "domain": "core",
     "wave": 2,
     "summary": "Clears HUD refresh and cursor slot, and if actor state 0xC0+actor_slot is unset, plays sound 0x06 and spawns sprite 0xC0 at the actor's coordinates."
   },

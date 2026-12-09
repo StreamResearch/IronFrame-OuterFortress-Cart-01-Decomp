@@ -8,14 +8,14 @@
   "syntheticGlobals": [
     {
       "rawSymbol": "UNK_c05e",
-      "mappedName": "g_fixed_rom_c05e",
+      "mappedName": "g_boot_vec_tbl_c05e",
       "cType": "uint8_t",
       "addressHex": "0xc05e",
       "programScope": "resident"
     },
     {
       "rawSymbol": "UNK_ef97",
-      "mappedName": "g_fixed_rom_ef97",
+      "mappedName": "g_weapon_boss_tbl_ef97",
       "cType": "uint8_t",
       "addressHex": "0xef97",
       "programScope": "resident"
@@ -64,70 +64,70 @@
     },
     {
       "rawSymbol": "bRAM0096",
-      "mappedName": "g_zp_var_0096",
+      "mappedName": "g_boss_stage_var_0096",
       "cType": "uint8_t",
       "addressHex": "0x0096",
       "programScope": "resident"
     },
     {
       "rawSymbol": "bRAM07e1",
-      "mappedName": "g_wram_07e1",
+      "mappedName": "g_boss_stage_var_07e1",
       "cType": "uint8_t",
       "addressHex": "0x07e1",
       "programScope": "resident"
     },
     {
       "rawSymbol": "uRAM07e1",
-      "mappedName": "g_wram_07e1",
+      "mappedName": "g_boss_stage_var_07e1",
       "cType": "uint8_t",
       "addressHex": "0x07e1",
       "programScope": "resident"
     },
     {
       "rawSymbol": "bRAM07e2",
-      "mappedName": "g_wram_07e2",
+      "mappedName": "g_boss_stage_var_07e2",
       "cType": "uint8_t",
       "addressHex": "0x07e2",
       "programScope": "resident"
     },
     {
       "rawSymbol": "cRAM07e2",
-      "mappedName": "g_wram_07e2",
+      "mappedName": "g_boss_stage_var_07e2",
       "cType": "uint8_t",
       "addressHex": "0x07e2",
       "programScope": "resident"
     },
     {
       "rawSymbol": "bRAM07e3",
-      "mappedName": "g_wram_07e3",
+      "mappedName": "g_boss_stage_var_07e3",
       "cType": "uint8_t",
       "addressHex": "0x07e3",
       "programScope": "resident"
     },
     {
       "rawSymbol": "cRAM07e4",
-      "mappedName": "g_wram_07e4",
+      "mappedName": "g_boss_stage_var_07e4",
       "cType": "uint8_t",
       "addressHex": "0x07e4",
       "programScope": "resident"
     },
     {
       "rawSymbol": "cRAM07e5",
-      "mappedName": "g_wram_07e5",
+      "mappedName": "g_boss_stage_var_07e5",
       "cType": "uint8_t",
       "addressHex": "0x07e5",
       "programScope": "resident"
     },
     {
       "rawSymbol": "uRAM07e6",
-      "mappedName": "g_wram_07e6",
+      "mappedName": "g_boss_stage_var_07e6",
       "cType": "uint8_t",
       "addressHex": "0x07e6",
       "programScope": "resident"
     },
     {
       "rawSymbol": "cRAM07e7",
-      "mappedName": "g_wram_07e7",
+      "mappedName": "g_boss_stage_var_07e7",
       "cType": "uint8_t",
       "addressHex": "0x07e7",
       "programScope": "resident"
@@ -159,6 +159,13 @@
       "cType": "uint8_t[24]",
       "addressHex": "0x4000",
       "programScope": "resident"
+    },
+    {
+      "rawSymbol": "BYTE_ARRAY_ff99",
+      "mappedName": "g_fixed_tbl_ff99",
+      "cType": "uint8_t[64]",
+      "addressHex": "0xff99",
+      "programScope": "resident"
     }
   ],
   "functionCallOverrides": {
@@ -175,7 +182,7 @@
     "FUN_b7c7": "mg_b034_update_random_hazards_and_bank6",
     "FUN_b914": "mg_b034_update_bridge_and_restore_bank6",
     "FUN_b99b": "mg_b034_update_hazard_palette_and_bank6",
-    "FUN_bb28": "mg_b034_upload_bank00_ppu_stream_bb3a_ret",
+    "FUN_bb28": "mg_b034_upload_pause_screen_stream_ret",
     "FUN_bf3a": "mg_b034_tick_countdown_and_restore_bank6",
     "FUN_bf67": "mg_b034_ppu_flush_vram_queue",
     "FUN_f5ac": "switch_bank6_play_sound_and_restore_bank2",
@@ -294,13 +301,13 @@
       "returnsTargetResult": false
     },
     {
-      "name": "mg_b034_upload_bank00_ppu_stream_bb3a_ret",
+      "name": "mg_b034_upload_pause_screen_stream_ret",
       "addressHex": "0x0000bb28",
       "returnType": "byte",
       "params": [],
       "targetModule": "src/core/core_unrom_and_math.c",
       "selectBankCall": null,
-      "targetCall": "mg_b034_upload_bank00_ppu_stream_bb3a",
+      "targetCall": "mg_b034_upload_pause_screen_stream",
       "targetArgs": [],
       "restoreBankCall": null,
       "returnsTargetResult": false,

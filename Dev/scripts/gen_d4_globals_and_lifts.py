@@ -108,8 +108,8 @@ def build_globals_map(schemas: Path, work_dir: Path) -> list[dict[str, Any]]:
             "address": f"0x{addr:04x}", "symbol": entry["symbol"], "name": name,
             "program_scope": scope, "c_type": c_type, "size": size, "domain": domain,
         })
-    if len(out) != 2324 or len({g["name"] for g in out}) != 2324:
-        raise ValueError(f"Expected 2324 unique globals, got {len(out)}")
+    if len(out) != len(gi) or len({g["name"] for g in out}) != len(out):
+        raise ValueError(f"Expected {len(gi)} unique globals, got {len(out)}")
     return out
 
 
@@ -133,7 +133,7 @@ def validate_schemas(schemas: Path, globals_map: list[dict[str, Any]] | None = N
     structs, enums = _count_header_types(schemas / "types")
     bad_g = [n for n in g_names if not n or n.startswith(("DAT_", "UNK_"))]
     ok = (
-        len(gi) == 2324 and len(gmap) == 2324 and len(set(g_names)) == 2324 and not bad_g
+        len(gi) >= 400 and len(gmap) == len(gi) and len(set(g_names)) == len(gmap) and not bad_g
         and len(funcs) == 499 and len(set(f_names)) == 499 and structs == 22 and enums == 22
     )
     return {

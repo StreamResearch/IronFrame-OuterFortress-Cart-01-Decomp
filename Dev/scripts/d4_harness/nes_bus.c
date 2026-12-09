@@ -1,9 +1,13 @@
 /* @module: IronFrame.D4Harness.NesBus */
-/* @purpose: Clean-room UNROM Mapper 2 loader, cold-boot reset, CPU bus routing, and IEEE 802.3 CRC32. */
+/* @purpose: Clean-room UNROM Mapper 2 loader, WRAM backing array, ROM accessors, and IEEE 802.3 CRC32. */
 #include <stdio.h>
 #include <string.h>
 
+#include "metalgear_globals.h"
 #include "nes_bus.h"
+
+u8 g_nes_wram[2048] = {0};
+static NesBus *s_bus = NULL;
 
 static const uint8_t k_poweron_palette[NES_PAL_SIZE] = {
     0x09u, 0x01u, 0x00u, 0x01u, 0x00u, 0x02u, 0x02u, 0x0Du,
@@ -12,11 +16,37 @@ static const uint8_t k_poweron_palette[NES_PAL_SIZE] = {
     0x08u, 0x3Au, 0x00u, 0x02u, 0x00u, 0x20u, 0x2Cu, 0x08u
 };
 
-static uint8_t prg_read_raw(const NesBus *bus, uint16_t addr) {
-    if (addr < 0xC000u) {
-        return bus->prg_banks[bus->prg_bank & 7u][addr & 0x3FFFu];
+void nes_bus_bind(NesBus *bus) {
+    s_bus = bus;
+}
+
+NesBus *nes_bus_current(void) {
+    return s_bus;
+}
+
+void nes_bus_reset(NesBus *bus) {
+    if (!bus) {
+        return;
     }
-    return bus->prg_banks[NES_PRG_BANKS - 1u][addr & 0x3FFFu];
+    memset(&bus->ppu, 0, sizeof(bus->ppu));
+    memset(&bus->apu, 0, sizeof(bus->apu));
+    memset(g_nes_wram, 0, sizeof(g_nes_wram));
+    memset(bus->oam, 0, sizeof(bus->oam));
+    memset(bus->chr_ram, 0, sizeof(bus->chr_ram));
+    memset(bus->nt_ram, 0, sizeof(bus->nt_ram));
+    memcpy(bus->palette, k_poweron_palette, sizeof(bus->palette));
+    bus->prg_bank = 0u;
+    bus->joy1_latch = 0u;
+    bus->joy1_shift = 0u;
+    bus->joy_strobe = 0u;
+    bus->open_bus = 0u;
+    bus->boot_vblanks = 2u;
+    bus->frame_count = 0u;
+    bus->compiled_calls = 0u;
+    bus->joy_trace = NULL;
+    bus->joy_trace_len = 0u;
+    bus->joy_trace_pos = 0u;
+    nes_bus_bind(bus);
 }
 
 int nes_bus_load_ines(NesBus *bus, const char *rom_path) {
@@ -53,7 +83,6 @@ int nes_bus_load_ines(NesBus *bus, const char *rom_path) {
         }
     }
     fclose(fp);
-    /* Mirror shorter synthetic carts so fixed bank 7 maps the final PRG bank. */
     if (prg_cnt < NES_PRG_BANKS) {
         for (size_t i = prg_cnt; i < NES_PRG_BANKS - 1u; ++i) {
             memcpy(bus->prg_banks[i], bus->prg_banks[i % prg_cnt], NES_PRG_BANK_SIZE);
@@ -65,94 +94,117 @@ int nes_bus_load_ines(NesBus *bus, const char *rom_path) {
     return 1;
 }
 
-void nes_bus_reset(NesBus *bus) {
-    if (!bus) {
-        return;
+int nes_bus_load_extracted_dir(NesBus *bus, const char *dir_path) {
+    if (!bus || !dir_path) {
+        return 0;
     }
-    memset(&bus->cpu, 0, sizeof(bus->cpu));
-    memset(&bus->ppu, 0, sizeof(bus->ppu));
-    memset(&bus->apu, 0, sizeof(bus->apu));
-    memset(bus->wram, 0, sizeof(bus->wram));
-    memset(bus->oam, 0, sizeof(bus->oam));
-    memset(bus->chr_ram, 0, sizeof(bus->chr_ram));
-    memset(bus->nt_ram, 0, sizeof(bus->nt_ram));
-    memcpy(bus->palette, k_poweron_palette, sizeof(bus->palette));
-    bus->prg_bank = 0u;
-    bus->joy1_latch = 0u;
-    bus->joy1_shift = 0u;
-    bus->joy_strobe = 0u;
-    bus->open_bus = 0u;
-    bus->cpu.sp = 0xFDu;
-    bus->cpu.status = 0x24u;
-    bus->cpu.pc = (uint16_t)nes_bus_read(bus, 0xFFFCu) | ((uint16_t)nes_bus_read(bus, 0xFFFDu) << 8);
-    bus->cpu.cycles = 7u;
-    bus->ppu.dot = 24;
-}
-
-uint8_t nes_bus_read(NesBus *bus, uint16_t addr) {
-    uint8_t val = bus->open_bus;
-    if (addr < 0x2000u) {
-        val = bus->wram[addr & 0x07FFu];
-    } else if (addr < 0x4000u) {
-        val = nes_ppu_read(bus, (uint16_t)(0x2000u | (addr & 7u)));
-    } else if (addr == 0x4015u) {
-        return nes_apu_read(bus, addr);
-    } else if (addr == 0x4016u) {
-        uint8_t bit = 0u;
-        if ((bus->joy_strobe & 1u) != 0u) {
-            bit = bus->joy1_latch & 1u;
+    memset(bus->prg_banks, 0, sizeof(bus->prg_banks));
+    uint8_t buf[32768];
+    for (size_t i = 0u; i < 7u; ++i) {
+        char path[512];
+        snprintf(path, sizeof(path), "%s/BANK_0%u.prg", dir_path, (unsigned)i);
+        FILE *fp = fopen(path, "rb");
+        if (!fp) {
+            return 0;
+        }
+        size_t got = fread(buf, 1u, sizeof(buf), fp);
+        fclose(fp);
+        if (got == 16384u) {
+            memcpy(bus->prg_banks[i], buf, 16384u);
+        } else if (got == 32768u) {
+            memcpy(bus->prg_banks[i], buf, 16384u);
         } else {
-            bit = bus->joy1_shift & 1u;
-            bus->joy1_shift = (uint8_t)((bus->joy1_shift >> 1) | 0x80u);
+            return 0;
         }
-        val = (uint8_t)((bus->open_bus & 0xE0u) | bit);
-    } else if (addr == 0x4017u) {
-        val = (uint8_t)(bus->open_bus & 0xE0u);
-    } else if (addr >= 0x8000u) {
-        val = prg_read_raw(bus, addr);
     }
-    bus->open_bus = val;
-    return val;
+    char p7[512];
+    snprintf(p7, sizeof(p7), "%s/PRG_FIXED_07.prg", dir_path);
+    FILE *fp7 = fopen(p7, "rb");
+    if (!fp7) {
+        return 0;
+    }
+    size_t got7 = fread(buf, 1u, sizeof(buf), fp7);
+    fclose(fp7);
+    if (got7 == 16384u) {
+        memcpy(bus->prg_banks[7u], buf, 16384u);
+    } else if (got7 == 32768u) {
+        memcpy(bus->prg_banks[7u], &buf[16384u], 16384u);
+    } else {
+        return 0;
+    }
+    bus->mirroring = 0u;
+    nes_bus_reset(bus);
+    return 1;
 }
 
-void nes_bus_write(NesBus *bus, uint16_t addr, uint8_t val) {
-    bus->open_bus = val;
-    if (addr < 0x2000u) {
-        bus->wram[addr & 0x07FFu] = val;
-    } else if (addr < 0x4000u) {
-        nes_ppu_write(bus, (uint16_t)(0x2000u | (addr & 7u)), val);
-    } else if (addr == 0x4014u) {
-        uint16_t base = (uint16_t)val << 8;
-        for (uint16_t i = 0u; i < 256u; ++i) {
-            uint8_t b = nes_bus_read(bus, (uint16_t)(base + i));
-            bus->oam[bus->ppu.oam_addr] = b;
-            bus->ppu.oam_addr = (uint8_t)(bus->ppu.oam_addr + 1u);
-        }
-        bus->cpu.stall_cycles += (uint32_t)(513u + (bus->cpu.cycles & 1u));
-    } else if (addr == 0x4016u) {
-        uint8_t next = val & 1u;
-        if (next != 0u) {
-            bus->joy_strobe = 1u;
-            bus->joy1_shift = bus->joy1_latch;
-        } else if (bus->joy_strobe != 0u) {
-            bus->joy_strobe = 0u;
-            bus->joy1_shift = bus->joy1_latch;
-        }
-    } else if (addr >= 0x4000u && addr <= 0x4017u) {
-        nes_apu_write(bus, addr, val);
-    } else if (addr >= 0x8000u) {
-        bus->prg_bank = (uint8_t)((val & prg_read_raw(bus, addr)) & 7u);
+u8 mg_rom_read_banked8(u16 cpu_addr) {
+    if (!s_bus) {
+        return 0u;
     }
+    ++s_bus->compiled_calls;
+    if (cpu_addr >= 0xC000u) {
+        return s_bus->prg_banks[7u][cpu_addr & 0x3FFFu];
+    }
+    if (cpu_addr >= 0x8000u) {
+        return s_bus->prg_banks[s_bus->prg_bank & 7u][cpu_addr & 0x3FFFu];
+    }
+    return 0u;
+}
+
+u16 mg_rom_read_banked16(u16 cpu_addr) {
+    u16 lo = (u16)mg_rom_read_banked8(cpu_addr);
+    u16 hi = (u16)mg_rom_read_banked8((u16)(cpu_addr + 1u));
+    return (u16)(lo | (hi << 8));
+}
+
+u8 mg_rom_read_fixed8(u16 cpu_addr) {
+    if (!s_bus) {
+        return 0u;
+    }
+    if (cpu_addr >= 0xC000u) {
+        return s_bus->prg_banks[7u][cpu_addr & 0x3FFFu];
+    }
+    return mg_rom_read_banked8(cpu_addr);
+}
+
+u16 mg_rom_read_fixed16(u16 cpu_addr) {
+    u16 lo = (u16)mg_rom_read_fixed8(cpu_addr);
+    u16 hi = (u16)mg_rom_read_fixed8((u16)(cpu_addr + 1u));
+    return (u16)(lo | (hi << 8));
+}
+
+u8 mg_rom_read_bank_u8(u8 bank, u16 cpu_addr) {
+    if (!s_bus) {
+        return 0u;
+    }
+    ++s_bus->compiled_calls;
+    if (cpu_addr >= 0xC000u) {
+        return s_bus->prg_banks[7u][cpu_addr & 0x3FFFu];
+    }
+    return s_bus->prg_banks[bank & 7u][cpu_addr & 0x3FFFu];
+}
+
+void mg_unrom_select_bank(u8 bank) {
+    if (s_bus) {
+        ++s_bus->compiled_calls;
+        s_bus->prg_bank = (uint8_t)(bank & 7u);
+    }
+}
+
+u8 mg_unrom_active_bank(void) {
+    return s_bus ? s_bus->prg_bank : 0u;
+}
+
+void mg_cpu_idle_loop(void) {
 }
 
 uint32_t d4b_crc32(const uint8_t *data, size_t len) {
     uint32_t crc = 0xFFFFFFFFu;
     for (size_t i = 0u; i < len; ++i) {
-        crc ^= (uint32_t)data[i];
-        for (uint32_t b = 0u; b < 8u; ++b) {
-            uint32_t mask = (uint32_t)-(int32_t)(crc & 1u);
-            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        crc ^= data[i];
+        for (int b = 0; b < 8; ++b) {
+            crc = (crc & 1u) ? ((crc >> 1) ^ 0xEDB88320u) : (crc >> 1);
         }
     }
-    return ~crc;
+    return crc ^ 0xFFFFFFFFu;
 }

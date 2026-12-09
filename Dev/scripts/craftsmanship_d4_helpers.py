@@ -56,13 +56,11 @@ _TELL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("unidiomatic_flow", re.compile(r"\bwhile\s*\(\s*true\s*\)|\bgoto\s+(?:LAB|loc|L)_[0-9A-Za-z_]+\s*;|\b([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|->[A-Za-z_]\w*){0,3})\s*(?<![!<>])=\s*\1\s*[+-]\s*1\s*;")),
     ("yoda_cmp", re.compile(r"(?<![A-Za-z0-9_.\-+])(?:0x[0-9A-Fa-f]+|-?\d+|'(?:\\.|[^'\\])')\s*(?<![<>])(?:<=|>=|<|>)(?![<>=])\s*[A-Za-z_]\w*")),
     ("abi_tells", re.compile(r"\b(?:__stdcall|__cdecl|__fastcall|__thiscall|WINAPI|APIENTRY)\b|\(\s*(?:uintptr_t|intptr_t|uint64_t|u64)\s*\)\s*0x[0-9A-Fa-f]{4}\b|\(\s*(?:volatile\s+)?(?:u?int(?:16|32|64)_t|[us](?:16|32|64)|ushort|uint|ulong)\s*\*\s*\)\s*0x(?:200[0-7]|40[01][0-9A-Fa-f])\b")),
+    ("cpu_reg_shims", re.compile(r"\b(?:u8|uint8_t|s8|int8_t|u16|uint16_t|bool|register\s+\w+)\s+(?:cpu_(?:a|x|y|carry|sp|pc|flags)|carry|reg_[axy])\s*=\s*(?:0|false)\s*;")),
+    ("raw_uintptr_deref", re.compile(r"\*\s*\(\s*(?:const\s+|volatile\s+)*[A-Za-z_]\w*\s*\*\s*\)\s*\(\s*(?:uintptr_t|intptr_t|u32|uint32_t|u64|uint64_t)\s*\)")),
 )
 _CBODY_RE = re.compile(r"\b(?:void|int|uint|short|ushort|char|long|byte|u8|s8|u16|u32|uint8_t|uint16_t|uint32_t|int32_t)\s+[A-Za-z_]\w*\s*\([^;{]*\)\s*\{")
-_BRAND_WORDS = (
-    "kon" + "ami", "metal" + "gear", "metal " + "gear", "big " + "boss",
-    "solid " + "sna" + "ke", "outer " + "heaven", "fox" + "hound", "schne" + "ider",
-    "petro" + "vich", "jenni" + "fer",
-)
+_BRAND_WORDS = ("kon" + "ami", "metal" + "gear", "metal " + "gear", "big " + "boss", "solid " + "sna" + "ke", "outer " + "heaven", "fox" + "hound", "schne" + "ider", "petro" + "vich", "jenni" + "fer")
 _BRAND_WORD_RE = re.compile(r"\b" + "sna" + r"ke\b", re.I)
 _CODED_DOC_SUBS = (
     (re.compile(r"metal\s*" + "gear|" + "kon" + "ami", re.I), "target"),

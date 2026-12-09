@@ -33,63 +33,61 @@
   },
   "domain_summary": {
     "bank_00": {
-      "count": 34,
+      "count": 37,
       "programs": [
         "BANK_00.prg"
       ],
       "decomp_failed_count": 0,
       "total_c_lines": 1169,
       "wave_distribution": {
-        "0": 14,
-        "1": 6,
+        "0": 13,
+        "1": 10,
         "2": 6,
         "3": 6,
         "4": 2
       },
       "sample_functions": [
-        "BANK_00.prg@000099a8 (FUN_99a8)",
         "BANK_00.prg@0000a73e (FUN_a73e)",
         "BANK_00.prg@0000a765 (FUN_a765)",
         "BANK_00.prg@0000a771 (FUN_a771)",
-        "BANK_00.prg@0000aa0c (FUN_aa0c)"
+        "BANK_00.prg@0000aa0c (FUN_aa0c)",
+        "BANK_00.prg@0000aa54 (FUN_aa54)"
       ]
     },
     "bank_01": {
-      "count": 2,
+      "count": 1,
       "programs": [
         "BANK_01.prg"
       ],
       "decomp_failed_count": 0,
       "total_c_lines": 46,
       "wave_distribution": {
-        "0": 1,
         "3": 1
       },
       "sample_functions": [
-        "BANK_01.prg@000099a8 (FUN_99a8)",
         "BANK_01.prg@0000b7ea (FUN_b7ea)"
       ]
     },
     "bank_02": {
-      "count": 87,
+      "count": 85,
       "programs": [
         "BANK_02.prg"
       ],
       "decomp_failed_count": 0,
       "total_c_lines": 3211,
       "wave_distribution": {
-        "0": 40,
+        "0": 38,
         "1": 33,
         "2": 12,
         "3": 1,
         "4": 1
       },
       "sample_functions": [
-        "BANK_02.prg@00009956 (FUN_9956)",
-        "BANK_02.prg@0000ac54 (FUN_ac54)",
         "BANK_02.prg@0000b013 (FUN_b013)",
         "BANK_02.prg@0000b019 (FUN_b019)",
-        "BANK_02.prg@0000b022 (FUN_b022)"
+        "BANK_02.prg@0000b022 (FUN_b022)",
+        "BANK_02.prg@0000b094 (FUN_b094)",
+        "BANK_02.prg@0000b0ca (FUN_b0ca)"
       ]
     },
     "bank_03": {
@@ -157,39 +155,39 @@
       ]
     },
     "bank_06": {
-      "count": 33,
+      "count": 31,
       "programs": [
         "BANK_06.prg"
       ],
-      "decomp_failed_count": 4,
+      "decomp_failed_count": 0,
       "total_c_lines": 1002,
       "wave_distribution": {
-        "0": 14,
+        "0": 13,
         "1": 7,
-        "2": 6,
+        "2": 5,
         "3": 2,
         "4": 2,
         "5": 2
       },
       "sample_functions": [
-        "BANK_06.prg@00008188 (FUN_8188)",
-        "BANK_06.prg@00008d34 (FUN_8d34)",
         "BANK_06.prg@00009202 (FUN_9202)",
         "BANK_06.prg@0000920b (FUN_920b)",
-        "BANK_06.prg@0000922b (FUN_922b)"
+        "BANK_06.prg@0000922b (FUN_922b)",
+        "BANK_06.prg@0000927c (FUN_927c)",
+        "BANK_06.prg@00009295 (FUN_9295)"
       ]
     },
     "core": {
-      "count": 246,
+      "count": 248,
       "programs": [
         "PRG_FIXED_07.prg"
       ],
       "decomp_failed_count": 0,
       "total_c_lines": 9056,
       "wave_distribution": {
-        "0": 99,
+        "0": 100,
         "1": 62,
-        "2": 35,
+        "2": 36,
         "3": 26,
         "4": 11,
         "5": 5,
@@ -199,16 +197,15 @@
         "9": 2
       },
       "sample_functions": [
+        "BANK_06.prg@00008188 (FUN_8188)",
+        "BANK_06.prg@00008d34 (FUN_8d34)",
         "PRG_FIXED_07.prg@0000c001 (FUN_c001)",
         "PRG_FIXED_07.prg@0000c06c (FUN_c06c)",
-        "PRG_FIXED_07.prg@0000c0b7 (FUN_c0b7)",
-        "PRG_FIXED_07.prg@0000c0b8 (FUN_c0b8)",
-        "PRG_FIXED_07.prg@0000c0c9 (FUN_c0c9)"
+        "PRG_FIXED_07.prg@0000c0b7 (FUN_c0b7)"
       ]
     }
   },
   "function_to_domain": {
-    "BANK_00.prg@000099a8": "bank_00",
     "BANK_00.prg@0000a73e": "bank_00",
     "BANK_00.prg@0000a765": "bank_00",
     "BANK_00.prg@0000a771": "bank_00",
@@ -242,10 +239,7 @@
     "BANK_00.prg@0000bf3a": "bank_00",
     "BANK_00.prg@0000bf42": "bank_00",
     "BANK_00.prg@0000bf67": "bank_00",
-    "BANK_01.prg@000099a8": "bank_01",
     "BANK_01.prg@0000b7ea": "bank_01",
-    "BANK_02.prg@00009956": "bank_02",
-    "BANK_02.prg@0000ac54": "bank_02",
     "BANK_02.prg@0000b013": "bank_02",
     "BANK_02.prg@0000b019": "bank_02",
     "BANK_02.prg@0000b022": "bank_02",
@@ -428,8 +422,8 @@
     "BANK_05.prg@0000bf4f": "bank_05",
     "BANK_05.prg@0000bf60": "bank_05",
     "BANK_05.prg@0000bf67": "bank_05",
-    "BANK_06.prg@00008188": "bank_06",
-    "BANK_06.prg@00008d34": "bank_06",
+    "BANK_06.prg@00008188": "core",
+    "BANK_06.prg@00008d34": "core",
     "BANK_06.prg@00009202": "bank_06",
     "BANK_06.prg@0000920b": "bank_06",
     "BANK_06.prg@0000922b": "bank_06",
@@ -706,7 +700,11 @@
     "PRG_FIXED_07.prg@0000ff26": "core",
     "PRG_FIXED_07.prg@0000ff32": "core",
     "PRG_FIXED_07.prg@0000ff5d": "core",
-    "PRG_FIXED_07.prg@0000ff91": "core"
+    "PRG_FIXED_07.prg@0000ff91": "core",
+    "BANK_00.prg@0000ac54": "bank_00",
+    "BANK_00.prg@0000aca2": "bank_00",
+    "BANK_00.prg@0000ad1c": "bank_00",
+    "BANK_00.prg@0000adbc": "bank_00"
   },
   "domains": {
     "bank_00": [

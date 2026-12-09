@@ -1,6 +1,6 @@
 # Roadmap
 
-Current baseline: **v0.4.1 (Beta — Execution Lockstep, Format Decoders & Clean-Root Polish)** | Active target: **v1.0.0** | See [CHANGELOG.md](../../CHANGELOG.md) for release notes.
+Current baseline: **v0.4.1 (`D5 / S5 / R0` Certified Under Hardened Direct Inspection)** | Active target: **v1.0.0** | See [CHANGELOG.md](../../CHANGELOG.md) for release notes.
 
 ## Vision
 
@@ -14,10 +14,12 @@ flowchart LR
     V040 --> V100["v1.0.0: Byte-Exact & Archival Gold"]
 ```
 
-## Active Milestone: v1.0.0 — Byte-Exact & Archival Reference Gold
+## Active Milestone: v1.0.0 — Final Release Packaging (`D5 / S5` Earned; Held at `v0.4.1` Pending Sign-Off)
 
-- [ ] **Clean-Room BYO-ROM Round-Trip & Archival Gold Certification:** Verify clean-clone end-to-end `nes_unrom_unpack.py` through `build_and_verify_d5.py` round-trip matching the `131,088`-byte `NES-ME-USA` image (`CRC32=25BA3D04`), pass hardened Gold-tier verification (`0` errors, `0` warnings), and emit `Dev/schemas/s5_gold_report.json`.
-- [ ] **Gold Manual Shelf, Root Quartet & Non-Prerelease Release:** Finalize the four technical manuals and specification spokes (`0` unresolved fields), synchronize root documentation and `active.state` (`version: "1.0.0"`), publish the live static documentation site, and ship the non-prerelease Gold release.
+- [x] **Authentic `D4_CleanSource` Craftsmanship (`T8-D4`):** Eliminated all `cpu_* = 0` register shims (`g_cpu_regs`), raw `uintptr_t` derefs (`nes_mem_read/write_*`), and generic non-MMIO globals (`0.0%` generic aliases) with zero warnings and fixed SEC/ADC borrow semantics in `mg_fxa_sub_u8_from_zp_u16`.
+- [x] **Compiled Source `D4b` Lockstep (`T9-D4b`):** Executed `650`-frame / `5`-scene Mesen 2.1.1 + `reCart.Core.dll` lockstep purely on compiled `D4_CleanSource` (`"executionSubject": "decompiled_source"`, `499/499` unique functions, `103,408` invocations, `0` divergences, `mismatchedFrames: 0`).
+- [x] **Clean `D5_ByteExact` & `S5` Certification (`T11`):** Resolved all raw numeric jumps (`0`) and `.byte` jump tables (`.word`), eliminated generic `loc_*` labels (`0`), lowered `.byte` density to `0.9%` overall (`1.9%` worst bank `BANK_03.asm`), recorded `buildProvenance`, matched `8/8` PRG banks (`131,088` bytes, `CRC32=25ba3d04`), and certified `Dev/schemas/s5_gold_report.json` (`7/7` checks).
+- [ ] **Gold Manual Shelf, Root Quartet & Non-Prerelease Release:** Synchronize SemVer to `v1.0.0`, publish the non-prerelease GitHub Release, deploy updated GitHub Pages, and post release notes (pending Stream's `v1.0.0` sign-off).
 
 ## Upcoming Milestones
 

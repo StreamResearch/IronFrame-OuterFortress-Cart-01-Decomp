@@ -1,26 +1,10 @@
 [
   {
     "program": "BANK_00.prg",
-    "address": "0x000099a8",
-    "ghidra_name": "FUN_99a8",
-    "name": "mg_b034_bank00_shift_b01e_data_stub",
-    "return_type": "void",
-    "params": [
-      {
-        "name": "entry_index",
-        "type": "uint8_t"
-      }
-    ],
-    "domain": "bank_00",
-    "wave": 0,
-    "summary": "Shifts an entry in bank-0 table 0xB01E left by one bit before hitting unparsed data (bank-6 audio stub alias)."
-  },
-  {
-    "program": "BANK_00.prg",
     "address": "0x0000a73e",
     "ghidra_name": "FUN_a73e",
     "name": "mg_b034_bank00_check_equip_flags_stub",
-    "return_type": "void",
+    "return_type": "bool",
     "params": [],
     "domain": "bank_00",
     "wave": 0,
@@ -74,7 +58,7 @@
     "address": "0x0000aa54",
     "ghidra_name": "FUN_aa54",
     "name": "mg_b034_hud_copy_padded_name_to_queue",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "name_ptr_hi",
@@ -105,7 +89,7 @@
     "address": "0x0000aad7",
     "ghidra_name": "FUN_aad7",
     "name": "mg_b034_hud_write_bcd_digit_tile",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "digit_nibble",
@@ -137,7 +121,12 @@
     "ghidra_name": "FUN_b465",
     "name": "mg_b034_update_hazard_and_restore_bank6",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "pattern_id",
+        "type": "int8_t"
+      }
+    ],
     "domain": "bank_00",
     "wave": 1,
     "summary": "Runs the bank-0 hazard damage and effect update routine and switches UNROM back to PRG bank 6."
@@ -197,7 +186,12 @@
     "ghidra_name": "FUN_b57e",
     "name": "mg_b034_update_explosions_and_bank6",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "layout_idx",
+        "type": "int8_t"
+      }
+    ],
     "domain": "bank_00",
     "wave": 4,
     "summary": "Runs timed room explosion updates and restores UNROM PRG bank 6."
@@ -240,7 +234,12 @@
     "ghidra_name": "FUN_b622",
     "name": "mg_b034_clear_rect_room_tiles_and_queue",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "stride_byte",
+        "type": "uint8_t"
+      }
+    ],
     "domain": "bank_00",
     "wave": 1,
     "summary": "Queues 4 border-clearing runs and clears matching tiles in 0x0400 for an expanding blast area sized by zero-page 0x8F."
@@ -250,7 +249,7 @@
     "address": "0x0000b658",
     "ghidra_name": "FUN_b658",
     "name": "mg_b034_vram_queue_terminate_at",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "queue_index",
@@ -266,11 +265,11 @@
     "address": "0x0000b65e",
     "ghidra_name": "FUN_b65e",
     "name": "mg_b034_clear_room_tiles_and_queue_vram",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "draw_mode",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "queue_offset",
@@ -290,7 +289,7 @@
     "params": [
       {
         "name": "max_slot",
-        "type": "uint8_t"
+        "type": "int8_t"
       }
     ],
     "domain": "bank_00",
@@ -303,7 +302,12 @@
     "ghidra_name": "FUN_b7c1",
     "name": "mg_b034_update_pattern_hazards_and_bank6",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "pattern_idx",
+        "type": "int8_t"
+      }
+    ],
     "domain": "bank_00",
     "wave": 3,
     "summary": "Executes pattern-indexed room hazard updates and restores UNROM PRG bank 6."
@@ -374,7 +378,12 @@
     "ghidra_name": "FUN_b99b",
     "name": "mg_b034_update_hazard_palette_and_bank6",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "zone_table_idx",
+        "type": "uint8_t"
+      }
+    ],
     "domain": "bank_00",
     "wave": 4,
     "summary": "Runs hazard zone and palette-cycling updates and restores UNROM PRG bank 6."
@@ -404,7 +413,7 @@
     "params": [
       {
         "name": "zone_table_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "bank_00",
@@ -415,7 +424,7 @@
     "program": "BANK_00.prg",
     "address": "0x0000bb28",
     "ghidra_name": "FUN_bb28",
-    "name": "mg_b034_upload_bank00_ppu_stream_bb3a",
+    "name": "mg_b034_upload_pause_screen_stream",
     "return_type": "void",
     "params": [],
     "domain": "bank_00",
@@ -462,26 +471,6 @@
   },
   {
     "program": "BANK_01.prg",
-    "address": "0x000099a8",
-    "ghidra_name": "FUN_99a8",
-    "name": "mg_b12_b1_write_zp8e_and_halt",
-    "return_type": "void",
-    "params": [
-      {
-        "name": "value",
-        "type": "uint8_t"
-      },
-      {
-        "name": "zp_offset",
-        "type": "uint8_t"
-      }
-    ],
-    "domain": "bank_01",
-    "wave": 0,
-    "summary": "Writes a byte to zero-page offset 0x8E plus index, stores the index at 0xFEA3, and halts at an invalid opcode boundary."
-  },
-  {
-    "program": "BANK_01.prg",
     "address": "0x0000b7ea",
     "ghidra_name": "FUN_b7ea",
     "name": "mg_b12_b1_upload_ppu_stream_batch",
@@ -498,28 +487,6 @@
   },
   {
     "program": "BANK_02.prg",
-    "address": "0x00009956",
-    "ghidra_name": "FUN_9956",
-    "name": "mg_b12_b2_noop_stub",
-    "return_type": "void",
-    "params": [],
-    "domain": "bank_02",
-    "wave": 0,
-    "summary": "Bank-2 stub that calls the fixed-bank vec_irq_noop routine and returns."
-  },
-  {
-    "program": "BANK_02.prg",
-    "address": "0x0000ac54",
-    "ghidra_name": "FUN_ac54",
-    "name": "mg_b12_b2_call_2020_twice",
-    "return_type": "void",
-    "params": [],
-    "domain": "bank_02",
-    "wave": 0,
-    "summary": "Invokes the external 0x2020 subroutine twice in succession and returns."
-  },
-  {
-    "program": "BANK_02.prg",
     "address": "0x0000b013",
     "ghidra_name": "FUN_b013",
     "name": "mg_b12_run_boss_state_b013_and_bank6",
@@ -533,7 +500,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b019",
     "ghidra_name": "FUN_b019",
-    "name": "mg_b12_dispatch_boss_state_b019",
+    "name": "mg_b12_dispatch_intro_cutscene_state",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -625,7 +592,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b2a2",
     "ghidra_name": "FUN_b2a2",
-    "name": "mg_b12_entry_dispatch_boss_b2a2",
+    "name": "mg_b12_run_boss_patrol_and_bank6",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -647,7 +614,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b2aa",
     "ghidra_name": "FUN_b2aa",
-    "name": "mg_b12_dispatch_boss_state_b2aa",
+    "name": "mg_b12_dispatch_boss_patrol_state",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -714,7 +681,7 @@
     "address": "0x0000b383",
     "ghidra_name": "FUN_b383",
     "name": "mg_b12_boss_patrol_branch_stub",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_02",
     "wave": 1,
@@ -725,7 +692,7 @@
     "address": "0x0000b39b",
     "ghidra_name": "FUN_b39b",
     "name": "mg_b12_boss_top_edge_dispatch_stub",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_02",
     "wave": 1,
@@ -736,7 +703,7 @@
     "address": "0x0000b3e2",
     "ghidra_name": "FUN_b3e2",
     "name": "mg_b12_check_boss_align_every_8_frames",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "dir_table_offset",
@@ -752,7 +719,7 @@
     "address": "0x0000b3e8",
     "ghidra_name": "FUN_b3e8",
     "name": "mg_b12_check_boss_sprite_and_horiz_align",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "dir_table_offset",
@@ -1190,12 +1157,7 @@
     "ghidra_name": "FUN_b7ea",
     "name": "mg_b12_init_b2_bomb_slot_and_dispatch",
     "return_type": "void",
-    "params": [
-      {
-        "name": "projectile_slot",
-        "type": "uint8_t"
-      }
-    ],
+    "params": [],
     "domain": "bank_02",
     "wave": 1,
     "summary": "Initializes projectile slot under 0x16 as sprite 0x54 with SFX 0x0F, increments timer 0x57, and dispatches state 0x60."
@@ -1259,7 +1221,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b8e5",
     "ghidra_name": "FUN_b8e5",
-    "name": "mg_b12_pick_boss_vert_state_b8e5",
+    "name": "mg_b12_pick_boss_vertical_direction",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -1341,7 +1303,7 @@
     "params": [
       {
         "name": "shot_timer",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "slot_index",
@@ -1356,7 +1318,7 @@
     "program": "BANK_02.prg",
     "address": "0x0000b9c0",
     "ghidra_name": "FUN_b9c0",
-    "name": "mg_b12_pick_boss_vert_state_b9c0",
+    "name": "mg_b12_pick_gunner_vertical_direction",
     "return_type": "void",
     "params": [],
     "domain": "bank_02",
@@ -1427,7 +1389,7 @@
     "params": [
       {
         "name": "x_offset",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "parent_slot",
@@ -1858,7 +1820,7 @@
     "address": "0x0000bac5",
     "ghidra_name": "FUN_bac5",
     "name": "mg_b034_pw_handle_grid_input",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_03",
     "wave": 2,
@@ -1935,7 +1897,7 @@
     "address": "0x0000bd4d",
     "ghidra_name": "FUN_bd4d",
     "name": "mg_b034_pw_pack_hi_bits_4_3",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "src_a",
@@ -1959,7 +1921,7 @@
     "address": "0x0000bd5f",
     "ghidra_name": "FUN_bd5f",
     "name": "mg_b034_pw_pack_upper_bits",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "src_a",
@@ -1983,7 +1945,7 @@
     "address": "0x0000bd77",
     "ghidra_name": "FUN_bd77",
     "name": "mg_b034_pw_pack_low5_bits",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "value",
@@ -2035,7 +1997,7 @@
     "address": "0x0000be35",
     "ghidra_name": "FUN_be35",
     "name": "mg_b034_ppu_set_addr_zp90",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_03",
     "wave": 0,
@@ -2046,7 +2008,7 @@
     "address": "0x0000be40",
     "ghidra_name": "FUN_be40",
     "name": "mg_b034_ppu_draw_border_horiz",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "corner_tile",
@@ -2062,7 +2024,7 @@
     "address": "0x0000be49",
     "ghidra_name": "FUN_be49",
     "name": "mg_b034_ppu_draw_border_vert",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "corner_tile",
@@ -2122,7 +2084,7 @@
     "address": "0x0000bf44",
     "ghidra_name": "FUN_bf44",
     "name": "mg_b034_ppu_flush_vram_queue_from",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "queue_offset",
@@ -2138,7 +2100,7 @@
     "address": "0x0000bf67",
     "ghidra_name": "FUN_bf67",
     "name": "mg_b034_ppu_flush_vram_queue",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_03",
     "wave": 1,
@@ -2149,7 +2111,7 @@
     "address": "0x0000801c",
     "ghidra_name": "FUN_801c",
     "name": "mg_b034_spawn_room_actors_from_table",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_04",
     "wave": 1,
@@ -2160,7 +2122,7 @@
     "address": "0x000080f2",
     "ghidra_name": "FUN_80f2",
     "name": "mg_b034_bank04_check_dir_spawn_bounds",
-    "return_type": "void",
+    "return_type": "bool",
     "params": [],
     "domain": "bank_04",
     "wave": 0,
@@ -2215,7 +2177,7 @@
     "address": "0x00008a3f",
     "ghidra_name": "FUN_8a3f",
     "name": "mg_b034_check_special_room_dir_warp",
-    "return_type": "void",
+    "return_type": "bool",
     "params": [],
     "domain": "bank_04",
     "wave": 1,
@@ -2302,7 +2264,7 @@
     "address": "0x0000bbf8",
     "ghidra_name": "FUN_bbf8",
     "name": "mg_b034_update_patrol_projectile",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "slot_idx",
@@ -2358,7 +2320,7 @@
     "params": [
       {
         "name": "slot_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "bank_04",
@@ -2665,7 +2627,7 @@
     "address": "0x0000b95e",
     "ghidra_name": "FUN_b95e",
     "name": "mg_b56_transceiver_draw_border_col",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_05",
     "wave": 0,
@@ -2821,7 +2783,7 @@
     "name": "mg_b56_elevator_check_room_entry",
     "return_type": "void",
     "params": [],
-    "domain": "bank_06",
+    "domain": "core",
     "wave": 0,
     "summary": "Checks if the player's horizontal tile matches an elevator shaft in the current room and initializes elevator ride coordinates and mode 8."
   },
@@ -2837,7 +2799,7 @@
         "type": "uint8_t"
       }
     ],
-    "domain": "bank_06",
+    "domain": "core",
     "wave": 2,
     "summary": "Clears HUD refresh and cursor slot, and if actor state 0xC0+actor_slot is unset, plays sound 0x06 and spawns sprite 0xC0 at the actor's coordinates."
   },
@@ -3030,6 +2992,10 @@
       {
         "name": "channel_flags",
         "type": "uint8_t"
+      },
+      {
+        "name": "channel_idx",
+        "type": "uint8_t"
       }
     ],
     "domain": "bank_06",
@@ -3203,7 +3169,7 @@
     "address": "0x0000989e",
     "ghidra_name": "FUN_989e",
     "name": "mg_b56_audio_read_branch_ptr",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "channel_idx",
@@ -3243,7 +3209,7 @@
     "address": "0x000098d8",
     "ghidra_name": "FUN_98d8",
     "name": "mg_b56_audio_reset_apu_channels",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "bank_06",
     "wave": 0,
@@ -3296,14 +3262,10 @@
     "address": "0x000099a8",
     "ghidra_name": "FUN_99a8",
     "name": "audio_trigger_sound_or_bgm",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "sound_id",
-        "type": "uint8_t"
-      },
-      {
-        "name": "channel_flags",
         "type": "uint8_t"
       }
     ],
@@ -3316,14 +3278,10 @@
     "address": "0x000099bb",
     "ghidra_name": "FUN_99bb",
     "name": "mg_b56_audio_init_track_channels",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "sound_id",
-        "type": "uint8_t"
-      },
-      {
-        "name": "passthrough_y",
         "type": "uint8_t"
       }
     ],
@@ -3336,14 +3294,10 @@
     "address": "0x00009a96",
     "ghidra_name": "FUN_9a96",
     "name": "mg_b56_audio_trigger_dmc_sample",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "sample_id",
-        "type": "uint8_t"
-      },
-      {
-        "name": "saved_y",
         "type": "uint8_t"
       }
     ],
@@ -3367,13 +3321,8 @@
     "address": "0x0000c06c",
     "ghidra_name": "FUN_c06c",
     "name": "vec_nmi_handler",
-    "return_type": "uint8_t",
-    "params": [
-      {
-        "name": "saved_a",
-        "type": "uint8_t"
-      }
-    ],
+    "return_type": "void",
+    "params": [],
     "domain": "core",
     "wave": 7,
     "summary": "NMI interrupt handler that runs OAM DMA, updates PPU mask and scroll, polls joypads, ticks audio, and dispatches the main state."
@@ -3416,7 +3365,7 @@
     "address": "0x0000c0d7",
     "ghidra_name": "FUN_c0d7",
     "name": "ppu_apply_scroll_and_ctrl",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "core",
     "wave": 0,
@@ -3448,7 +3397,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000c128",
     "ghidra_name": "FUN_c128",
-    "name": "mg_fxa_call_bank3_b999",
+    "name": "mg_fxa_run_password_screen_in_bank3",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -3525,7 +3474,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000c1d6",
     "ghidra_name": "FUN_c1d6",
-    "name": "mg_fxa_dispatch_submode_c1d6",
+    "name": "mg_fxa_dispatch_title_submode",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -3580,7 +3529,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000c20d",
     "ghidra_name": "FUN_c20d",
-    "name": "mg_fxa_dispatch_submode_c20d",
+    "name": "mg_fxa_dispatch_gameover_submode",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -3673,7 +3622,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000c2bd",
     "ghidra_name": "FUN_c2bd",
-    "name": "mg_fxa_dispatch_submode_c2bd",
+    "name": "mg_fxa_dispatch_intro_submode",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -3717,7 +3666,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000c348",
     "ghidra_name": "FUN_c348",
-    "name": "mg_fxa_dispatch_submode_c348",
+    "name": "mg_fxa_dispatch_room_entry_submode",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -3800,7 +3749,7 @@
     "address": "0x0000c43d",
     "ghidra_name": "FUN_c43d",
     "name": "mg_fxa_enter_game_mode",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "target_mode",
@@ -3816,7 +3765,7 @@
     "address": "0x0000c445",
     "ghidra_name": "FUN_c445",
     "name": "mg_fxa_tick_state_timer",
-    "return_type": "uint8_t",
+    "return_type": "bool",
     "params": [],
     "domain": "core",
     "wave": 0,
@@ -3876,7 +3825,7 @@
     "address": "0x0000c49b",
     "ghidra_name": "FUN_c49b",
     "name": "mg_fxa_blank_ppu_mask_shadow",
-    "return_type": "void",
+    "return_type": "bool",
     "params": [],
     "domain": "core",
     "wave": 0,
@@ -4004,8 +3953,8 @@
     "return_type": "void",
     "params": [
       {
-        "name": "entry_index",
-        "type": "int8_t"
+        "name": "block_idx",
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -4050,14 +3999,10 @@
     "address": "0x0000c689",
     "ghidra_name": "FUN_c689",
     "name": "mul_u8_u16_shift_add",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
-        "name": "multiplicand",
-        "type": "uint8_t"
-      },
-      {
-        "name": "passthrough_y",
+        "name": "val",
         "type": "uint8_t"
       }
     ],
@@ -4097,11 +4042,11 @@
     "return_type": "void",
     "params": [
       {
-        "name": "addend",
+        "name": "zp_addr",
         "type": "uint8_t"
       },
       {
-        "name": "zp_addr",
+        "name": "addend",
         "type": "uint8_t"
       }
     ],
@@ -4117,11 +4062,11 @@
     "return_type": "void",
     "params": [
       {
-        "name": "subtrahend",
+        "name": "zp_addr",
         "type": "uint8_t"
       },
       {
-        "name": "zp_addr",
+        "name": "subtrahend",
         "type": "uint8_t"
       }
     ],
@@ -4364,15 +4309,15 @@
     "address": "0x0000ca9e",
     "ghidra_name": "FUN_ca9e",
     "name": "mg_fxa_emit_metasprite_to_oam",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
-        "name": "oam_offset",
+        "name": "meta_y",
         "type": "uint8_t"
       },
       {
-        "name": "tile_attr_seed",
-        "type": "int8_t"
+        "name": "oam_idx",
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -4387,11 +4332,11 @@
     "return_type": "void",
     "params": [
       {
-        "name": "oam_offset",
+        "name": "oam_idx",
         "type": "uint8_t"
       },
       {
-        "name": "meta_offset",
+        "name": "meta_y",
         "type": "uint8_t"
       }
     ],
@@ -4404,13 +4349,8 @@
     "address": "0x0000cb50",
     "ghidra_name": "FUN_cb50",
     "name": "mg_fxb_emit_grid_metasprite",
-    "return_type": "uint8_t",
-    "params": [
-      {
-        "name": "table_offset",
-        "type": "uint8_t"
-      }
-    ],
+    "return_type": "void",
+    "params": [],
     "domain": "core",
     "wave": 2,
     "summary": "Populates a rectangular grid of OAM shadow sprite entries from a metasprite descriptor pointer and advances the OAM write cursor."
@@ -4420,8 +4360,13 @@
     "address": "0x0000cbad",
     "ghidra_name": "FUN_cbad",
     "name": "mg_fxa_finish_oam_sprite_entry",
-    "return_type": "uint8_t",
-    "params": [],
+    "return_type": "void",
+    "params": [
+      {
+        "name": "meta_y",
+        "type": "uint8_t"
+      }
+    ],
     "domain": "core",
     "wave": 1,
     "summary": "Finalizes a single OAM sprite entry's attributes via 0xCB33, advances the OAM cursor by four bytes, and returns 0x8E."
@@ -4431,7 +4376,7 @@
     "address": "0x0000d2e2",
     "ghidra_name": "FUN_d2e2",
     "name": "build_oam_sprite_list",
-    "return_type": "int8_t",
+    "return_type": "void",
     "params": [],
     "domain": "core",
     "wave": 4,
@@ -4449,7 +4394,7 @@
         "type": "uint8_t"
       },
       {
-        "name": "val_8b",
+        "name": "oam_idx",
         "type": "uint8_t"
       }
     ],
@@ -4538,7 +4483,7 @@
     "address": "0x0000d50a",
     "ghidra_name": "FUN_d50a",
     "name": "mg_fxa_vram_queue_push_byte",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "value",
@@ -4554,14 +4499,14 @@
     "address": "0x0000d50c",
     "ghidra_name": "FUN_d50c",
     "name": "mg_fxa_vram_queue_write_at",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
-        "name": "value",
+        "name": "queue_index",
         "type": "uint8_t"
       },
       {
-        "name": "queue_index",
+        "name": "value",
         "type": "uint8_t"
       }
     ],
@@ -4586,7 +4531,12 @@
     "ghidra_name": "FUN_d545",
     "name": "mg_fxb_ppu_upload_inline_stream",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "packet_addr",
+        "type": "uint16_t"
+      }
+    ],
     "domain": "core",
     "wave": 2,
     "summary": "Disables rendering, streams inline PPU address and data bytes from after the return address to PPU_DATA until zero terminator, and re-enables NMI."
@@ -4662,7 +4612,7 @@
     "address": "0x0000d698",
     "ghidra_name": "FUN_d698",
     "name": "mg_fxb_tick_attract_demo_input",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "core",
     "wave": 2,
@@ -4676,8 +4626,8 @@
     "return_type": "void",
     "params": [
       {
-        "name": "script_offset",
-        "type": "int8_t"
+        "name": "cursor",
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -4776,7 +4726,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000d87d",
     "ghidra_name": "FUN_d87d",
-    "name": "mg_fxa_call_bank4_bcb8",
+    "name": "mg_fxa_run_dialog_phase_in_bank4",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -4811,12 +4761,7 @@
     "ghidra_name": "FUN_d8e2",
     "name": "mg_fxa_queue_hud_and_bank2_digits",
     "return_type": "void",
-    "params": [
-      {
-        "name": "digit_steps",
-        "type": "int8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 1,
     "summary": "Updates HUD health and rank tiles, switches to UNROM bank 2, and formats a 4-digit readout into the 0x0740 VRAM queue."
@@ -4825,7 +4770,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000d8eb",
     "ghidra_name": "FUN_d8eb",
-    "name": "mg_fxa_trampoline_bank3_d8eb",
+    "name": "mg_fxa_fade_palette_to_room_in_bank3",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -4836,7 +4781,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000d8f1",
     "ghidra_name": "FUN_d8f1",
-    "name": "mg_fxa_call_bank0_b3fc",
+    "name": "mg_fxa_update_screen_shake_in_bank0",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -4849,12 +4794,7 @@
     "ghidra_name": "FUN_d8fa",
     "name": "mg_fxb_tick_gameplay_and_score_hud",
     "return_type": "void",
-    "params": [
-      {
-        "name": "bcd_steps",
-        "type": "int8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 9,
     "summary": "Runs one gameplay simulation tick, switches to bank 2, converts a counter to 4 BCD digits, and queues the HUD digit VRAM update."
@@ -4863,7 +4803,7 @@
     "program": "PRG_FIXED_07.prg",
     "address": "0x0000d903",
     "ghidra_name": "FUN_d903",
-    "name": "mg_fxa_call_bank5_be6a",
+    "name": "mg_fxa_run_ending_sequence_in_bank5",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -4929,7 +4869,7 @@
     "address": "0x0000da17",
     "ghidra_name": "FUN_da17",
     "name": "mg_fxa_copy_4bytes_to_zp88",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "offset",
@@ -4960,6 +4900,10 @@
     "params": [
       {
         "name": "dir_index",
+        "type": "uint8_t"
+      },
+      {
+        "name": "actor_slot",
         "type": "uint8_t"
       }
     ],
@@ -5014,11 +4958,11 @@
     "params": [
       {
         "name": "actor_type",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5031,7 +4975,12 @@
     "ghidra_name": "FUN_db05",
     "name": "mg_fxb_dispatch_bank3_actor_state",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "actor_slot",
+        "type": "uint8_t"
+      }
+    ],
     "domain": "core",
     "wave": 1,
     "summary": "Switches to PRG bank 3 to invoke the actor behavior dispatcher and restores the previously active PRG bank."
@@ -5042,7 +4991,12 @@
     "ghidra_name": "FUN_db10",
     "name": "mg_fxb_dispatch_bank4_actor_state",
     "return_type": "void",
-    "params": [],
+    "params": [
+      {
+        "name": "actor_slot",
+        "type": "uint8_t"
+      }
+    ],
     "domain": "core",
     "wave": 1,
     "summary": "Switches to PRG bank 4 to invoke the actor behavior dispatcher and restores the previously active PRG bank."
@@ -5067,7 +5021,7 @@
     "params": [
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5083,7 +5037,7 @@
     "params": [
       {
         "name": "dir_index",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "actor_slot",
@@ -5099,7 +5053,7 @@
     "address": "0x0000dc3f",
     "ghidra_name": "FUN_dc3f",
     "name": "mg_fxa_actor_ai_noop_stub",
-    "return_type": "void",
+    "return_type": "bool",
     "params": [],
     "domain": "core",
     "wave": 0,
@@ -5137,7 +5091,7 @@
     "address": "0x0000dce9",
     "ghidra_name": "FUN_dce9",
     "name": "mg_fxa_step_actor_patrol_script",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "actor_idx",
@@ -5153,7 +5107,7 @@
     "address": "0x0000dcf1",
     "ghidra_name": "FUN_dcf1",
     "name": "mg_fxb_step_actor_patrol_script",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "actor_slot",
@@ -5193,10 +5147,10 @@
     "params": [
       {
         "name": "actor_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
-        "name": "drop_offset",
+        "name": "raw_byte",
         "type": "uint8_t"
       }
     ],
@@ -5213,7 +5167,7 @@
     "params": [
       {
         "name": "actor_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5225,14 +5179,10 @@
     "address": "0x0000de40",
     "ghidra_name": "FUN_de40",
     "name": "mg_fxa_tick_actor_alert_anim",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "actor_idx",
-        "type": "uint8_t"
-      },
-      {
-        "name": "current_state",
         "type": "uint8_t"
       }
     ],
@@ -5249,6 +5199,10 @@
     "params": [
       {
         "name": "step_flags",
+        "type": "int8_t"
+      },
+      {
+        "name": "actor_idx",
         "type": "uint8_t"
       }
     ],
@@ -5329,7 +5283,7 @@
     "params": [
       {
         "name": "actor_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5361,7 +5315,7 @@
     "params": [
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5377,7 +5331,7 @@
     "params": [
       {
         "name": "actor_idx",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5393,7 +5347,7 @@
     "params": [
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5425,7 +5379,7 @@
     "params": [
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5437,7 +5391,7 @@
     "address": "0x0000e038",
     "ghidra_name": "FUN_e038",
     "name": "mg_fxb_tick_actor_alert_or_fire",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "actor_slot",
@@ -5453,11 +5407,11 @@
     "address": "0x0000e05b",
     "ghidra_name": "FUN_e05b",
     "name": "mg_fxb_update_actor_attack_shot",
-    "return_type": "int8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "actor_slot",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5530,12 +5484,7 @@
     "ghidra_name": "FUN_e435",
     "name": "mg_fxb_update_player_movement",
     "return_type": "void",
-    "params": [
-      {
-        "name": "move_tile",
-        "type": "uint8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 2,
     "summary": "Reads player D-pad input, updates player position and facing direction, handles special room boundaries, and tests front tile collisions."
@@ -5549,10 +5498,6 @@
     "params": [
       {
         "name": "dir_index",
-        "type": "int8_t"
-      },
-      {
-        "name": "anim_tile",
         "type": "uint8_t"
       }
     ],
@@ -5580,7 +5525,7 @@
     "params": [
       {
         "name": "dir_index",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "entity_idx",
@@ -5619,12 +5564,7 @@
     "ghidra_name": "FUN_e5bf",
     "name": "mg_fxb_handle_player_hazard_tile",
     "return_type": "void",
-    "params": [
-      {
-        "name": "anim_tile",
-        "type": "uint8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 1,
     "summary": "Checks if the player stands on a hazard tile in special rooms, decrements player health periodically with sound, and updates animation state."
@@ -5634,10 +5574,10 @@
     "address": "0x0000e640",
     "ghidra_name": "FUN_e640",
     "name": "mg_fxa_apply_sprite_nudge_offset",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
-        "name": "threshold",
+        "name": "anim_mode",
         "type": "uint8_t"
       }
     ],
@@ -5809,11 +5749,11 @@
     "address": "0x0000ebce",
     "ghidra_name": "FUN_ebce",
     "name": "mg_fxa_load_zp8c_8d_from_ptr88",
-    "return_type": "void",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "end_offset",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5825,11 +5765,11 @@
     "address": "0x0000ebd9",
     "ghidra_name": "FUN_ebd9",
     "name": "mg_fxa_advance_door_scan_cursor",
-    "return_type": "int8_t",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "entry_offset",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -5919,12 +5859,7 @@
     "ghidra_name": "FUN_ece4",
     "name": "mg_fxb_open_elevator_or_gate",
     "return_type": "void",
-    "params": [
-      {
-        "name": "door_table_idx",
-        "type": "uint8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 4,
     "summary": "Searches the room door list for a matching left/right gate or elevator at the player's position and queues VRAM tile updates."
@@ -5957,12 +5892,7 @@
     "ghidra_name": "FUN_eda8",
     "name": "mg_fxb_handle_room_door_or_elevator",
     "return_type": "void",
-    "params": [
-      {
-        "name": "door_offset",
-        "type": "uint8_t"
-      }
-    ],
+    "params": [],
     "domain": "core",
     "wave": 3,
     "summary": "Matches a player-triggered door or teleport entry against required card/direction, updates coordinates, and transitions via bank 4."
@@ -5972,15 +5902,15 @@
     "address": "0x0000ee22",
     "ghidra_name": "FUN_ee22",
     "name": "mg_fxa_add_stride_5",
-    "return_type": "int8_t",
+    "return_type": "uint8_t",
     "params": [
       {
         "name": "base_offset",
-        "type": "int8_t"
+        "type": "uint8_t"
       },
       {
         "name": "step_count",
-        "type": "int8_t"
+        "type": "uint8_t"
       }
     ],
     "domain": "core",
@@ -6134,7 +6064,7 @@
     "address": "0x0000f199",
     "ghidra_name": "FUN_f199",
     "name": "mg_fxb_step_active_projectile",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [
       {
         "name": "dir_index",
@@ -6166,17 +6096,8 @@
     "address": "0x0000f252",
     "ghidra_name": "FUN_f252",
     "name": "mg_fxb_check_explosive_actor_hits",
-    "return_type": "int8_t",
-    "params": [
-      {
-        "name": "hit_result",
-        "type": "int8_t"
-      },
-      {
-        "name": "weapon_slot",
-        "type": "int8_t"
-      }
-    ],
+    "return_type": "void",
+    "params": [],
     "domain": "core",
     "wave": 2,
     "summary": "Checks an explosive or boss-targeting weapon slot against actor slots 8-15, destroys hit targets or damages bosses, and updates room clear state."
@@ -6265,10 +6186,6 @@
     "params": [
       {
         "name": "hit_kind",
-        "type": "int8_t"
-      },
-      {
-        "name": "weapon_index",
         "type": "uint8_t"
       }
     ],
@@ -6494,7 +6411,7 @@
     "address": "0x0000ff32",
     "ghidra_name": "FUN_ff32",
     "name": "poll_joypad_shift_registers",
-    "return_type": "uint8_t",
+    "return_type": "void",
     "params": [],
     "domain": "core",
     "wave": 0,
@@ -6521,5 +6438,49 @@
     "domain": "core",
     "wave": 0,
     "summary": "Sets the 16-bit state timer in 0x2A-0x2B to 0x0100 (256 frames)."
+  },
+  {
+    "program": "BANK_00.prg",
+    "address": "0x0000ac54",
+    "ghidra_name": "FUN_ac54",
+    "name": "mg_b034_pause_draw_weapons_menu",
+    "return_type": "void",
+    "params": [],
+    "domain": "bank_00",
+    "wave": 1,
+    "summary": "Queues VRAM tile streams for all owned weapons in the pause weapon submenu and initializes weapon cursor mode."
+  },
+  {
+    "program": "BANK_00.prg",
+    "address": "0x0000aca2",
+    "ghidra_name": "FUN_aca2",
+    "name": "mg_b034_pause_draw_weapon_ammo_digits",
+    "return_type": "void",
+    "params": [],
+    "domain": "bank_00",
+    "wave": 1,
+    "summary": "Formats current and maximum ammo digits for each owned weapon into VRAM queue packets on the pause screen."
+  },
+  {
+    "program": "BANK_00.prg",
+    "address": "0x0000ad1c",
+    "ghidra_name": "FUN_ad1c",
+    "name": "mg_b034_pause_update_weapon_cursor",
+    "return_type": "void",
+    "params": [],
+    "domain": "bank_00",
+    "wave": 1,
+    "summary": "Handles directional input and weapon equip confirmation in the pause weapons menu."
+  },
+  {
+    "program": "BANK_00.prg",
+    "address": "0x0000adbc",
+    "ghidra_name": "FUN_adbc",
+    "name": "mg_b034_pause_draw_equip_menu",
+    "return_type": "void",
+    "params": [],
+    "domain": "bank_00",
+    "wave": 1,
+    "summary": "Queues VRAM rows for owned equipment items in the pause equipment submenu and initializes equip cursor mode."
   }
 ]

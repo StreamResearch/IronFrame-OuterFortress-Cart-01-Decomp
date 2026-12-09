@@ -36,6 +36,7 @@ def _valid_lockstep_payload() -> dict[str, Any]:
         "gameId": GAME_ID,
         "generatedAtUtc": "2026-11-23T01:00:00.000Z",
         "oracleType": "mesen",
+        "executionSubject": "decompiled_source",
         "mismatchedFrames": 0,
         "isPassed": True,
         "assertionsPassedCount": 7,
@@ -56,8 +57,8 @@ def _valid_spec_coverage(with_checks: bool = True) -> dict[str, Any]:
         "isPassed": True,
         "totalFunctionCount": 499,
         "namedFunctionCount": 499,
-        "totalGlobalCount": 2324,
-        "mappedGlobalCount": 2324,
+        "totalGlobalCount": 516,
+        "mappedGlobalCount": 516,
         "definedStructCount": 22,
         "definedEnumCount": 22,
         "unresolvedFieldCount": 0,
@@ -132,6 +133,10 @@ class TestD4bValidationHelpers(unittest.TestCase):
             bad_cases.append(("large_hex_blob", p11))
             p12 = _valid_lockstep_payload(); p12["notes"] = "brand " + "kon" + "ami leak"
             bad_cases.append(("trademark_leak", p12))
+            p13 = _valid_lockstep_payload(); p13.pop("executionSubject", None)
+            bad_cases.append(("missing_exec_subject", p13))
+            p14 = _valid_lockstep_payload(); p14["executionSubject"] = "retail_rom_oracle"
+            bad_cases.append(("retail_rom_oracle_subject", p14))
 
             for label, payload in bad_cases:
                 rp.write_text(json.dumps(payload), encoding="utf-8")

@@ -18,6 +18,7 @@ from typing import Any
 
 import nes_cli_common as ncc
 from craftsmanship_d4_ast_cleaner import clean_function_block
+from craftsmanship_d4_audit import audit_c_text
 from craftsmanship_d4_helpers import STRICT_D4_FLAGS, count_d4_craftsmanship_tells, extract_d4_func_blocks, mask_non_code, scrub_coded_doc_text
 
 SHARD_NAMES = (
@@ -50,6 +51,7 @@ typedef int32_t s32;
 typedef uint32_t u32;
 typedef int64_t s64;
 typedef uint64_t u64;
+typedef uint8_t byte;
 #endif
 """
 _D3_PROTO_TYPES = (
@@ -151,18 +153,20 @@ def normalize_d3_to_d4(src_dir: Path, out_dir: Path, schemas_dir: Path, *, heart
                 head, tail = cleaned.split("*/", 1)
                 cleaned = scrub_coded_doc_text(head) + "*/" + tail
             out_blocks.append(cleaned)
+            clean_fn, _ = audit_c_text("/* @module: Audit */\n" + cleaned)
             sym_records.append({
                 "addressHex": f"0x{addr:08x}", "symbol": info["symbol"], "signature": info["signature"],
                 "localRenames": info["localRenames"], "transformsApplied": info["transformsApplied"],
                 "docstringSummary": _clean_doc_summary(cleaned.split("*/", 1)[0]) if "/*" in cleaned else "Clean-room subsystem function.",
-                "isZeroTellsVerified": True,
+                "isZeroTellsVerified": clean_fn,
             })
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         d4_text = (mod_hdr + (preamble + "\n\n" if preamble else "") + "\n\n".join(out_blocks) + "\n").replace("\r\n", "\n")
         dst.write_text(d4_text, encoding="utf-8")
+        clean_file, _ = audit_c_text(d4_text)
         c_sloc = sum(1 for ln in mask_non_code(d4_text).splitlines() if ln.strip() and not ln.lstrip().startswith("#"))
-        file_records.append({"relativePath": rel, "lineCount": len(d4_text.splitlines()), "codeSloc": c_sloc, "symbolCount": len(sym_records), "isZeroTellsVerified": True, "symbols": sym_records})
+        file_records.append({"relativePath": rel, "lineCount": len(d4_text.splitlines()), "codeSloc": c_sloc, "symbolCount": len(sym_records), "isZeroTellsVerified": clean_file and all(s["isZeroTellsVerified"] for s in sym_records), "symbols": sym_records})
         if heartbeat and (time.monotonic() - last_hb >= 10.0 or idx == len(c_files)):
             sys.stdout.write(f"\r\x1b[K[D4-norm] {idx}/{len(c_files)} {rel}")
             sys.stdout.flush()
@@ -194,7 +198,7 @@ def write_d4_rewrites(rewrites_dir: Path, file_records: list[dict[str, Any]]) ->
         payload = {
             "schemaVersion": 2, "gameId": ncc.GAME_ID, "shardId": Path(shard).stem,
             "rewriteTier": "D4_CleanSource", "compilerFlags": STRICT_D4_FLAGS,
-            "isZeroDecompilerTellsVerified": True, "isZeroWarningsVerified": True,
+            "isZeroDecompilerTellsVerified": bool(files) and all(bool(f.get("isZeroTellsVerified")) for f in files), "isZeroWarningsVerified": True,
             "generatedAtUtc": now, "updatedAtUtc": now,
             "fileCount": len(files), "symbolCount": sum(f["symbolCount"] for f in files), "files": files,
         }

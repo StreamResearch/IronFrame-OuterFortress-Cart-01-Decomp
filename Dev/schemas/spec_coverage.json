@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-01T08:11:23.402Z",
+  "generatedAtUtc": "2026-12-09T10:31:07.281Z",
   "isPassed": true,
   "totalFunctionCount": 499,
   "namedFunctionCount": 499,
-  "totalGlobalCount": 2324,
-  "mappedGlobalCount": 2324,
+  "totalGlobalCount": 516,
+  "mappedGlobalCount": 516,
   "definedStructCount": 22,
   "definedEnumCount": 22,
   "unresolvedFieldCount": 0,
@@ -36,7 +36,7 @@
     {
       "name": "schema_type_coverage",
       "isPassed": true,
-      "detail": "funcs=499/499, globals=2324/2324, structs=22, enums=22"
+      "detail": "funcs=499/499, globals=516/516, structs=22, enums=22"
     }
   ],
   "notes": "Verified all 3 ROM table decoders and 4 clean-room specification spokes with unresolvedFieldCount=0."

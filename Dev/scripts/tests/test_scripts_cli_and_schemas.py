@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -81,7 +82,7 @@ class TestCliCommonAndScripts(unittest.TestCase):
             for script in (
                 "gen_d4_globals_and_lifts.py", "build_and_verify_d5.py", "build_and_verify_d4.py",
                 "reexport_stage3.py", "verify_track_d5.py", "coalesce_d4_modules.py",
-                "materialize_decomp_tiers.py", "craftsmanship_d4_normalizer.py",
+                "materialize_decomp_tiers.py", "craftsmanship_d4_normalizer.py", "certify_s5_gold.py",
             ):
                 res = _run_py(script, "--data-dir", str(empty_data))
                 self.assertEqual(res.returncode, 2, f"{script} expected rc=2, got {res.returncode}: {res.stdout} {res.stderr}")
@@ -140,7 +141,8 @@ class TestSchemasAndSlocLimits(unittest.TestCase):
         self.assertFalse(any(t in json.dumps(d3o).lower() for t in _TRADEMARK_WORDS))
 
         sp = json.loads((SCHEMAS_DIR / "spec_coverage.json").read_text(encoding="utf-8"))
-        self.assertEqual((sp["schemaVersion"], sp["gameId"], sp["isPassed"], sp["unresolvedFieldCount"], sp["mappedGlobalCount"]), (2, ncc.GAME_ID, True, 0, 2324))
+        gmap = json.loads((SCHEMAS_DIR / "globals_map.json").read_text(encoding="utf-8"))
+        self.assertEqual((sp["schemaVersion"], sp["gameId"], sp["isPassed"], sp["unresolvedFieldCount"], sp["mappedGlobalCount"]), (2, ncc.GAME_ID, True, 0, len(gmap)))
         self.assertEqual((sp["totalFunctionCount"], sp["namedFunctionCount"]), (499, 499))
 
     def test_scripts_and_schemas_cleanroom_regex(self) -> None:
@@ -168,9 +170,11 @@ class TestSchemasAndSlocLimits(unittest.TestCase):
         link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
         skip_parts = {"Corpus", ".git", "Archive", "plans", "reports", "archive"}
         broken: list[str] = []
-        for mf in sorted(REPO_ROOT.rglob("*.md")):
-            if any(part in skip_parts for part in mf.parts):
-                continue
+        md_files: list[Path] = []
+        for root, dirs, files in os.walk(REPO_ROOT):
+            dirs[:] = sorted(d for d in dirs if d not in skip_parts)
+            md_files.extend(Path(root) / fn for fn in sorted(files) if fn.endswith(".md"))
+        for mf in sorted(md_files):
             text = mf.read_text(encoding="utf-8", errors="ignore")
             for match in link_re.finditer(text):
                 raw = match.group(1).strip()

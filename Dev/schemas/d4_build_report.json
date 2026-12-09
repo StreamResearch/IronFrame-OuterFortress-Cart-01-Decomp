@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-01T08:11:23.617Z",
+  "generatedAtUtc": "2026-12-09T10:38:18.445Z",
   "tierMode": "tier_r",
   "target": "msp430-freestanding-none",
   "hostParityTarget": "x86-windows-gnu",
@@ -41,17 +41,17 @@
     {
       "name": "unrom_bank_switch_restore",
       "isPassed": true,
-      "detail": "c94c=1 c958=1 bank_ids=1 bank0=1 bank6=1"
+      "detail": "bank0=1 bank6=1 restore3=1"
     },
     {
       "name": "binary_to_bcd_hud_digit",
       "isPassed": true,
-      "detail": "ca2c_sig=1 hud_hdr=(1,0x23)"
+      "detail": "ca2c_c=1 hud_hdr=(1,0x23)"
     },
     {
       "name": "rolling_bridge_pitfall_mask",
       "isPassed": true,
-      "detail": "b995_curve=1 symmetric=1 pit_bound=1"
+      "detail": "b995_curve=1 symmetric=1 fall=1"
     },
     {
       "name": "self_destruct_countdown_timer",

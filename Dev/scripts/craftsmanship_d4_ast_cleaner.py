@@ -9,15 +9,17 @@ import re
 from typing import Any
 
 from craftsmanship_d4_helpers import C_KEYWORDS, has_top_comma, mask_non_code, match_fwd
+from craftsmanship_d4_mem_lower import lower_in_reg_state, lower_mem_derefs
 
 SCALAR_ARRAY_MAP: dict[str, tuple[str, int]] = {
-    **{f"g_wram_07{h:02x}": ("g_vram_transfer_queue", h - 0x40) for h in (0x41, 0x42, 0x43, 0x53)},
+    "g_hud_vram_queue_hi": ("g_vram_transfer_queue", 1),
+    "g_vram_queue_ctrl_lo": ("g_vram_transfer_queue", 2),
+    "g_vram_queue_len_0743": ("g_vram_transfer_queue", 3),
+    "g_vram_queue_attr_0753": ("g_vram_transfer_queue", 0x13),
     **{f"g_spr_shadow_03{h:02x}": ("g_actor_soa_ram", h) for h in (0x02, 0x0C, 0x10, 0x18, 0x2C, 0x38, 0x4C, 0x58)},
     **{f"g_apu_pulse1_{n}": ("g_apu_mmio_regs", i) for i, n in enumerate(("ctrl", "sweep", "lo", "hi"))},
 }
 _LOCAL_MAP = {
-    "in_A": "cpu_a", "in_X": "cpu_x", "in_Y": "cpu_y", "in_Z": "cpu_zero", "in_C": "cpu_carry",
-    "in_N": "cpu_neg", "in_V": "cpu_overflow", "in_B": "cpu_brk", "in_D": "cpu_decimal", "in_I": "cpu_irq_mask",
     "unaff_retaddr": "caller_ret_addr", "unaff_retaddr_00": "caller_ret_hi", "pbVar1": "byte_ptr",
     **dict(zip(("bVar1", "bVar2", "bVar3", "bVar4", "bVar5"), ("temp_byte", "step_byte", "mask_byte", "idx_byte", "flag_byte"))),
     **dict(zip(("cVar1", "cVar2", "cVar3", "cVar4", "cVar5"), ("signed_val", "signed_step", "signed_delta", "signed_flag", "signed_idx"))),
@@ -243,6 +245,7 @@ def _lower_pcode_ptrs_and_types(code: str, g_addrs: dict[str, int]) -> str:
             code = code[:m.start()] + fn(sp[1], sp[2]) + code[end + 1:]
     for pat, rep in _TYPE_WORDS:
         code = _sub_masked(code, re.compile(pat), lambda _c, _m, r=rep: r)
+    code = lower_mem_derefs(code, g_addrs)
     return _sub_masked(code, _PTR_CAST_RE, lambda c, m: c[m.start():m.end()] + ("(uintptr_t)" if not c[m.end():].startswith(("(uintptr_t", "sizeof", "&")) and not re.match(r"^(?:0\b|0x[0-9A-Fa-f]+\b)", c[m.end():]) and re.match(r"^(?:\(|[A-Za-z_])", c[m.end():]) else ""))
 
 
@@ -265,7 +268,10 @@ def clean_function_block(blk: str, g_addrs: dict[str, int], known_globals: set[s
     doc, rest = (doc_m.group(1), blk[doc_m.end():]) if doc_m else ("", blk)
     rest = re.sub(r"^\s*//\s*Function:[^\n]*\r?\n?|/\*\s*WARNING:.*?\*/[ \t]*\r?\n?", "", rest, flags=re.M | re.S)
     used = set(C_KEYWORDS) | known_globals | set(re.findall(r"\b[A-Za-z_]\w*\b", mask_non_code(rest)))
+    rest, in_regs = lower_in_reg_state(rest)
     code, renames, transforms = _clean_stack_and_locals(rest, used)
+    if in_regs:
+        transforms.append("cpu_reg_state")
     code = _lower_pcode_ptrs_and_types(unroll_if_commas(code, used), g_addrs)
     if (b0 := code.find("{")) >= 0:
         code = code[:b0 + 1] + _prune_unused_locals(_LOCAL_INIT_RE.sub(r"\1\2 = 0;", code[b0 + 1:]))
@@ -277,7 +283,7 @@ def clean_function_block(blk: str, g_addrs: dict[str, int], known_globals: set[s
         if "* @symbol " not in doc:
             doc = doc.replace(" * @address ", f" * @symbol {fn_name}\n * @address ", 1) if " * @address " in doc else doc[:-2].rstrip() + f"\n * @symbol {fn_name}\n */"
     ret_stmt = "return;" if ret_t == "void" else "return 0;"
-    for pat, rep in ((r"\bhalt_baddata\s*\(\s*\)\s*;", f"/* Unreachable: truncated ROM data boundary. */ {ret_stmt}"), (r"(\}\s*)while\s*\(\s*true\s*\)\s*;", r"\1while (1);"), (r"\bwhile\s*\(\s*true\s*\)", "for (;;)"), (r"\b([A-Za-z_]\w*(?:\[[^\]]+\])?)\s*=\s*\1\s*\+\s*(?:1|'\\x01')\s*;", r"\1++;"), (r"\b([A-Za-z_]\w*(?:\[[^\]]+\])?)\s*=\s*(?:\1\s*-\s*1|\1\s*\+\s*(?:-1|'\\xff'))\s*;", r"\1--;")):
+    for pat, rep in ((r"\bhalt_baddata\s*\(\s*\)\s*;", f"/* Unreachable: truncated ROM data boundary. */ {ret_stmt}"), (r"(\}\s*)while\s*\(\s*true\s*\)\s*;", r"\1while (1);"), (r"\bwhile\s*\(\s*true\s*\)", "for (;;)"), (r"\b([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[[^\]]+\])*)\s*=\s*\1\s*\+\s*(?:1|'\\x01')\s*;", r"\1++;"), (r"\b([A-Za-z_]\w*(?:\.[A-Za-z_]\w*|\[[^\]]+\])*)\s*=\s*(?:\1\s*-\s*1|\1\s*\+\s*(?:-1|'\\xff'))\s*;", r"\1--;")):
         code = _sub_masked(code, re.compile(pat), lambda _c, m, r=rep: m.expand(r))
     code = re.sub(r"\)[ \t]*\r?\n(?:[ \t]*\r?\n)*[ \t]*\{", ") {", parenthesize_bitwise_and(reverse_yoda_cmps(code)), count=1)
     if ret_t == "void":

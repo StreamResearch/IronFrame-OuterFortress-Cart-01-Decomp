@@ -1,9 +1,26 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-01T07:55:42.641Z",
+  "generatedAtUtc": "2026-12-09T10:38:15.278Z",
   "isPassed": true,
   "isVerified": true,
+  "buildProvenance": {
+    "assembler": "asm6502_d5.py",
+    "isa": "6502",
+    "sourceTier": "D5_ByteExact",
+    "command": "python3 -B Dev/scripts/build_and_verify_d5.py --write-report"
+  },
+  "dataFallbackWords": 0,
+  "perBankByteRatios": {
+    "BANK_00.asm": 0.0079,
+    "BANK_01.asm": 0.0,
+    "BANK_02.asm": 0.0099,
+    "BANK_03.asm": 0.0193,
+    "BANK_04.asm": 0.0096,
+    "BANK_05.asm": 0.0,
+    "BANK_06.asm": 0.0037,
+    "PRG_FIXED_07.asm": 0.009
+  },
   "matchedBinaryCount": 8,
   "mismatchedBytes": 0,
   "fileSizeBytes": 131088,
@@ -16,48 +33,64 @@
       "relativePath": "extracted/BANK_00.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "96d482df0707bef38714935c751b17b523bfb4239321df3d4470a97329cc6710",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "ecf758492698f1e8249cb505ae8023b04b280f7d32b308dd47da1237060ca166",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_01.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "4b84529d2370808470c5db28b5ae57e32f2465ab0e08acdaca1ce67503a1b524",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "c76e91a4e769088df36133d0ef1a2808374256641ea64d974411ff107665115f",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_02.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "e22b96c19778704a4975baee589f450ed1b370138a147b30d5dccd757da7f4cd",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "293620b41f5c76203be58dcb965468dacc345959af8f0530763d27ca2fb2518d",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_03.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "728a9cc76ce3dbdc977ad33ffd10540688d4fad51c50a1087dcbf780406a9ec3",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "876eb898da6f1c04010059a51aa784b0d651c884805ca5880301eb53d50ea5c8",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_04.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "093f60271a5f03f827362f219c3496333ff9378a5df840bdd732dde5e71320b4",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "4f0cca0626793dfc22924b5c1dea1f23e4724c0405e6aa91207137b4cd5f4e15",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_05.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "9a90082b0849e45659fffdf0a3f3c03425632d501e487d6cc97f863abc38fc6e",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "46f1c14e2aa39ecdd7552411c849e44a9261602811a0fb712ab9bd4bd0267d6d",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/BANK_06.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "7345973dcfdfd454fc5f5a9ec55f506192ec59e855b722c7538cf7ff8600833b",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "7d3e468c4c7c5999d49d34936d14a3ea61cffa4b0614bd1a014b84e2af362274",
       "mismatchedBytes": 0
     },
     {
       "relativePath": "extracted/PRG_FIXED_07.prg",
       "fileSizeBytes": 32768,
       "sha256Hex": "96d482df0707bef38714935c751b17b523bfb4239321df3d4470a97329cc6710",
+      "bankSizeBytes": 16384,
+      "bankSha256Hex": "d43626b5ec6c8e89acd06b8f100c70e1a435698f1933ef759cdccd20348dbfbe",
       "mismatchedBytes": 0
     }
   ]

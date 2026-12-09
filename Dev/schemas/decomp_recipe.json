@@ -11,7 +11,7 @@
     "0.1.x"
   ],
   "decompSchemaVersion": "1.0.0",
-  "targetDecompTier": "D4",
+  "targetDecompTier": "D5",
   "goalDecompTier": "D5",
   "packageVersion": "0.4.1",
   "serialNumber": "NES-ME-USA",

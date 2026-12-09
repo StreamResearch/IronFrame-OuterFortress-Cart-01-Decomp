@@ -49,10 +49,10 @@ class TestTiersAndCoalesce(unittest.TestCase):
         self.assertIn("lbl_demo_input_loop:", rewritten)
         self.assertIn("g_b03_rom_tbl_bf00[0] = g_b01_rom_tbl_b622[1];", rewritten)
         self.assertNotIn("g_b02_rom_bf00", rewritten)
-        self.assertIn("g_vram_transfer_queue[0] = g_vram_transfer_queue[2] + g_wram_0741;", rewritten)
+        self.assertIn("g_vram_transfer_queue[0] = g_vram_transfer_queue[2] + g_hud_vram_queue_hi;", rewritten)
         self.assertIn("g_audio_seq_ptr_00db", rewritten)
         self.assertIn("g_fixed_tbl_ff99[0]", rewritten)
-        self.assertIn("(g_frame_counter & g_b00_rom_tbl_b995[0])", rewritten)
+        self.assertIn("(g_frame_counter & g_bridge_platform_mask_tbl[0])", rewritten)
 
     def test_coalesce_synthetic_tree_headers_and_trampolines(self) -> None:
         with tempfile.TemporaryDirectory(prefix="d3_unit_") as tmp:
@@ -99,6 +99,8 @@ class TestTiersAndCoalesce(unittest.TestCase):
             self.assertEqual(rep["tiers"]["D3_Mapped"]["cFileCount"], 3)
             self.assertEqual(rep["tiers"]["D4_CleanSource"]["cFileCount"], 3)
             self.assertEqual(rep["tiers"]["D4_CleanSource"]["tellCount"], 0)
+            self.assertEqual(rep["tiers"]["D5_ByteExact"]["asmFileCount"], 8)
+            self.assertEqual(rep["tiers"]["D5_ByteExact"]["mismatchedBytes"], 0)
             self.assertEqual(coal.scan_raw_symbols(tpath / "syn" / "tiers" / "D3_Mapped"), [])
 
             empty_dir = tpath / "empty_data"
@@ -136,20 +138,20 @@ class TestD4Craftsmanship(unittest.TestCase):
             "/**\n * Steps one actor frame.\n * @address 0x00008000 (PRG_FIXED_07.prg)\n * @callers none\n */",
             "// Function: mg_fxa_sample_tick @ 0x00008000",
             "/* WARNING: Unknown calling convention */",
-            "byte mg_fxa_sample_tick(byte slot) {",
+            "byte mg_fxa_sample_tick(byte slot, byte acc_in) {",
             "  undefined1 bStack0000;",
-            "  byte in_A; byte bVar1; sbyte cVar1; byte unaff_retaddr_00;",
+            "  byte bVar1; sbyte cVar1; byte unaff_retaddr_00;",
             "  bStack0000 = slot;",
-            "  cVar1 = (sbyte)in_A;",
-            "  if ((bVar1 = (&g_wram_0741)[slot], -1 < (char)cVar1 && bVar1 < 4)) {",
+            "  cVar1 = (sbyte)acc_in;",
+            "  if ((bVar1 = (&g_hud_vram_queue_hi)[slot], -1 < (char)cVar1 && bVar1 < 4)) {",
             "    g_zp_ptr0 = CONCAT11(bVar1, unaff_retaddr_00);",
-            "    (*((uint8_t *)&(g_zp_ptr0) + 1)) = (byte)(CARRY1(bVar1, 1) | in_A & 3 ^ cVar1 & 7);",
-            "    in_A = (byte)(short)(&g_zp_ptr0 + slot);",
-            "    in_A = in_A + 1;",
+            "    (*((uint8_t *)&(g_zp_ptr0) + 1)) = (byte)(CARRY1(bVar1, 1) | acc_in & 3 ^ cVar1 & 7);",
+            "    acc_in = (byte)(short)(&g_zp_ptr0 + slot);",
+            "    acc_in = acc_in + 1;",
             "    while (true) { if (bVar1) goto joined_r0xe733; halt_baddata(); }",
             "  }",
             "joined_r0xe733:",
-            "  return (byte)in_A;",
+            "  return (byte)acc_in;",
             "}",
         ])
         cleaned, info = ast_cl.clean_function_block(raw, {"g_zp_ptr0": 0x0080}, {"g_vram_transfer_queue"})
@@ -162,6 +164,27 @@ class TestD4Craftsmanship(unittest.TestCase):
         self.assertNotIn("bStack0000", src)
         self.assertNotIn("joined_r0x", src)
         self.assertEqual(info["symbol"], "mg_fxa_sample_tick")
+        bad_tells = cd4h.find_d4_craftsmanship_tells("u8 in_A = 0;\nu8 cpu_y = 0;\n*(u8 *)(uintptr_t)(0x4000) = 1;\n")
+        self.assertIn("raw_locals", bad_tells)
+        self.assertIn("cpu_reg_shims", bad_tells)
+        self.assertIn("raw_uintptr_deref", bad_tells)
+        reg_clean, _ = ast_cl.clean_function_block(raw.replace("acc_in", "in_A"), {"g_zp_ptr0": 0x0080}, {"g_vram_transfer_queue"})
+        self.assertIn("g_cpu_regs.a", reg_clean)
+        self.assertNotIn("cpu_a", reg_clean)
+        self.assertEqual(cd4h.find_d4_craftsmanship_tells(reg_clean), {}, reg_clean)
+        sub_raw = "\n".join([
+            "void mg_fxa_sub_u8_from_zp_u16(byte subtrahend,byte zp_addr) {",
+            "  byte bVar1 = 0;",
+            "  bVar1 = *(byte *)(uintptr_t)zp_addr;",
+            "  *(byte *)(uintptr_t)zp_addr = (byte)((subtrahend ^ 0xff) + bVar1 + '\\x01');",
+            "  if (!CARRY1(subtrahend ^ 0xff,bVar1)) {",
+            "    *(sbyte *)(uintptr_t)(byte)(zp_addr + 1) = *(sbyte *)(uintptr_t)(byte)(zp_addr + 1) + -1;",
+            "  }",
+            "}",
+        ])
+        sub_clean, _ = ast_cl.clean_function_block(sub_raw, {}, set())
+        self.assertIn("((u8)(temp_byte) < (u8)(subtrahend))", sub_clean)
+        self.assertNotIn("!((u8)(((u16)(u8)(subtrahend ^ 0xff)", sub_clean)
 
     def test_rewrites_shards_cleanroom_and_normalizer_cli(self) -> None:
         rdir = PROJECT_ROOT / "Dev" / "schemas" / "d4_rewrites"

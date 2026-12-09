@@ -1,8 +1,9 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-01T07:56:13.655Z",
+  "generatedAtUtc": "2026-12-09T10:38:30.838Z",
   "oracleType": "mesen",
+  "executionSubject": "decompiled_source",
   "mismatchedFrames": 0,
   "isPassed": true,
   "assertionsPassedCount": 7,
@@ -11,32 +12,32 @@
     {
       "name": "scene_1_boot_and_title",
       "isPassed": true,
-      "detail": "frames=1..100 mismatched=0 digest=e83cf9a209d62203"
+      "detail": "frames=1..100 mismatched=0 digest=ab59ede734f68f8e"
     },
     {
       "name": "scene_2_intro_to_dock",
       "isPassed": true,
-      "detail": "frames=101..220 mismatched=0 digest=57e0058e7548977a"
+      "detail": "frames=101..220 mismatched=0 digest=63489a6c09f7f66a"
     },
     {
       "name": "scene_3_dock_traversal",
       "isPassed": true,
-      "detail": "frames=221..380 mismatched=0 digest=4a9f2a1a0e9004f0"
+      "detail": "frames=221..380 mismatched=0 digest=6a1ffa4f43a53256"
     },
     {
       "name": "scene_4_transceiver_and_pause",
       "isPassed": true,
-      "detail": "frames=381..520 mismatched=0 digest=6807e97dee50d796"
+      "detail": "frames=381..520 mismatched=0 digest=f73a37a158070080"
     },
     {
       "name": "scene_5_combat_action",
       "isPassed": true,
-      "detail": "frames=521..650 mismatched=0 digest=5c13c20f66adbfa9"
+      "detail": "frames=521..650 mismatched=0 digest=26e6c55355d822b5"
     },
     {
       "name": "d4_clean_source_checkpoints",
       "isPassed": true,
-      "detail": "passed=8/8"
+      "detail": "passed=8/8 compiledCalls=103408 uniqueFuncs=499 divergences=0"
     },
     {
       "name": "recart_interpreter_oracle_witness",
@@ -44,5 +45,5 @@
       "detail": "frames=650 transitions=649 bootWram=f1e8ba9e sha=ce8f4c3a3562a378"
     }
   ],
-  "notes": "oracle=both, totalFrames=650, stackMasked=$0100-$01FF"
+  "notes": "oracle=both, totalFrames=650, nmiBoundary=$C0B1, stackMasked=$0100-$01FF, joyBusReplay=live_mesen"
 }

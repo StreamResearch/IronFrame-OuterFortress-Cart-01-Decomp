@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 2,
+  "gameId": "ironframe-outerfortress-cart-01",
+  "programs": {
+    "BANK_00.prg": {
+      "seeds": [
+        "0xa73e",
+        "0xa765",
+        "0xa771",
+        "0xaa0c",
+        "0xaa54",
+        "0xaa79",
+        "0xaad7",
+        "0xac54",
+        "0xaca2",
+        "0xad1c",
+        "0xadbc",
+        "0xaef2",
+        "0xb3fc",
+        "0xb465",
+        "0xb468",
+        "0xb46d",
+        "0xb523",
+        "0xb529",
+        "0xb57e",
+        "0xb584",
+        "0xb618",
+        "0xb622",
+        "0xb65e",
+        "0xb6aa",
+        "0xb7c1",
+        "0xb7c7",
+        "0xb7d7",
+        "0xb7e3",
+        "0xb914",
+        "0xb91a",
+        "0xb99b",
+        "0xb9a1",
+        "0xb9ff",
+        "0xbb28",
+        "0xbf3a",
+        "0xbf42"
+      ],
+      "excludedSeeds": [
+        "0x9956",
+        "0x99a8",
+        "0xb7ea"
+      ],
+      "wordTables": [],
+      "incbinAssets": [
+        {
+          "startHex": "0x8000",
+          "endHex": "0xa73e",
+          "file": "assets/bank_00_data_8000.bin",
+          "label": "bank_00_bin_8000"
+        },
+        {
+          "startHex": "0xa7c4",
+          "endHex": "0xaa0c",
+          "file": "assets/bank_00_data_a7c4.bin",
+          "label": "bank_00_bin_a7c4"
+        },
+        {
+          "startHex": "0xaaf3",
+          "endHex": "0xac54",
+          "file": "assets/bank_00_data_aaf3.bin",
+          "label": "bank_00_bin_aaf3"
+        },
+        {
+          "startHex": "0xafd4",
+          "endHex": "0xb3fc",
+          "file": "assets/bank_00_data_afd4.bin",
+          "label": "bank_00_bin_afd4"
+        },
+        {
+          "startHex": "0xb4db",
+          "endHex": "0xb523",
+          "file": "assets/bank_00_hazard_scatter.bin",
+          "label": "bank_00_hazard_scatter_tbl"
+        },
+        {
+          "startHex": "0xb72e",
+          "endHex": "0xb7c1",
+          "file": "assets/bank_00_data_b72e.bin",
+          "label": "bank_00_bin_b72e"
+        },
+        {
+          "startHex": "0xb890",
+          "endHex": "0xb914",
+          "file": "assets/bank_00_data_b890.bin",
+          "label": "bank_00_bin_b890"
+        },
+        {
+          "startHex": "0xbaa7",
+          "endHex": "0xbb28",
+          "file": "assets/bank_00_data_baa7.bin",
+          "label": "bank_00_bin_baa7"
+        },
+        {
+          "startHex": "0xbb38",
+          "endHex": "0xbf3a",
+          "file": "assets/bank_00_data_bb38.bin",
+          "label": "bank_00_bin_bb38"
+        }
+      ],
+      "extraLabels": {
+        "0xac54": "mg_b034_pause_draw_weapons_menu",
+        "0xaca2": "mg_b034_pause_draw_weapon_ammo_digits",
+        "0xad1c": "mg_b034_pause_update_weapon_cursor",
+        "0xadbc": "mg_b034_pause_draw_equip_menu",
+        "0xaef2": "mg_b034_pause_update_equip_cursor",
+        "0xb71c": "mg_b034_laser_blast_hitbox_tbl"
+      },
+      "dataRanges": [
+        [
+          "0xb71c",
+          "0xb72e"
+        ]
+      ]
+    },
+    "BANK_01.prg": {
+      "seeds": [
+        "0xb7ea"
+      ],
+      "excludedSeeds": [
+        "0x9956",
+        "0x99a8"
+      ],
+      "wordTables": [],
+      "incbinAssets": [
+        {
+          "startHex": "0x8000",
+          "endHex": "0xb7ea",
+          "file": "assets/bank_01_data_8000.bin",
+          "label": "bank_01_bin_8000"
+        },
+        {
+          "startHex": "0xb814",
+          "endHex": "0xc000",
+          "file": "assets/bank_01_data_b814.bin",
+          "label": "bank_01_bin_b814"
+        }
+      ]
+    },
+    "BANK_02.prg": {
+      "seeds": [
+        "0xb013",
+        "0xb019",
+        "0xb022",
+        "0xb094",
+        "0xb0ca",
+        "0xb0e3",
+        "0xb0e5",
+        "0xb105",
+        "0xb2a2",
+        "0xb2a5",
+        "0xb2aa",
+        "0xb2c5",
+        "0xb2d2",
+        "0xb301",
+        "0xb33b",
+        "0xb353",
+        "0xb383",
+        "0xb39b",
+        "0xb3e2",
+        "0xb3e8",
+        "0xb3fc",
+        "0xb438",
+        "0xb472",
+        "0xb48a",
+        "0xb49d",
+        "0xb4b0",
+        "0xb4dd",
+        "0xb4e3",
+        "0xb4f7",
+        "0xb52e",
+        "0xb546",
+        "0xb556",
+        "0xb56c",
+        "0xb590",
+        "0xb5ba",
+        "0xb5c0",
+        "0xb5d4",
+        "0xb65b",
+        "0xb6a9",
+        "0xb6af",
+        "0xb6d0",
+        "0xb6d6",
+        "0xb6f9",
+        "0xb731",
+        "0xb74d",
+        "0xb75c",
+        "0xb762",
+        "0xb78f",
+        "0xb7a6",
+        "0xb7c0",
+        "0xb7c9",
+        "0xb7cf",
+        "0xb815",
+        "0xb830",
+        "0xb89b",
+        "0xb8ba",
+        "0xb8c0",
+        "0xb8e5",
+        "0xb902",
+        "0xb922",
+        "0xb92a",
+        "0xb967",
+        "0xb97d",
+        "0xb983",
+        "0xb9c0",
+        "0xb9de",
+        "0xba03",
+        "0xba0b",
+        "0xba4f",
+        "0xbbb6",
+        "0xbc11",
+        "0xbc31",
+        "0xbc37",
+        "0xbcdf",
+        "0xbd7a",
+        "0xbe0f",
+        "0xbf67",
+        "0xbf97",
+        "0xbfbe",
+        "0xbfd0"
+      ],
+      "excludedSeeds": [
+        "0x9956",
+        "0x99a8",
+        "0xac54",
+        "0xaca2",
+        "0xad1c",
+        "0xadbc",
+        "0xaef2",
+        "0xb7ea"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0xb01e",
+          "count": 2,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb2af",
+          "count": 11,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb523",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb5d0",
+          "count": 2,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb6e9",
+          "count": 8,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb80d",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb8cb",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb9b8",
+          "count": 4,
+          "kind": "jump_table"
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0x8000",
+          "endHex": "0xb013",
+          "file": "assets/bank_02_data_8000.bin",
+          "label": "bank_02_bin_8000"
+        },
+        {
+          "startHex": "0xb140",
+          "endHex": "0xb2a2",
+          "file": "assets/bank_02_data_b140.bin",
+          "label": "bank_02_bin_b140"
+        },
+        {
+          "startHex": "0xbab9",
+          "endHex": "0xbbb6",
+          "file": "assets/bank_02_data_bab9.bin",
+          "label": "bank_02_bin_bab9"
+        },
+        {
+          "startHex": "0xbecf",
+          "endHex": "0xbf97",
+          "file": "assets/bank_02_data_becf.bin",
+          "label": "bank_02_bin_becf"
+        }
+      ],
+      "extraLabels": {
+        "0xbf97": "mg_b12_cutscene_check_elevator_door",
+        "0xbfbe": "mg_b12_cutscene_scroll_elevator",
+        "0xbfd0": "mg_b12_cutscene_advance_intro_timer"
+      }
+    },
+    "BANK_03.prg": {
+      "seeds": [
+        "0x8007",
+        "0xb83a",
+        "0xb847",
+        "0xb857",
+        "0xb899",
+        "0xb8bc",
+        "0xb8c3",
+        "0xb966",
+        "0xb973",
+        "0xb986",
+        "0xb999",
+        "0xb9aa",
+        "0xb9af",
+        "0xb9b5",
+        "0xb9f7",
+        "0xba0a",
+        "0xba50",
+        "0xba5b",
+        "0xba74",
+        "0xbab8",
+        "0xbac5",
+        "0xbb45",
+        "0xbb66",
+        "0xbb6a",
+        "0xbc25",
+        "0xbc7f",
+        "0xbca7",
+        "0xbd4d",
+        "0xbd5f",
+        "0xbd77",
+        "0xbd7e",
+        "0xbdf6",
+        "0xbe35",
+        "0xbe40",
+        "0xbe49",
+        "0xbe57",
+        "0xbe60",
+        "0xbe73",
+        "0xbf44",
+        "0xbf67"
+      ],
+      "excludedSeeds": [
+        "0x9956",
+        "0x99a8",
+        "0xb7ea"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0xb83f",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xb99e",
+          "count": 6,
+          "kind": "jump_table"
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0x8071",
+          "endHex": "0xb83a",
+          "file": "assets/bank_03_data_8071.bin",
+          "label": "bank_03_bin_8071"
+        },
+        {
+          "startHex": "0xbbb3",
+          "endHex": "0xbc25",
+          "file": "assets/bank_03_data_bbb3.bin",
+          "label": "bank_03_bin_bbb3"
+        },
+        {
+          "startHex": "0xbf00",
+          "endHex": "0xbf44",
+          "file": "assets/bank_03_data_bf00.bin",
+          "label": "bank_03_bin_bf00"
+        }
+      ],
+      "extraLabels": {
+        "0xbfe0": "bank_03_rom_padding"
+      }
+    },
+    "BANK_04.prg": {
+      "seeds": [
+        "0x801c",
+        "0x80f2",
+        "0x8120",
+        "0x81f7",
+        "0x8227",
+        "0x8237",
+        "0x8a38",
+        "0x8a3f",
+        "0x8a58",
+        "0x8a5f",
+        "0x8a6d",
+        "0xbb91",
+        "0xbbe1",
+        "0xbbec",
+        "0xbbf8",
+        "0xbc33",
+        "0xbc53",
+        "0xbc62",
+        "0xbc78",
+        "0xbcb8",
+        "0xbcc7",
+        "0xbcd2",
+        "0xbcdc",
+        "0xbd74",
+        "0xbdba",
+        "0xbe27",
+        "0xbe42",
+        "0xbe76",
+        "0xbeac",
+        "0xbeb7",
+        "0xbed9",
+        "0xbf42"
+      ],
+      "excludedSeeds": [
+        "0x99a8"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0x8a50",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbbe6",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbcc1",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbccc",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbe3c",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbeb1",
+          "count": 3,
+          "kind": "jump_table"
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0x82ca",
+          "endHex": "0x8a38",
+          "file": "assets/bank_04_data_82ca.bin",
+          "label": "bank_04_bin_82ca"
+        },
+        {
+          "startHex": "0x8a8e",
+          "endHex": "0xbb91",
+          "file": "assets/bank_04_data_8a8e.bin",
+          "label": "bank_04_bin_8a8e"
+        },
+        {
+          "startHex": "0xbf87",
+          "endHex": "0xc000",
+          "file": "assets/bank_04_data_bf87.bin",
+          "label": "bank_04_bin_bf87"
+        }
+      ]
+    },
+    "BANK_05.prg": {
+      "seeds": [
+        "0xb658",
+        "0xb66e",
+        "0xb686",
+        "0xb6bb",
+        "0xb79a",
+        "0xb81f",
+        "0xb85b",
+        "0xb8d0",
+        "0xb8f9",
+        "0xb95e",
+        "0xbe6a",
+        "0xbe87",
+        "0xbe9a",
+        "0xbed5",
+        "0xbee7",
+        "0xbeff",
+        "0xbf17",
+        "0xbf28",
+        "0xbf3b",
+        "0xbf3f",
+        "0xbf4f",
+        "0xbf60"
+      ],
+      "excludedSeeds": [
+        "0x9956",
+        "0x99a8",
+        "0xb7ea",
+        "0xbb28"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0xb666",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xbe6f",
+          "count": 12,
+          "kind": "jump_table"
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0x8000",
+          "endHex": "0xb658",
+          "file": "assets/bank_05_data_8000.bin",
+          "label": "bank_05_bin_8000"
+        },
+        {
+          "startHex": "0xb96b",
+          "endHex": "0xbe6a",
+          "file": "assets/bank_05_data_b96b.bin",
+          "label": "bank_05_bin_b96b"
+        },
+        {
+          "startHex": "0xbfab",
+          "endHex": "0xc000",
+          "file": "assets/bank_05_data_bfab.bin",
+          "label": "bank_05_bin_bfab"
+        }
+      ]
+    },
+    "BANK_06.prg": {
+      "seeds": [
+        "0x8188",
+        "0x8d34",
+        "0x91f8",
+        "0x9202",
+        "0x920b",
+        "0x922b",
+        "0x927c",
+        "0x9295",
+        "0x9300",
+        "0x9322",
+        "0x933c",
+        "0x9382",
+        "0x93ef",
+        "0x940d",
+        "0x9449",
+        "0x9484",
+        "0x94ea",
+        "0x94ed",
+        "0x9512",
+        "0x95e4",
+        "0x969a",
+        "0x96e1",
+        "0x96e4",
+        "0x9742",
+        "0x975c",
+        "0x9796",
+        "0x97dc",
+        "0x985b",
+        "0x9860",
+        "0x9866",
+        "0x9891",
+        "0x989e",
+        "0x98ab",
+        "0x98c3",
+        "0x98d8",
+        "0x98e8",
+        "0x993b",
+        "0x9946",
+        "0x9956",
+        "0x998c",
+        "0x99a8",
+        "0x99bb",
+        "0x9a96"
+      ],
+      "excludedSeeds": [
+        "0x8120",
+        "0x99ab"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0x990f",
+          "count": 10,
+          "kind": "jump_table"
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0x8000",
+          "endHex": "0x8188",
+          "file": "assets/bank_06_data_8000.bin",
+          "label": "bank_06_bin_8000"
+        },
+        {
+          "startHex": "0x81d4",
+          "endHex": "0x8d34",
+          "file": "assets/bank_06_data_81d4.bin",
+          "label": "bank_06_bin_81d4"
+        },
+        {
+          "startHex": "0x8d5a",
+          "endHex": "0x91f8",
+          "file": "assets/bank_06_data_8d5a.bin",
+          "label": "bank_06_bin_8d5a"
+        },
+        {
+          "startHex": "0x9abe",
+          "endHex": "0xc000",
+          "file": "assets/bank_06_data_9abe.bin",
+          "label": "bank_06_bin_9abe"
+        }
+      ],
+      "extraLabels": {
+        "0x9742": "mg_b56_audio_op_set_envelope",
+        "0x975c": "mg_b56_audio_op_set_sweep_and_duty",
+        "0x9796": "mg_b56_audio_op_set_loop_or_repeat",
+        "0x98c3": "mg_b56_audio_op_noop",
+        "0x98d8": "mg_b56_audio_op_set_noise_mode",
+        "0x98e8": "mg_b56_audio_op_silence_channel",
+        "0x990f": "mg_b56_audio_opcode_dispatch_tbl",
+        "0x9923": "mg_b56_audio_note_period_tbl",
+        "0x993b": "mg_b56_audio_apu_write_delay",
+        "0x998c": "mg_b56_audio_mute_channel_with_regs",
+        "0x91f8": "mg_b56_audio_write_pulse_mute"
+      }
+    },
+    "PRG_FIXED_07.prg": {
+      "seeds": [
+        "0xc001",
+        "0xc06c",
+        "0xc0b7",
+        "0xc0b8",
+        "0xc0c9",
+        "0xc0d7",
+        "0xc0f7",
+        "0xc104",
+        "0xc128",
+        "0xc131",
+        "0xc14b",
+        "0xc163",
+        "0xc17d",
+        "0xc184",
+        "0xc189",
+        "0xc1d6",
+        "0xc1e1",
+        "0xc1eb",
+        "0xc1f1",
+        "0xc1f7",
+        "0xc20d",
+        "0xc21e",
+        "0xc229",
+        "0xc23f",
+        "0xc253",
+        "0xc299",
+        "0xc2b3",
+        "0xc2bd",
+        "0xc2c6",
+        "0xc2f5",
+        "0xc313",
+        "0xc33c",
+        "0xc348",
+        "0xc353",
+        "0xc365",
+        "0xc428",
+        "0xc429",
+        "0xc42b",
+        "0xc42d",
+        "0xc430",
+        "0xc434",
+        "0xc43d",
+        "0xc445",
+        "0xc458",
+        "0xc460",
+        "0xc486",
+        "0xc493",
+        "0xc49b",
+        "0xc4a4",
+        "0xc4ac",
+        "0xc4ba",
+        "0xc4cd",
+        "0xc4de",
+        "0xc4e9",
+        "0xc546",
+        "0xc5d3",
+        "0xc5e1",
+        "0xc61e",
+        "0xc653",
+        "0xc673",
+        "0xc67f",
+        "0xc689",
+        "0xc6b7",
+        "0xc6d5",
+        "0xc6df",
+        "0xc6eb",
+        "0xc6ff",
+        "0xc70c",
+        "0xc804",
+        "0xc885",
+        "0xc893",
+        "0xc896",
+        "0xc89e",
+        "0xc8a5",
+        "0xc932",
+        "0xc936",
+        "0xc93a",
+        "0xc93e",
+        "0xc942",
+        "0xc946",
+        "0xc94a",
+        "0xc94c",
+        "0xc958",
+        "0xc961",
+        "0xc97d",
+        "0xc983",
+        "0xc989",
+        "0xc9b5",
+        "0xc9eb",
+        "0xc9f7",
+        "0xca03",
+        "0xca21",
+        "0xca2c",
+        "0xca5a",
+        "0xca5f",
+        "0xca9e",
+        "0xcb33",
+        "0xcb50",
+        "0xcbad",
+        "0xd2e2",
+        "0xd37b",
+        "0xd390",
+        "0xd3c0",
+        "0xd3cf",
+        "0xd3d1",
+        "0xd492",
+        "0xd49a",
+        "0xd4a4",
+        "0xd50a",
+        "0xd50c",
+        "0xd513",
+        "0xd545",
+        "0xd57a",
+        "0xd57d",
+        "0xd58a",
+        "0xd593",
+        "0xd59c",
+        "0xd5a6",
+        "0xd647",
+        "0xd657",
+        "0xd68b",
+        "0xd691",
+        "0xd698",
+        "0xd6b5",
+        "0xd72c",
+        "0xd752",
+        "0xd758",
+        "0xd7ce",
+        "0xd7ed",
+        "0xd80a",
+        "0xd871",
+        "0xd877",
+        "0xd87d",
+        "0xd886",
+        "0xd8a6",
+        "0xd8e2",
+        "0xd8eb",
+        "0xd8f1",
+        "0xd8fa",
+        "0xd903",
+        "0xd90e",
+        "0xd915",
+        "0xd91c",
+        "0xd920",
+        "0xd930",
+        "0xd9d1",
+        "0xda17",
+        "0xda25",
+        "0xda42",
+        "0xda6a",
+        "0xda88",
+        "0xdab8",
+        "0xdad9",
+        "0xdae3",
+        "0xdb05",
+        "0xdb10",
+        "0xdb19",
+        "0xdb3c",
+        "0xdbe0",
+        "0xdc3f",
+        "0xdc54",
+        "0xdc57",
+        "0xdce8",
+        "0xdce9",
+        "0xdcf1",
+        "0xdd6e",
+        "0xde0c",
+        "0xde33",
+        "0xde40",
+        "0xdeb9",
+        "0xdec8",
+        "0xded3",
+        "0xdedc",
+        "0xdee7",
+        "0xdefb",
+        "0xdf0f",
+        "0xdf44",
+        "0xdf72",
+        "0xdf7e",
+        "0xdfad",
+        "0xe01e",
+        "0xe038",
+        "0xe05b",
+        "0xe07a",
+        "0xe16f",
+        "0xe233",
+        "0xe270",
+        "0xe3a6",
+        "0xe407",
+        "0xe435",
+        "0xe46e",
+        "0xe49a",
+        "0xe4c2",
+        "0xe4c8",
+        "0xe55f",
+        "0xe5bf",
+        "0xe640",
+        "0xe660",
+        "0xe692",
+        "0xe751",
+        "0xe77f",
+        "0xe7fe",
+        "0xe968",
+        "0xe96a",
+        "0xe9c1",
+        "0xea03",
+        "0xea38",
+        "0xeb17",
+        "0xeb3b",
+        "0xeb5a",
+        "0xeb9b",
+        "0xebc7",
+        "0xebce",
+        "0xebd9",
+        "0xec39",
+        "0xec44",
+        "0xec52",
+        "0xec5a",
+        "0xec62",
+        "0xecc5",
+        "0xecde",
+        "0xece4",
+        "0xed72",
+        "0xed82",
+        "0xeda8",
+        "0xee22",
+        "0xee2a",
+        "0xee33",
+        "0xee57",
+        "0xee7a",
+        "0xee9f",
+        "0xeebc",
+        "0xeef9",
+        "0xef1f",
+        "0xef55",
+        "0xef60",
+        "0xf082",
+        "0xf0e6",
+        "0xf162",
+        "0xf164",
+        "0xf199",
+        "0xf1ed",
+        "0xf252",
+        "0xf2cc",
+        "0xf335",
+        "0xf365",
+        "0xf3d8",
+        "0xf469",
+        "0xf4ac",
+        "0xf4d7",
+        "0xf507",
+        "0xf591",
+        "0xf5b7",
+        "0xf5c0",
+        "0xf642",
+        "0xf6ba",
+        "0xf74c",
+        "0xf89d",
+        "0xf923",
+        "0xf9e7",
+        "0xfb29",
+        "0xfb98",
+        "0xfbbe",
+        "0xfbea",
+        "0xfbf5",
+        "0xfcb4",
+        "0xfcb8",
+        "0xfcc9",
+        "0xff00",
+        "0xff26",
+        "0xff32",
+        "0xff5d",
+        "0xff91"
+      ],
+      "excludedSeeds": [
+        "0xf749"
+      ],
+      "wordTables": [
+        {
+          "startHex": "0xc114",
+          "count": 10,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc1db",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc212",
+          "count": 6,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc2c2",
+          "count": 2,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc34d",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc46c",
+          "count": 13,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc8a6",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xc8ae",
+          "count": 1,
+          "kind": "pointer_table"
+        },
+        {
+          "startHex": "0xc8f0",
+          "count": 1,
+          "kind": "pointer_table"
+        },
+        {
+          "startHex": "0xd444",
+          "count": 4,
+          "kind": "pointer_table"
+        },
+        {
+          "startHex": "0xd64f",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xd6fc",
+          "count": 4,
+          "kind": "pointer_table"
+        },
+        {
+          "startHex": "0xd7d3",
+          "count": 13,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xdaee",
+          "count": 10,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xdcc8",
+          "count": 8,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xdec0",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xe266",
+          "count": 3,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xeb93",
+          "count": 4,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xee6a",
+          "count": 8,
+          "kind": "jump_table"
+        },
+        {
+          "startHex": "0xf498",
+          "count": 10,
+          "kind": "cross_bank_jump_table",
+          "entryBanks": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "startHex": "0xfbac",
+          "count": 9,
+          "kind": "cross_bank_jump_table",
+          "entryBanks": [
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        }
+      ],
+      "incbinAssets": [
+        {
+          "startHex": "0xcbbb",
+          "endHex": "0xd2e2",
+          "file": "assets/prg_fixed_07_data_cbbb.bin",
+          "label": "prg_fixed_07_bin_cbbb"
+        },
+        {
+          "startHex": "0xfc00",
+          "endHex": "0xfcb4",
+          "file": "assets/prg_fixed_07_data_fc00.bin",
+          "label": "prg_fixed_07_bin_fc00"
+        },
+        {
+          "startHex": "0xfced",
+          "endHex": "0xff00",
+          "file": "assets/prg_fixed_07_data_fced.bin",
+          "label": "prg_fixed_07_bin_fced"
+        }
+      ],
+      "extraLabels": {
+        "0xc428": "mg_fxa_submode_noop_rts",
+        "0xc429": "mg_fxa_set_timer_80_and_next_submode",
+        "0xf591": "mg_fxa_orphan_rts_stub",
+        "0xc6ff": "load_dialog_bank_from_pair_index",
+        "0xc70c": "init_dialog_stream_reader",
+        "0xc804": "init_fixed_trig_velocity_step",
+        "0xc885": "dispatch_quadrant_sign_jump_tbl",
+        "0xc8a6": "quadrant_sign_jump_tbl",
+        "0xc8ae": "trig_sine_table_ptr",
+        "0xc8b0": "trig_sine_lut",
+        "0xc8f0": "trig_cosine_table_ptr",
+        "0xc8f2": "trig_cosine_lut",
+        "0xca2c": "binary_to_bcd_zp80",
+        "0xd444": "ppu_hud_preset_packet_ptrs",
+        "0xd58a": "ppu_clear_bg_spr_enable_flags",
+        "0xd593": "ppu_set_bg_spr_enable_flags",
+        "0xd59c": "ppu_set_vram_inc_32_direct",
+        "0xd6fc": "pause_subscreen_sprite_ptrs",
+        "0xfbf5": "switch_bank6_and_queue_ppu_stream",
+        "0xf749": "hostage_room_bitmask_tbl",
+        "0xca5a": "copy_zp00_to_oam_meta_var",
+        "0xd49a": "upload_bank3_vram_stream_if_nonzero",
+        "0xd57d": "ppu_upload_inline_and_wait_nmi",
+        "0xd915": "mg_fxb_inc_zp88_ptr",
+        "0xd91c": "mg_fxb_dec_zp80_ptr_nonzero",
+        "0xdc54": "jmp_player_interaction_done",
+        "0xd7b8": "g_continue_start_room_id_tbl",
+        "0xee2a": "trampoline_bank4_resolve_room_transition"
+      },
+      "dataRanges": [
+        [
+          "0xf749",
+          "0xf74c"
+        ]
+      ]
+    }
+  }
+}

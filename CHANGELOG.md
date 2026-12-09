@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Direct Product Inspection Hardening & Initial Reset (`Dev/docs/reports/archive/0.4.1.2026-12-08_0555.-.hardened-d4-d5-craftsmanship-gaps.md`):** Hardened `craftsmanship_d4_helpers.py` (`cpu_reg_shims`, `raw_uintptr_deref`), `d4b_validation_helpers.py` (`executionSubject == "decompiled_source"`), `verify_track_d5.py`, and regression tests; cleared un-earned reports to audit and remediate all craftsmanship/lockstep/D5 gaps (now resolved and archived).
+
+### Added
+- **True `D5 / S5` Archival Gold Remediation (`Dev/scripts/craftsmanship_d4_mem_lower.py`, `Dev/scripts/d4_harness/d4b_lockstep_scenes.c`, `Dev/scripts/d5_asm_formatter.py`, `Dev/schemas/`):** Eliminated all `cpu_* = 0` shims (`g_cpu_regs`), raw `uintptr_t` derefs (`nes_mem_read/write_*`), and generic non-MMIO globals (`516/516` semantic globals in `globals_map.json`, `100%` semantic non-MMIO); fixed the 6502 `EOR #$FF; SEC; ADC` borrow bug in `mg_fxa_sub_u8_from_zp_u16`, OAM sprite cursor/attr preservation, `BANK_06` channel wrap/envelope pointers, and `$C6B7` inline jump-table dispatch across `D4_CleanSource` (`26/26` modules, `514` indexed symbols, `0` warnings, `0` tells); removed the 6502 CPU interpreter from `d4_harness/` (`8` C/H files total) and executed pure compiled `D4_CleanSource` (`vec_reset()` + `vec_nmi_handler()`) `D4b` lockstep (`"executionSubject": "decompiled_source"`, `103,408` invocations across `499/499` unique functions, `0` divergences, `0 / 650` `$C0B1` frame mismatches vs Mesen 2.1.1 and `reCart.Core.dll` `InterpreterOracle` with `joyBusReplay=live_mesen`); implemented symbolic `D5` formatter (`0` raw numeric `JSR`/`JMP`, `0` `loc_*` labels, `.word` jump tables, `0.9%` `.byte` lines overall / `1.9%` worst bank `BANK_03.asm`, `dataFallbackWords: 0`, `buildProvenance` recorded, `8/8` PRG / `131,088`-byte ROM `CRC32=25ba3d04`); certified `S5` Gold (`7/7` checks via `certify_s5_gold.py`, `62`-entry `.decomp` bundle); archived the resolved P1 report into `Dev/docs/reports/archive/`; and promoted `Dev/research.manifest.json` (`D5 / S5`) and `Dev/schemas/decomp_recipe.json` (`targetDecompTier: "D5"`) while holding SemVer at `0.4.1` pending `v1.0.0` sign-off.
+- **`S5` Archival Gold Tooling (`Dev/scripts/certify_s5_gold.py`, `Dev/scripts/d4b_validation_helpers.py`, `Dev/scripts/materialize_decomp_tiers.py`, `Dev/scripts/tests/test_s5_gold_certification.py`):** Delivered clean-room `<= 250`-SLOC `S5` archival certification tooling and `D5_ByteExact` materializer.
+- **Cross-Platform Track Verification (`Dev/scripts/nes_cli_common.py`):** Added multi-level `Personal/R&D` tool discovery, `load_rd_tier_verifier`, and `run_native_executable` POSIX non-exec fallback.
+
 ## [0.4.1] - 2026-12-01
 
 ### Fixed
@@ -56,3 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Bank-Scoped Table Collisions, Indexed Array Rewrites & Bitwise `&` Safety (`Dev/scripts/coalesce_d4_modules.py`, `Dev/schemas/d3_symbol_overrides.json`):** Pinned `BYTE_ARRAY_bf00` explicitly to `BANK_03.prg` (`g_b03_rom_tbl_bf00`) and `FUN_b622` to `BANK_01.prg` (`g_b01_rom_tbl_b622`), distinguished indexed `(&DAT_0740)[i]` accesses (`g_vram_transfer_queue[i]`) from scalar `DAT_0740` reads (`g_vram_transfer_queue[0]`), and preserved bitwise `&` expressions without misclassifying them as address-of array operations.
 
 *(Earlier `0.1.0` release notes are preserved under git tag `v0.1.0` and local `Dev/docs/archive/`.)*
+
+## [2026-12-06]
+
+### Changed
+- **Workspace Hygiene (`/clean` -- 2026-12-06)**: purged 392.01 KB of disposable caches.

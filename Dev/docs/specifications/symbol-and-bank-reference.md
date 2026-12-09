@@ -57,4 +57,4 @@ The table below reconciles code layout (`nes_bank_layout.json`), functional deco
   - `vectors_and_nmi.s` (`184` lines) — Hardware `VEC_RESET` / `VEC_NMI` / `VEC_IRQ` entry glue (`551` lines total).
 - **Local Symbol Index & Report Schemas:**
   - Consult gitignored `Corpus/readable/SYMBOL_MAP.md` alongside [anchor_functions.json](../../schemas/anchor_functions.json) (`39` anchors across `5` export shards) and [spec_coverage.json](../../schemas/spec_coverage.json) (`22` structs, `22` enums, `0` unresolved fields).
-  - Cross-check compilation, parity, and `1:1` ROM match reports in [d4_build_report.json](../../schemas/d4_build_report.json), [s4_verify_report.json](../../schemas/s4_verify_report.json), and [d5_byte_match.json](../../schemas/d5_byte_match.json).
+  - Cross-check [d4_build_report.json](../../schemas/d4_build_report.json), [s4_verify_report.json](../../schemas/s4_verify_report.json), [d5_byte_match.json](../../schemas/d5_byte_match.json), and [s5_gold_report.json](../../schemas/s5_gold_report.json).

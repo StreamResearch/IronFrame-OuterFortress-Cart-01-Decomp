@@ -1,7 +1,7 @@
 # @module: IronFrame.Dev.scripts.build_and_verify_d4
-# @purpose: Stage D4 Zig freestanding archive builder and native host parity harness verifier
-# @depends-on: argparse, json, os, pathlib, re, subprocess, sys, tempfile, craftsmanship_d4_helpers, gen_d4_globals_and_lifts, nes_cli_common
-# @exports: PASS1_FLAGS, TARGET_LINK_FUNCS, generate_globals_defs, generate_host_stubs, run_pass1_archive, run_pass2_host, main
+# @purpose: Stage D4 Zig freestanding archive builder and full 26/26 compiled-C host verifier
+# @depends-on: argparse, json, os, pathlib, re, subprocess, sys, tempfile, craftsmanship_d4_helpers, nes_cli_common
+# @exports: PASS1_FLAGS, generate_globals_defs, generate_host_stubs, run_pass1_archive, run_pass2_host, main
 
 from __future__ import annotations
 
@@ -19,37 +19,53 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from craftsmanship_d4_helpers import STRICT_D4_FLAGS, count_d4_craftsmanship_tells, extract_d4_func_blocks  # noqa: E402
+from craftsmanship_d4_helpers import STRICT_D4_FLAGS, count_d4_craftsmanship_tells  # noqa: E402
 from nes_cli_common import (  # noqa: E402
     GAME_ID, detect_host_zig_target, missing_media_payload, resolve_paths,
-    resolve_zig_executable, utc_now_iso, write_json_log,
+    resolve_zig_executable, run_native_executable, utc_now_iso, write_json_log,
 )
 
 FUNC_DECL_RE = re.compile(r"^\s*([A-Za-z_][\w\s\*]*?)\s+([A-Za-z_]\w*)\s*\(([^;]*)\)\s*;")
 EXTERN_DECL_RE = re.compile(r"^\s*extern\s+(.+?);\s*(?:/\*.*?\*/\s*)?$")
 UNBOUNDED_ARR_RE = re.compile(r"\[\s*\]\s*$")
 PASS1_FLAGS = STRICT_D4_FLAGS
-TARGET_LINK_FUNCS = frozenset(
-    "mg_fxa_enter_game_mode mg_fxa_advance_game_mode mg_fxa_tick_state_timer inline_jump_table_dispatch "
-    "unrom_select_bank_0 unrom_select_bank_6 unrom_restore_active_bank read_joypads_edge_triggered "
-    "mg_b034_hud_init_vram_queue_header mg_b034_hud_write_bcd_digit_tile mg_b034_update_bridge_platforms_and_fall_check "
-    "mg_b034_tick_countdown_timer_and_hud mg_b034_set_timer_state_67 mg_b56_transceiver_update_freq_hud "
-    "mg_b56_audio_update_channel mg_b56_audio_parse_seq_event mg_b56_audio_exec_control_opcode "
-    "mg_b56_audio_sync_pause_mute mg_b56_audio_backup_pause_state mg_b56_audio_ramp_dmc_dac".split()
+
+_SYNTH_TYPES_H = "#pragma once\n#include <stdint.h>\n#include <stdbool.h>\ntypedef uint8_t u8;\ntypedef int8_t s8;\ntypedef uint16_t u16;\ntypedef int16_t s16;\n"
+_SYNTH_MACROS = (
+    ("g_game_mode", "0x10"), ("g_game_submode", "0x11"), ("g_frame_counter", "0x12"), ("g_title_exit_flag", "0x1b"),
+    ("g_pending_room_id", "0x1f"), ("g_screen_transition_flag", "0x20"), ("g_pause_flag", "0x25"), ("g_current_prg_bank", "0x27"),
+    ("g_state_timer_lo", "0x2a"), ("g_state_timer_hi", "0x2b"), ("g_room_id", "0x30"), ("g_player_x", "0x35"),
+    ("g_player_y", "0x36"), ("g_countdown_timer_state", "0x67"), ("g_player_max_health", "0x6d"), ("g_countdown_timer_active", "0x71"),
+    ("g_zp_ptr0_lo", "0x80"), ("g_zp_ptr1_lo", "0x88"), ("g_zp_ptr1_hi", "0x89"), ("g_audio_pause_latch", "0xea"),
+    ("g_audio_pause_saved_mode", "0xeb"), ("g_snd_pause_saved_ctrl", "0x384"), ("g_snd_dmc_dac_ramp", "0x388"),
+    ("g_snd_saved_track_id", "0x38a"), ("g_snd_ch_env_backup", "0x390"), ("g_snd_ch_duty_backup", "0x396"),
+    ("g_snd_ch_freq_lo_backup", "0x39c"), ("g_snd_ch_freq_hi_backup", "0x3a2"), ("g_snd_pause_ch_flags_backup", "0x3ae"),
+    ("g_snd_ch_seq_lo_backup", "0x3cc"), ("g_snd_ch_seq_hi_backup", "0x3d8"), ("g_snd_pause_state", "0x3ff"), ("g_hud_vram_queue_hi", "0x741"),
 )
-_SYNTH_U8 = (
-    "g_game_mode g_game_submode g_frame_counter g_title_exit_flag g_pause_flag g_state_timer_lo "
-    "g_state_timer_hi g_apu_pulse1_ctrl g_apu_pulse1_sweep g_apu_pulse2_ctrl g_apu_pulse2_sweep "
-    "g_apu_noise_ctrl g_apu_dmc_dac g_zp_var_0067 g_zp_var_0071 g_zp_var_00ea g_zp_var_00eb "
-    "g_snd_ram_0384 g_snd_ram_0388 g_snd_ram_038a g_snd_ram_0390 g_snd_ram_0396 g_snd_ram_039c "
-    "g_snd_ram_03a2 g_snd_ram_03ae g_snd_ram_03cc g_snd_ram_03d8 g_snd_pause_state g_wram_0741"
-).split()
-_SYNTH_FUNCS = (
-    "void unrom_select_bank_0(void); void unrom_select_bank_6(void); void mg_b034_hud_init_vram_queue_header(void); "
-    "void mg_b034_set_timer_state_67(byte v); void mg_b034_tick_countdown_timer_and_hud(void); "
-    "byte mg_fxa_tick_state_timer(void); byte mg_fxa_enter_game_mode(byte m); void mg_fxa_advance_game_mode(void); "
-    "void mg_b56_audio_sync_pause_mute(void); void mg_b56_audio_ramp_dmc_dac(void);"
-)
+_SYNTH_GLOBALS = "".join([
+    "extern u8 g_nes_wram[2048];\n"
+    "u8 mg_rom_read_banked8(u16 cpu_addr); u16 mg_rom_read_banked16(u16 cpu_addr);\n"
+    "u8 mg_rom_read_fixed8(u16 cpu_addr); u16 mg_rom_read_fixed16(u16 cpu_addr);\n"
+    "u8 mg_rom_read_bank_u8(u8 bank, u16 cpu_addr); void mg_unrom_select_bank(u8 bank); u8 mg_unrom_active_bank(void);\n"
+    "u8 mg_ppu_read_status(void); u8 mg_ppu_read_data(void); void mg_ppu_write_ctrl(u8 val);\n"
+    "void mg_ppu_write_mask(u8 val); void mg_ppu_write_oam_addr(u8 val); void mg_ppu_write_oam_data(u8 val);\n"
+    "void mg_ppu_write_scroll(u8 val); void mg_ppu_write_addr(u8 val); void mg_ppu_write_data(u8 val);\n"
+    "void mg_ppu_oam_dma(u8 page); void mg_apu_write(u16 addr, u8 val); u8 mg_apu_read_status(void);\n"
+    "void mg_fds_write_ctrl(u8 val); void mg_joy_write_strobe(u8 val); u8 mg_joy_read1(void);\n"
+    "u8 mg_joy_read2(void); void mg_cpu_idle_loop(void);\n",
+    "#define g_player_sprite_x_slots (&g_nes_wram[0x0320u])\n",
+    "#define g_snd_pause_backup (&g_nes_wram[0x03f8u])\n",
+    "#define g_vram_transfer_queue (&g_nes_wram[0x0740u])\n",
+    *(f"#define {n} (g_nes_wram[{a}u])\n" for n, a in _SYNTH_MACROS),
+])
+_SYNTH_FUNCS = "\n".join((
+    "void vec_reset(void);", "void vec_nmi_handler(void);", "void unrom_select_bank_0(void);",
+    "void unrom_select_bank_6(void);", "void unrom_restore_active_bank(void);", "void binary_to_bcd_zp80(void);",
+    "void mg_b034_hud_init_vram_queue_header(void);", "void mg_b034_update_bridge_platforms_and_fall_check(void);",
+    "void mg_b034_set_timer_state_67(u8 v);", "void mg_b034_tick_countdown_timer_and_hud(void);",
+    "u8 mg_fxa_tick_state_timer(void);", "void mg_fxa_enter_game_mode(u8 m);",
+    "void mg_fxa_advance_game_mode(void);", "void mg_b56_audio_sync_pause_mute(void);", "void mg_b56_audio_ramp_dmc_dac(void);",
+)) + "\n"
 
 
 def _zig_env(work_dir: Path) -> dict[str, str]:
@@ -66,7 +82,8 @@ def _run_zig(zig: Path, env: dict[str, str], args: list[str]) -> tuple[int, int,
 
 
 def _probe_target(zig: Path, env: dict[str, str], work_dir: Path) -> str:
-    probe_c, probe_o = work_dir / "build" / "le16" / "_target_probe.c", work_dir / "build" / "le16" / "_target_probe.o"
+    probe_c = work_dir / "build" / "le16" / "_target_probe.c"
+    probe_o = work_dir / "build" / "le16" / "_target_probe.o"
     probe_c.parent.mkdir(parents=True, exist_ok=True)
     probe_c.write_text("int mg_d4_probe(int x) { return x + 1; }\n", encoding="utf-8")
     try:
@@ -80,33 +97,22 @@ def _probe_target(zig: Path, env: dict[str, str], work_dir: Path) -> str:
 
 
 def generate_globals_defs(globals_h: Path, dst_c: Path) -> int:
-    """Emit zero-initialized definitions for every extern declaration in metalgear_globals.h."""
+    """Emit zero-initialized definitions for every extern data declaration in metalgear_globals.h."""
     lines = ['#include "metalgear_globals.h"\n']
     for raw in globals_h.read_text(encoding="utf-8").splitlines():
         if m := EXTERN_DECL_RE.match(raw):
-            lines.append(f"{UNBOUNDED_ARR_RE.sub('[256]', m.group(1).strip())} = {{0}};")
+            decl = m.group(1).strip()
+            if "(" not in decl:
+                lines.append(f"{UNBOUNDED_ARR_RE.sub('[256]', decl)} = {{0}};")
     dst_c.parent.mkdir(parents=True, exist_ok=True)
     dst_c.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return len(lines) - 1
 
 
-def _build_host_target_tu(c_files: list[Path], dst_c: Path) -> tuple[list[Path], set[str]]:
-    hdr = '#include "metalgear_types.h"\n#include "metalgear_globals.h"\n#include "metalgear_functions.h"\n\n'
-    blocks, defined = [], set()
-    for cf in c_files:
-        for _addr, name, blk in extract_d4_func_blocks(cf.read_text(encoding="utf-8", errors="replace")):
-            if name in TARGET_LINK_FUNCS and name not in defined:
-                defined.add(name)
-                blocks.append(blk)
-    dst_c.parent.mkdir(parents=True, exist_ok=True)
-    dst_c.write_text(hdr + "\n\n".join(blocks) + "\n", encoding="utf-8", newline="\n")
-    return [dst_c], defined
-
-
 def generate_host_stubs(functions_h: Path, compat_h: Path, defined_syms: set[str], dst_c: Path) -> int:
-    """Generate host-safe stubs for all unlinked declarations in metalgear_functions.h."""
+    """Emit synthetic fallback definitions for offline unit tests (unused in full 26-TU live links)."""
     lines = ['#include "metalgear_functions.h"\n']
-    if "halt_baddata" not in defined_syms and compat_h.is_file() and "halt_baddata" in compat_h.read_text(encoding="utf-8", errors="replace"):
+    if compat_h.is_file() and "halt_baddata" in compat_h.read_text(encoding="utf-8", errors="replace"):
         lines.append("void halt_baddata(void) {}\n")
     count = 0
     for raw in functions_h.read_text(encoding="utf-8").splitlines():
@@ -125,15 +131,15 @@ def generate_host_stubs(functions_h: Path, compat_h: Path, defined_syms: set[str
     return count
 
 
-def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], readable_dir: Path, globals_c: Path, work_dir: Path) -> tuple[str, int, int, int, list[str]]:
-    """Compile all readable/*.c translation units and archive libmetal_gear_d4.a."""
+def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], readable_dir: Path, work_dir: Path) -> tuple[str, int, int, int, list[str]]:
+    """Compile all 26 readable/*.c translation units and archive libmetal_gear_d4.a."""
     target = _probe_target(zig, env, work_dir)
     obj_dir = work_dir / "build" / "le16" / "obj"
     obj_dir.mkdir(parents=True, exist_ok=True)
     flags = ["-target", target, *PASS1_FLAGS, "-I", str(readable_dir / "include")]
     objs, compiled_c, errors, warnings, diags = [], 0, 0, 0, []
-    for tu in [*c_files, globals_c]:
-        tag = tu.name if tu == globals_c else tu.relative_to(readable_dir).as_posix().replace("/", "__")
+    for tu in c_files:
+        tag = tu.relative_to(readable_dir).as_posix().replace("/", "__")
         obj = obj_dir / f"{tag}.o"
         rc, e, w, err = _run_zig(zig, env, ["cc", *flags, "-c", str(tu), "-o", str(obj)])
         errors, warnings = errors + e, warnings + w
@@ -141,7 +147,7 @@ def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], reada
             diags.extend(err.strip().splitlines()[:6])
         if rc == 0:
             objs.append(obj)
-            compiled_c += int(tu != globals_c)
+            compiled_c += 1
     arch = work_dir / "build" / "le16" / "libmetal_gear_d4.a"
     arch.unlink(missing_ok=True)
     if objs and errors == 0:
@@ -152,22 +158,21 @@ def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], reada
     return target, compiled_c, errors, warnings, diags
 
 
-def run_pass2_host(zig: Path, env: dict[str, str], host_target: str, c_files: list[Path], readable_dir: Path, globals_c: Path, extracted_dir: Path, work_dir: Path) -> tuple[bool, int, int, list[dict[str, Any]], int, int, list[str]]:
-    """Link selected readable TUs against d4_harness/*.c and run host parity assertions."""
+def run_pass2_host(zig: Path, env: dict[str, str], host_target: str, c_files: list[Path], readable_dir: Path, extracted_dir: Path, work_dir: Path) -> tuple[bool, int, int, list[dict[str, Any]], int, int, list[str]]:
+    """Link all 26 readable/*.c TUs directly against d4_harness/*.c with zero stubs."""
     host_dir = work_dir / "build" / "host"
     host_dir.mkdir(parents=True, exist_ok=True)
-    linked_tus, defined_syms = _build_host_target_tu(c_files, host_dir / "host_targets.c")
-    stubs_c, inc_dir, harness_dir = host_dir / "host_stubs.c", readable_dir / "include", SCRIPT_DIR / "d4_harness"
+    inc_dir, harness_dir = readable_dir / "include", SCRIPT_DIR / "d4_harness"
     harness_c = sorted(harness_dir.glob("*.c"))
-    generate_host_stubs(inc_dir / "metalgear_functions.h", inc_dir / "ghidra_compat.h", defined_syms, stubs_c)
     runner = host_dir / ("d4_parity_runner.exe" if "windows" in host_target else "d4_parity_runner")
+    all_srcs = [*c_files, *harness_c]
     rc, errs, wrns, err = _run_zig(zig, env, [
         "cc", "-target", host_target, *STRICT_D4_FLAGS, "-I", str(inc_dir), "-I", str(harness_dir),
-        *(str(p) for p in [*linked_tus, globals_c, stubs_c, *harness_c]), "-o", str(runner),
+        *(str(p) for p in all_srcs), "-o", str(runner),
     ])
     if rc != 0:
         return False, 0, 0, [{"name": "host_link", "isPassed": False, "detail": err[:800]}], errs, wrns, err.splitlines()[:15]
-    run = subprocess.run([str(runner), str(extracted_dir)], capture_output=True, text=True, env=env)
+    run = run_native_executable(runner, [str(extracted_dir)], env=env)
     if run.returncode != 0 and not run.stdout.strip():
         return False, 0, 0, [{"name": "host_exec", "isPassed": False, "detail": f"rc={run.returncode} {run.stderr[:400]}"}], errs + 1, wrns, []
     payload = json.loads(run.stdout)
@@ -193,19 +198,20 @@ def _build_d4_report(
 
 
 def _run_offline_synthetic(zig: Path, zig_ver: str, host_target: str, out_dir: Path | None, log_dir: Path | None) -> int:
-    harness_dir, synth_flags = SCRIPT_DIR / "d4_harness", ["-std=gnu11", "-fsigned-char", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Werror"]
+    harness_dir = SCRIPT_DIR / "d4_harness"
+    synth_flags = ["-std=gnu11", "-fsigned-char", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Werror"]
     harness_c = sorted(harness_dir.glob("*.c"))
     with tempfile.TemporaryDirectory(prefix="d4_synth_") as tmp:
         work = out_dir.resolve() if out_dir else Path(tmp)
         env, inc = _zig_env(work), work / "synth_inc"
         target = _probe_target(zig, env, work)
         inc.mkdir(parents=True, exist_ok=True)
-        (inc / "metalgear_globals.h").write_text("#pragma once\n#include <stdint.h>\nextern uint8_t g_fixed_tbl_ff99[97], g_vram_transfer_queue[64], g_snd_pause_backup[7];\n" + "\n".join(f"extern uint8_t {g};" for g in _SYNTH_U8) + "\n", encoding="utf-8")
-        (inc / "metalgear_functions.h").write_text("#pragma once\n#include <stdint.h>\ntypedef uint8_t u8;\ntypedef int8_t s8;\ntypedef uint8_t byte;\n" + _SYNTH_FUNCS.replace("; ", ";\n") + "\n", encoding="utf-8")
-        globals_c, stubs_c = work / "synth_globals.c", work / "synth_stubs.c"
-        generate_globals_defs(inc / "metalgear_globals.h", globals_c)
+        (inc / "metalgear_types.h").write_text(_SYNTH_TYPES_H, encoding="utf-8")
+        (inc / "metalgear_globals.h").write_text('#pragma once\n#include "metalgear_types.h"\n' + _SYNTH_GLOBALS, encoding="utf-8")
+        (inc / "metalgear_functions.h").write_text('#pragma once\n#include "metalgear_types.h"\n' + _SYNTH_FUNCS, encoding="utf-8")
+        stubs_c = work / "synth_stubs.c"
         generate_host_stubs(inc / "metalgear_functions.h", inc / "none.h", set(), stubs_c)
-        errs, wrns, checks, tus = 0, 0, [], [*harness_c, globals_c, stubs_c]
+        errs, wrns, checks, tus = 0, 0, [], [*harness_c, stubs_c]
         for src in tus:
             rc, e, w, err = _run_zig(zig, env, ["cc", "-target", host_target, *synth_flags, "-I", str(inc), "-I", str(harness_dir), "-c", str(src), "-o", str(work / f"{src.stem}.o")])
             errs, wrns = errs + e, wrns + w
@@ -245,17 +251,14 @@ def main() -> int:
     zig_ver, host_target = subprocess.check_output([str(zig), "version"], text=True).strip(), detect_host_zig_target(args.host_target)
     if args.offline_synthetic:
         return _run_offline_synthetic(zig, zig_ver, host_target, args.out_dir, args.log_dir)
-    work_dir = args.out_dir.resolve() if args.out_dir else paths.work_dir
-    report_dir = args.out_dir.resolve() if args.out_dir else paths.schemas_dir
+    work_dir, report_dir = (args.out_dir.resolve() if args.out_dir else paths.work_dir), (args.out_dir.resolve() if args.out_dir else paths.schemas_dir)
     env, c_files = _zig_env(work_dir), sorted(paths.readable_dir.rglob("*.c"))
     tell_count, _tell_detail = count_d4_craftsmanship_tells(paths.readable_dir)
-    globals_c = work_dir / "build" / "le16" / "globals_defs.c"
-    generate_globals_defs(paths.readable_dir / "include" / "metalgear_globals.h", globals_c)
-    target, compiled_c, p1_errs, p1_wrns, p1_diags = run_pass1_archive(zig, env, c_files, paths.readable_dir, globals_c, work_dir)
+    target, compiled_c, p1_errs, p1_wrns, p1_diags = run_pass1_archive(zig, env, c_files, paths.readable_dir, work_dir)
     if args.skip_host_parity or p1_errs > 0:
         parity_ok, t_pass, t_tot, tests, p2_errs, p2_wrns, p2_diags = False, 0, 0, [{"name": "skipped", "isPassed": False, "detail": "Pass 1 errors or skipped"}], 0, 0, []
     else:
-        parity_ok, t_pass, t_tot, tests, p2_errs, p2_wrns, p2_diags = run_pass2_host(zig, env, host_target, c_files, paths.readable_dir, globals_c, extracted_dir, work_dir)
+        parity_ok, t_pass, t_tot, tests, p2_errs, p2_wrns, p2_diags = run_pass2_host(zig, env, host_target, c_files, paths.readable_dir, extracted_dir, work_dir)
     tot_errs, tot_wrns = p1_errs + p2_errs, p1_wrns + p2_wrns
     s4_ok = tot_errs == 0 and tot_wrns == 0 and tell_count == 0 and parity_ok and compiled_c == len(c_files) and len(c_files) > 0
     d4_report = _build_d4_report(target, host_target, zig_ver, STRICT_D4_FLAGS, len(c_files), compiled_c, "work/build/le16/libmetal_gear_d4.a", tot_errs, tot_wrns, tell_count, s4_ok, t_pass, t_tot, tests)

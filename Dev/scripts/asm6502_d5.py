@@ -10,22 +10,14 @@ import re
 from pathlib import Path
 
 _RAW_OPCODES = (
-    "00:BRK:imp 01:ORA:idx 05:ORA:zp 06:ASL:zp 08:PHP:imp 09:ORA:imm 0A:ASL:acc 0D:ORA:abs 0E:ASL:abs "
-    "10:BPL:rel 11:ORA:idy 15:ORA:zpx 16:ASL:zpx 18:CLC:imp 19:ORA:aby 1D:ORA:abx 1E:ASL:abx "
-    "20:JSR:abs 21:AND:idx 24:BIT:zp 25:AND:zp 26:ROL:zp 28:PLP:imp 29:AND:imm 2A:ROL:acc 2C:BIT:abs 2D:AND:abs 2E:ROL:abs "
-    "30:BMI:rel 31:AND:idy 35:AND:zpx 36:ROL:zpx 38:SEC:imp 39:AND:aby 3D:AND:abx 3E:ROL:abx "
-    "40:RTI:imp 41:EOR:idx 45:EOR:zp 46:LSR:zp 48:PHA:imp 49:EOR:imm 4A:LSR:acc 4C:JMP:abs 4D:EOR:abs 4E:LSR:abs "
-    "50:BVC:rel 51:EOR:idy 55:EOR:zpx 56:LSR:zpx 58:CLI:imp 59:EOR:aby 5D:EOR:abx 5E:LSR:abx "
-    "60:RTS:imp 61:ADC:idx 65:ADC:zp 66:ROR:zp 68:PLA:imp 69:ADC:imm 6A:ROR:acc 6C:JMP:ind 6D:ADC:abs 6E:ROR:abs "
-    "70:BVS:rel 71:ADC:idy 75:ADC:zpx 76:ROR:zpx 78:SEI:imp 79:ADC:aby 7D:ADC:abx 7E:ROR:abx "
-    "81:STA:idx 84:STY:zp 85:STA:zp 86:STX:zp 88:DEY:imp 8A:TXA:imp 8C:STY:abs 8D:STA:abs 8E:STX:abs "
-    "90:BCC:rel 91:STA:idy 94:STY:zpx 95:STA:zpx 96:STX:zpy 98:TYA:imp 99:STA:aby 9A:TXS:imp 9D:STA:abx "
-    "A0:LDY:imm A1:LDA:idx A2:LDX:imm A4:LDY:zp A5:LDA:zp A6:LDX:zp A8:TAY:imp A9:LDA:imm AA:TAX:imp AC:LDY:abs AD:LDA:abs AE:LDX:abs "
-    "B0:BCS:rel B1:LDA:idy B4:LDY:zpx B5:LDA:zpx B6:LDX:zpy B8:CLV:imp B9:LDA:aby BA:TSX:imp BC:LDY:abx BD:LDA:abx BE:LDX:aby "
-    "C0:CPY:imm C1:CMP:idx C4:CPY:zp C5:CMP:zp C6:DEC:zp C8:INY:imp C9:CMP:imm CA:DEX:imp CC:CPY:abs CD:CMP:abs CE:DEC:abs "
-    "D0:BNE:rel D1:CMP:idy D5:CMP:zpx D6:DEC:zpx D8:CLD:imp D9:CMP:aby DD:CMP:abx DE:DEC:abx "
-    "E0:CPX:imm E1:SBC:idx E4:CPX:zp E5:SBC:zp E6:INC:zp E8:INX:imp E9:SBC:imm EA:NOP:imp EC:CPX:abs ED:SBC:abs EE:INC:abs "
-    "F0:BEQ:rel F1:SBC:idy F5:SBC:zpx F6:INC:zpx F8:SED:imp F9:SBC:aby FD:SBC:abx FE:INC:abx"
+    "00:BRK:imp 01:ORA:idx 05:ORA:zp 06:ASL:zp 08:PHP:imp 09:ORA:imm 0A:ASL:acc 0D:ORA:abs 0E:ASL:abs 10:BPL:rel 11:ORA:idy 15:ORA:zpx 16:ASL:zpx 18:CLC:imp 19:ORA:aby 1D:ORA:abx 1E:ASL:abx "
+    "20:JSR:abs 21:AND:idx 24:BIT:zp 25:AND:zp 26:ROL:zp 28:PLP:imp 29:AND:imm 2A:ROL:acc 2C:BIT:abs 2D:AND:abs 2E:ROL:abs 30:BMI:rel 31:AND:idy 35:AND:zpx 36:ROL:zpx 38:SEC:imp 39:AND:aby 3D:AND:abx 3E:ROL:abx "
+    "40:RTI:imp 41:EOR:idx 45:EOR:zp 46:LSR:zp 48:PHA:imp 49:EOR:imm 4A:LSR:acc 4C:JMP:abs 4D:EOR:abs 4E:LSR:abs 50:BVC:rel 51:EOR:idy 55:EOR:zpx 56:LSR:zpx 58:CLI:imp 59:EOR:aby 5D:EOR:abx 5E:LSR:abx "
+    "60:RTS:imp 61:ADC:idx 65:ADC:zp 66:ROR:zp 68:PLA:imp 69:ADC:imm 6A:ROR:acc 6C:JMP:ind 6D:ADC:abs 6E:ROR:abs 70:BVS:rel 71:ADC:idy 75:ADC:zpx 76:ROR:zpx 78:SEI:imp 79:ADC:aby 7D:ADC:abx 7E:ROR:abx "
+    "81:STA:idx 84:STY:zp 85:STA:zp 86:STX:zp 88:DEY:imp 8A:TXA:imp 8C:STY:abs 8D:STA:abs 8E:STX:abs 90:BCC:rel 91:STA:idy 94:STY:zpx 95:STA:zpx 96:STX:zpy 98:TYA:imp 99:STA:aby 9A:TXS:imp 9D:STA:abx "
+    "A0:LDY:imm A1:LDA:idx A2:LDX:imm A4:LDY:zp A5:LDA:zp A6:LDX:zp A8:TAY:imp A9:LDA:imm AA:TAX:imp AC:LDY:abs AD:LDA:abs AE:LDX:abs B0:BCS:rel B1:LDA:idy B4:LDY:zpx B5:LDA:zpx B6:LDX:zpy B8:CLV:imp B9:LDA:aby BA:TSX:imp BC:LDY:abx BD:LDA:abx BE:LDX:aby "
+    "C0:CPY:imm C1:CMP:idx C4:CPY:zp C5:CMP:zp C6:DEC:zp C8:INY:imp C9:CMP:imm CA:DEX:imp CC:CPY:abs CD:CMP:abs CE:DEC:abs D0:BNE:rel D1:CMP:idy D5:CMP:zpx D6:DEC:zpx D8:CLD:imp D9:CMP:aby DD:CMP:abx DE:DEC:abx "
+    "E0:CPX:imm E1:SBC:idx E4:CPX:zp E5:SBC:zp E6:INC:zp E8:INX:imp E9:SBC:imm EA:NOP:imp EC:CPX:abs ED:SBC:abs EE:INC:abs F0:BEQ:rel F1:SBC:idy F5:SBC:zpx F6:INC:zpx F8:SED:imp F9:SBC:aby FD:SBC:abx FE:INC:abx"
 )
 OPCODES: dict[str, dict[str, int]] = {}
 for _tok in _RAW_OPCODES.split():
@@ -41,7 +33,6 @@ _BIN_OPS = {"*": (3, int.__mul__), "+": (2, int.__add__), "-": (2, int.__sub__),
 class AssemblerError(ValueError):
     """Raised on 6502 assembly syntax, expression, range, or phase error."""
 
-
 def _strip_comment(line: str) -> str:
     q, esc = None, False
     for idx, ch in enumerate(line):
@@ -50,7 +41,6 @@ def _strip_comment(line: str) -> str:
         elif ch in ('"', "'"): q = None if q == ch else (ch if q is None else q)
         elif ch == ";" and q is None: return line[:idx]
     return line
-
 
 def _split_csv(text: str) -> list[str]:
     items, cur, q, depth = [], [], None, 0
@@ -63,7 +53,6 @@ def _split_csv(text: str) -> list[str]:
         cur.append(ch)
     if cur or items: items.append("".join(cur).strip())
     return [i for i in items if i]
-
 
 def _tokenize(expr: str) -> list[tuple[str, str]]:
     pos, out, n = 0, [], len(expr)
@@ -122,7 +111,6 @@ def eval_expr(expr: str, symbols: dict[str, int], pc: int, allow_missing: bool =
     res = parse(1)
     if idx != len(toks): raise AssemblerError(f"Trailing tokens in {expr!r}: {toks[idx:]}")
     return res
-
 
 def _strip_override(expr: str) -> tuple[str, str]:
     m = re.fullmatch(r"([AaZz]):(.+)", expr.strip())
@@ -195,8 +183,16 @@ def _parse_lines(source: str) -> list[tuple[int, str, str, str]]:
             stmts.append((lineno, "EQU", k.strip(), v.strip()))
         elif op_u in (".BYTE", ".DB"): stmts.append((lineno, "BYTE", arg, ""))
         elif op_u in (".WORD", ".DW"): stmts.append((lineno, "WORD", arg, ""))
+        elif op_u in (".INCBIN", "INCBIN"): stmts.append((lineno, "INCBIN", arg.strip().strip('"').strip("'"), ""))
         else: stmts.append((lineno, "INS", op_u, arg))
     return stmts
+
+
+def _read_incbin(rel_path: str, base_dir: Path | None) -> bytes:
+    if base_dir is None: raise AssemblerError(f".incbin {rel_path!r} requires base_dir")
+    target = (base_dir / rel_path).resolve()
+    if not target.is_file(): raise AssemblerError(f"Missing .incbin file: {target}")
+    return target.read_bytes()
 
 
 def _emit_bytes(arg: str, symbols: dict[str, int], pc: int, emit: bytearray | None) -> int:
@@ -216,7 +212,7 @@ def _emit_bytes(arg: str, symbols: dict[str, int], pc: int, emit: bytearray | No
     return total
 
 
-def assemble_text(source: str, fill_byte: int = 0xFF) -> tuple[bytes, int, dict[str, int]]:
+def assemble_text(source: str, fill_byte: int = 0xFF, base_dir: Path | None = None) -> tuple[bytes, int, dict[str, int]]:
     """Assemble clean-room 6502 source text in two passes; return (bytes, origin, symbols)."""
     stmts, symbols, pass1, pc, base_org = _parse_lines(source), {}, [], 0, None
     for lineno, kind, a, b in stmts:
@@ -230,6 +226,8 @@ def assemble_text(source: str, fill_byte: int = 0xFF) -> tuple[bytes, int, dict[
                 sz = _emit_bytes(a, symbols, pc, None); pass1.append((pc, f"B:{sz}")); pc += sz
             elif kind == "WORD":
                 sz = len(_split_csv(a)) * 2; pass1.append((pc, f"W:{sz}")); pc += sz
+            elif kind == "INCBIN":
+                sz = len(_read_incbin(a, base_dir)); pass1.append((pc, f"I:{sz}")); pc += sz
             elif kind == "INS":
                 mode, _ = _resolve_mode(a, b, symbols, pc, True)
                 sz = MODE_SIZE[mode]; pass1.append((pc, f"{mode}:{sz}")); pc += sz
@@ -249,6 +247,7 @@ def assemble_text(source: str, fill_byte: int = 0xFF) -> tuple[bytes, int, dict[
             if pc != p1_pc: raise AssemblerError(f"Phase drift ${p1_pc:04X} != ${pc:04X}")
             chunk = bytearray()
             if kind == "BYTE": _emit_bytes(a, symbols, pc, chunk)
+            elif kind == "INCBIN": chunk.extend(_read_incbin(a, base_dir))
             elif kind == "WORD":
                 for item in _split_csv(a):
                     v = int(eval_expr(item, symbols, pc, False))  # type: ignore[arg-type]
@@ -280,11 +279,11 @@ def assemble_text(source: str, fill_byte: int = 0xFF) -> tuple[bytes, int, dict[
 
 def assemble_file(asm_path: Path, out_path: Path | None = None) -> tuple[bytes, int, dict[str, int]]:
     """Assemble a .asm file and optionally write its binary image."""
-    raw, origin, syms = assemble_text(Path(asm_path).read_text(encoding="utf-8"))
+    p = Path(asm_path).resolve()
+    raw, origin, syms = assemble_text(p.read_text(encoding="utf-8"), base_dir=p.parent)
     if out_path is not None:
         Path(out_path).parent.mkdir(parents=True, exist_ok=True); Path(out_path).write_bytes(raw)
     return raw, origin, syms
-
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Clean-room two-pass MOS 6502 assembler.")
@@ -293,7 +292,6 @@ def main() -> int:
     raw, origin, syms = assemble_file(args.input, args.output)
     print(f"Assembled {args.input.name}: {len(raw)} bytes @ ${origin:04X}, {len(syms)} symbols -> {args.output}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

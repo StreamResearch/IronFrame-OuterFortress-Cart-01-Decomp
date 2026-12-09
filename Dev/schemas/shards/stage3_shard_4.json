@@ -1,22 +1,6 @@
 [
   {
     "program": "BANK_00.prg",
-    "address": "0x000099a8",
-    "ghidra_name": "FUN_99a8",
-    "name": "mg_b034_bank00_shift_b01e_data_stub",
-    "return_type": "void",
-    "params": [
-      {
-        "name": "entry_index",
-        "type": "uint8_t"
-      }
-    ],
-    "domain": "bank_00",
-    "wave": 0,
-    "summary": "Shifts an entry in bank-0 table 0xB01E left by one bit before hitting unparsed data (bank-6 audio stub alias)."
-  },
-  {
-    "program": "BANK_00.prg",
     "address": "0x0000a73e",
     "ghidra_name": "FUN_a73e",
     "name": "mg_b034_bank00_check_equip_flags_stub",
@@ -431,7 +415,7 @@
     "program": "BANK_00.prg",
     "address": "0x0000bb28",
     "ghidra_name": "FUN_bb28",
-    "name": "mg_b034_upload_bank00_ppu_stream_bb3a",
+    "name": "mg_b034_upload_pause_screen_stream",
     "return_type": "void",
     "params": [],
     "domain": "bank_00",

@@ -16,16 +16,17 @@
   "serialOrHash": "NES-ME-USA",
   "abiProfile": "nes-ines-6502",
   "researchAxis": "hybrid",
-  "currentDecompTier": "D4",
+  "currentDecompTier": "D5",
   "goalDecompTier": "D5",
   "d4ParityTier": "D4b",
   "preservedTiers": [
     "D1_Raw",
     "D2_Structured",
     "D3_Mapped",
-    "D4_CleanSource"
+    "D4_CleanSource",
+    "D5_ByteExact"
   ],
-  "currentStudyTier": "S4",
+  "currentStudyTier": "S5",
   "goalStudyTier": "S5",
   "currentRecompTier": "R0",
   "goalRecompTier": "R3",
@@ -33,10 +34,10 @@
   "goalPortTier": "none",
   "isHumanPlaytestSignedOff": false,
   "workspaceFile": "IronFrame-OuterFortress-Cart-01-Decomp.code-workspace",
-  "recompProjectPath": "../../Personal/MetalGearRecomp",
+  "recompProjectPath": "../../../Personal/Recomps/MetalGearRecomp",
   "portProjectPath": null,
   "downstreamProjects": [
-    "../../Personal/MetalGearRecomp"
+    "../../../Personal/Recomps/MetalGearRecomp"
   ],
   "upstreamResearchPath": null,
   "graduatedFromPath": "R&D/decomps/nes/metal-gear",
@@ -98,8 +99,8 @@
     "functionsGame": 499,
     "functionsNamed": 499,
     "failedFunctions": 0,
-    "globalsTotal": 2324,
-    "globalsMapped": 2324,
+    "globalsTotal": 516,
+    "globalsMapped": 516,
     "domainsCount": 8,
     "readableFiles": 36,
     "workspaceReady": true,
@@ -120,15 +121,15 @@
     },
     "D3": {
       "passed": true,
-      "verifiedAtUtc": "2026-11-20T08:52:11.837Z"
+      "verifiedAtUtc": "2026-12-09T10:32:00Z"
     },
     "D4": {
       "passed": true,
-      "verifiedAtUtc": "2026-11-22T11:03:04.295Z"
+      "verifiedAtUtc": "2026-12-09T10:32:00Z"
     },
     "D5": {
-      "passed": false,
-      "verifiedAtUtc": null
+      "passed": true,
+      "verifiedAtUtc": "2026-12-09T10:32:00Z"
     },
     "S0": {
       "passed": true,
@@ -148,11 +149,11 @@
     },
     "S4": {
       "passed": true,
-      "verifiedAtUtc": "2026-11-14T08:13:00.786Z"
+      "verifiedAtUtc": "2026-12-09T10:32:00Z"
     },
     "S5": {
-      "passed": false,
-      "verifiedAtUtc": null
+      "passed": true,
+      "verifiedAtUtc": "2026-12-09T10:32:00Z"
     },
     "R0": {
       "passed": true,
@@ -203,8 +204,12 @@
       "verifiedAtUtc": null
     }
   },
-  "updatedAtUtc": "2026-11-23T06:45:20.000Z",
+  "updatedAtUtc": "2026-12-09T10:38:18.447Z",
   "builds": {
-    "d4Report": "schemas/d4_build_report.json"
+    "d4Report": "schemas/d4_build_report.json",
+    "d4bReport": "schemas/d4b_lockstep_report.json",
+    "d5Report": "schemas/d5_byte_match.json",
+    "s4Report": "schemas/s4_verify_report.json",
+    "s5Report": "schemas/s5_gold_report.json"
   }
 }

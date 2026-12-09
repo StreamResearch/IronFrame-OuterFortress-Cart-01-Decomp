@@ -32,13 +32,20 @@ SCENES: tuple[tuple[str, int, int], ...] = (
 )
 
 _MESEN_LUA = r"""
-local outPath, totalFrames = assert(os.getenv("MESEN_D4B_OUT")), tonumber(os.getenv("MESEN_D4B_FRAMES") or "650")
+local outPath, joyPath, totalFrames = assert(os.getenv("MESEN_D4B_OUT")), os.getenv("MESEN_D4B_JOY"), tonumber(os.getenv("MESEN_D4B_FRAMES") or "650")
 local apu = {}; for i = 0, 23 do apu[i] = 0 end
 emu.addMemoryCallback(function(addr, val)
   if addr ~= 0x4014 and addr ~= 0x4016 then apu[addr - 0x4000] = val & 0xFF end
 end, emu.callbackType.write, 0x4000, 0x4017)
-
-local f, done = 0, false
+local f, done, bootWritten, joyLog = 0, false, false, {}
+local out, char, concat, read, mWram, mOam, mPal = assert(io.open(outPath, "wb")), string.char, table.concat, emu.read, emu.memType.nesInternalRam, emu.memType.nesSpriteRam, emu.memType.nesPaletteRam
+if joyPath and joyPath ~= "" then
+  emu.addMemoryCallback(function(addr, val)
+    if done or read(0x13, mWram) == 0 then return end
+    local pc = emu.getState()["cpu.pc"] or 0
+    if pc >= 0xFF43 and pc <= 0xFF64 then joyLog[#joyLog + 1] = char(val & 0xFF) end
+  end, emu.callbackType.write, 0x0087)
+end
 emu.addEventCallback(function()
   local nf = f + 1
   local inp = { a=false, b=false, select=false, start=false, up=false, down=false, left=false, right=false }
@@ -49,34 +56,31 @@ emu.addEventCallback(function()
   if nf >= 521 and nf <= 650 and ((nf % 20) < 4) then inp.up = true; inp.b = true end
   emu.setInput(inp, 0)
 end, emu.eventType.inputPolled)
-
-local out = assert(io.open(outPath, "wb"))
-local char, concat, read = string.char, table.concat, emu.read
-local mWram, mOam, mPal = emu.memType.nesInternalRam, emu.memType.nesSpriteRam, emu.memType.nesPaletteRam
-
 emu.addEventCallback(function()
-  if done then return end
+  if bootWritten then return end
+  bootWritten = true
+  local b = {}; for i = 0, 2047 do b[i+1] = char((i >= 0x100 and i <= 0x1FF) and 0 or read(i, mWram)) end
+  out:write(concat(b))
+end, emu.eventType.endFrame)
+emu.addMemoryCallback(function()
+  if done or read(0x13, mWram) ~= 0 then return end
   f = f + 1
-  local st = emu.getState()
-  local t = st["ppu.tmpVideoRamAddr"] or 0
-  local ctrl = ((t >> 10) & 3) | (st["ppu.control.verticalWrite"] and 4 or 0)
-    | ((st["ppu.control.spritePatternAddr"] ~= 0) and 8 or 0) | ((st["ppu.control.backgroundPatternAddr"] ~= 0) and 16 or 0)
-    | (st["ppu.control.largeSprites"] and 32 or 0) | (st["ppu.control.nmiOnVerticalBlank"] and 128 or 0)
-  local mask = (st["ppu.mask.grayscale"] and 1 or 0) | (st["ppu.mask.backgroundMask"] and 2 or 0)
-    | (st["ppu.mask.spriteMask"] and 4 or 0) | (st["ppu.mask.backgroundEnabled"] and 8 or 0)
-    | (st["ppu.mask.spritesEnabled"] and 16 or 0) | (st["ppu.mask.intensifyRed"] and 32 or 0)
-    | (st["ppu.mask.intensifyGreen"] and 64 or 0) | (st["ppu.mask.intensifyBlue"] and 128 or 0)
-  local sx = ((t & 0x1F) << 3) | (st["ppu.xScroll"] or 0)
-  local sy = (((t >> 5) & 0x1F) << 3) | ((t >> 12) & 7)
-  local buf, k = {}, 1
+  local st = emu.getState(); local t = st["ppu.tmpVideoRamAddr"] or 0
+  local ctrl = ((t >> 10) & 3) | (st["ppu.control.verticalWrite"] and 4 or 0) | ((st["ppu.control.spritePatternAddr"] ~= 0) and 8 or 0) | ((st["ppu.control.backgroundPatternAddr"] ~= 0) and 16 or 0) | (st["ppu.control.largeSprites"] and 32 or 0) | (st["ppu.control.nmiOnVerticalBlank"] and 128 or 0)
+  local mask = (st["ppu.mask.grayscale"] and 1 or 0) | (st["ppu.mask.backgroundMask"] and 2 or 0) | (st["ppu.mask.spriteMask"] and 4 or 0) | (st["ppu.mask.backgroundEnabled"] and 8 or 0) | (st["ppu.mask.spritesEnabled"] and 16 or 0) | (st["ppu.mask.intensifyRed"] and 32 or 0) | (st["ppu.mask.intensifyGreen"] and 64 or 0) | (st["ppu.mask.intensifyBlue"] and 128 or 0)
+  local sx, sy, buf, k = ((t & 0x1F) << 3) | (st["ppu.xScroll"] or 0), (((t >> 5) & 0x1F) << 3) | ((t >> 12) & 7), {}, 1
   for i = 0, 2047 do buf[k] = char((i >= 0x100 and i <= 0x1FF) and 0 or read(i, mWram)); k = k + 1 end
   for i = 0, 255 do buf[k] = char(read(i, mOam)); k = k + 1 end
   buf[k] = char(ctrl, mask, sx, sy); k = k + 1
   for i = 0, 31 do buf[k] = char(read(i, mPal)); k = k + 1 end
   for i = 0, 23 do buf[k] = char(apu[i]); k = k + 1 end
   out:write(concat(buf))
-  if f >= totalFrames then done = true; out:close(); emu.stop(0) end
-end, emu.eventType.endFrame)
+  if f >= totalFrames then
+    done = true; out:close()
+    if joyPath and joyPath ~= "" then local jf = assert(io.open(joyPath, "wb")); jf:write(concat(joyLog)); jf:close() end
+    emu.stop(0)
+  end
+end, emu.callbackType.exec, 0xC0B1)
 """
 
 _RECART_PROGRAM_CS = r"""
@@ -189,12 +193,13 @@ def resolve_recart_dir(recart_dir: str | Path | None = None, project_root: Path 
     """Resolve read-only reCartOne app directory containing reCart.Core.dll and reCart.Contracts.dll."""
     root = Path(project_root).resolve() if project_root else _SCRIPTS_DIR.parents[1]
     cands = [Path(x) for x in (recart_dir, os.environ.get("RECART_DIR", "").strip()) if x]
-    if root.parent.parent != root.parent:
-        b_root, s_root = root.parent.parent / "Personal" / "reCartOne" / "Builds", root.parent.parent / "_SharedLibs" / "reCart"
-        if b_root.is_dir():
-            cands.extend([b_root / "Latest" / "app", *(d / "app" for d in sorted((p for p in b_root.iterdir() if p.is_dir() and p.name[:1].lower() == "v"), key=_ver_key, reverse=True))])
-        if s_root.is_dir():
-            cands.extend(sub for d in sorted((p for p in s_root.iterdir() if p.is_dir()), key=_ver_key, reverse=True) for sub in (d / "app", d))
+    if len(root.parents) > 2:
+        for base in (root.parents[1], root.parents[2]):
+            b_root, s_root = base / "Personal" / "reCartOne" / "Builds", base / "_SharedLibs" / "reCart"
+            if b_root.is_dir():
+                cands.extend([b_root / "Latest" / "app", *(d / "app" for d in sorted((p for p in b_root.iterdir() if p.is_dir() and p.name[:1].lower() == "v"), key=_ver_key, reverse=True))])
+            if s_root.is_dir():
+                cands.extend([s_root / "Latest", *(sub for d in sorted((p for p in s_root.iterdir() if p.is_dir()), key=_ver_key, reverse=True) for sub in (d / "app", d))])
     for cand in cands:
         if cand.is_dir() and (cand / "reCart.Core.dll").is_file() and (cand / "reCart.Contracts.dll").is_file():
             return cand.resolve()
@@ -203,12 +208,11 @@ def resolve_recart_dir(recart_dir: str | Path | None = None, project_root: Path 
 
 def run_mesen_oracle(
     rom_path: Path, mesen_exe: str | Path | None = None, total_frames: int = TOTAL_FRAMES,
-    timeout_sec: int = 45, log_dir: Path | None = None,
+    timeout_sec: int = 60, log_dir: Path | None = None, joy_out_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Run headless Mesen 2.1.1 --testRunner over total_frames and return subsystem CRC32 digests."""
-    exe = resolve_mesen_exe(mesen_exe)
+    """Run headless Mesen 2.1.1 --testRunner over total_frames completed NMIs ($C0B1) and return digests."""
+    exe, rom = resolve_mesen_exe(mesen_exe), Path(rom_path).resolve()
     ensure_mesen_io_access(exe)
-    rom = Path(rom_path).resolve()
     if not rom.is_file():
         raise FileNotFoundError(f"ROM not found: {rom}")
     with tempfile.TemporaryDirectory(prefix="d4b_mesen_") as tmp:
@@ -216,38 +220,35 @@ def run_mesen_oracle(
         lua_p, bin_p = tdir / "trace_d4b.lua", tdir / "frames.bin"
         lua_p.write_text(_MESEN_LUA.lstrip(), encoding="utf-8", newline="\n")
         env = {**os.environ, "MESEN_D4B_OUT": str(bin_p), "MESEN_D4B_FRAMES": str(total_frames)}
-        proc = subprocess.run(
-            [str(exe), "--testRunner", f"--timeout={timeout_sec}", str(rom), str(lua_p)],
-            capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL, timeout=timeout_sec + 15, check=False,
-        )
+        if joy_out_path is not None:
+            env["MESEN_D4B_JOY"] = str(Path(joy_out_path).resolve())
+        proc = subprocess.run([str(exe), "--testRunner", f"--timeout={timeout_sec}", str(rom), str(lua_p)], capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL, timeout=timeout_sec + 15, check=False)
         if not bin_p.is_file():
             raise RuntimeError(f"Mesen failed to write trace (rc={proc.returncode}): {proc.stderr[:300]}")
         blob = bin_p.read_bytes()
-    if len(blob) != total_frames * _FRAME_BYTES:
-        raise RuntimeError(f"Mesen frame trace size {len(blob)} != {total_frames * _FRAME_BYTES}")
+    exp_bytes = 2048 + total_frames * _FRAME_BYTES
+    if len(blob) != exp_bytes:
+        raise RuntimeError(f"Mesen frame trace size {len(blob)} != {exp_bytes}")
+    boot_wram_crc = crc32_hex(mask_wram_stack(blob[:2048]))
     frames: list[dict[str, Any]] = []
     for idx in range(total_frames):
-        off = idx * _FRAME_BYTES
-        wram = mask_wram_stack(blob[off : off + 2048])
-        oam, ppu, apu = blob[off + 2048 : off + 2304], blob[off + 2304 : off + 2340], blob[off + 2340 : off + 2364]
-        frames.append({
-            "frame": idx + 1, "wramCrc32": crc32_hex(wram), "oamCrc32": crc32_hex(oam),
-            "ppuCrc32": crc32_hex(ppu), "apuCrc32": crc32_hex(apu),
-        })
-    digests = {
-        k: sha256_bytes(",".join(f[k] for f in frames).encode("ascii"))
-        for k in ("wramCrc32", "oamCrc32", "ppuCrc32", "apuCrc32")
-    }
-    write_json_log(log_dir, "d4b_mesen_oracle", {"oracleType": "mesen", "totalFrames": total_frames, "digests": digests})
-    return {"oracleType": "mesen", "totalFrames": total_frames, "frames": frames, "digests": digests}
+        off = 2048 + idx * _FRAME_BYTES
+        wram, oam, ppu, apu = mask_wram_stack(blob[off : off + 2048]), blob[off + 2048 : off + 2304], blob[off + 2304 : off + 2340], blob[off + 2340 : off + 2364]
+        frames.append({"frame": idx + 1, "wramCrc32": crc32_hex(wram), "oamCrc32": crc32_hex(oam), "ppuCrc32": crc32_hex(ppu), "apuCrc32": crc32_hex(apu)})
+    digests = {k: sha256_bytes(",".join(f[k] for f in frames).encode("ascii")) for k in ("wramCrc32", "oamCrc32", "ppuCrc32", "apuCrc32")}
+    write_json_log(log_dir, "d4b_mesen_oracle", {"oracleType": "mesen", "bootWramCrc32": boot_wram_crc, "totalFrames": total_frames, "digests": digests})
+    return {"oracleType": "mesen", "bootWramCrc32": boot_wram_crc, "totalFrames": total_frames, "frames": frames, "digests": digests}
 
 
 def _recart_csproj_xml(app_dir: Path) -> str:
     dlls = ("reCart.Core", "reCart.Contracts", "Foundation.Core", "Foundation.Retro", "reEngine.Core", "reEngine.Host")
-    refs = "\n".join(f'    <Reference Include="{n}"><HintPath>{app_dir / (n + ".dll")}</HintPath></Reference>' for n in dlls if (app_dir / f"{n}.dll").is_file())
+    sh = next((p for p in app_dir.parents if p.name == "_SharedLibs"), app_dir.parent.parent)
+    dirs = (app_dir, sh / "Foundation" / "Latest", sh / "reEngine" / "Latest")
+    hits = [next((d / f"{n}.dll" for d in dirs if (d / f"{n}.dll").is_file()), None) for n in dlls]
+    refs = "\n".join(f'    <Reference Include="{p.stem}"><HintPath>{p}</HintPath></Reference>' for p in hits if p)
     return (
         '<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n'
-        '    <TargetFramework>net8.0</TargetFramework>\n    <ImplicitUsings>enable</ImplicitUsings>\n'
+        '    <TargetFramework>net10.0</TargetFramework>\n    <ImplicitUsings>enable</ImplicitUsings>\n'
         f'    <Nullable>enable</Nullable>\n  </PropertyGroup>\n  <ItemGroup>\n{refs}\n  </ItemGroup>\n</Project>\n'
     )
 

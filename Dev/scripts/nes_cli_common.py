@@ -1,18 +1,22 @@
 # @module: IronFrame.Dev.scripts.nes_cli_common
 # @purpose: Shared standalone layout discovery, CLI log/media helpers, hashing, and Standard 18 v2 utilities
-# @depends-on: dataclasses, datetime, hashlib, json, os, pathlib, shutil, sys, typing, zlib
-# @exports: GAME_ID, TrackPaths, resolve_paths, utc_now_iso, sha256_bytes, sha256_file, crc32_hex, write_json_log, missing_media_payload, iter_integrity_entries, resolve_optional_rd_tools, detect_host_zig_target, resolve_zig_executable
+# @depends-on: dataclasses, datetime, hashlib, importlib, json, os, pathlib, shutil, subprocess, sys, tempfile, types, typing, zlib
+# @exports: GAME_ID, TrackPaths, resolve_paths, utc_now_iso, sha256_bytes, sha256_file, crc32_hex, write_json_log, missing_media_payload, iter_integrity_entries, resolve_optional_rd_tools, load_rd_tier_verifier, detect_host_zig_target, resolve_zig_executable, run_native_executable
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
+import importlib
 import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
+import tempfile
+import types
 from typing import Any
 import zlib
 
@@ -132,13 +136,27 @@ def resolve_optional_rd_tools(tools_dir: Path | None = None, repo_root: Path | N
     if env_tools := os.environ.get("RD_DECOMP_TOOLS", "").strip():
         candidates.append(Path(env_tools))
     base = Path(repo_root).resolve() if repo_root else Path(__file__).resolve().parents[2]
-    if base.parent.parent != base.parent:
-        candidates.append(base.parent.parent / "Personal" / "R&D" / "Dev" / "tools")
-        candidates.append(base.parent.parent / "Personal" / "R&D" / "Dev" / "tools" / "decomp")
+    for ancestor in base.parents[:4]:
+        candidates.append(ancestor / "Personal" / "R&D" / "Dev" / "tools")
+        candidates.append(ancestor / "Personal" / "R&D" / "Dev" / "tools" / "decomp")
     for cand in candidates:
         if cand.is_dir() and ((cand / "decomp" / "manifest_schema.py").is_file() or (cand / "manifest_schema.py").is_file()):
             return cand if (cand / "decomp").is_dir() else cand.parent
     return None
+
+
+def load_rd_tier_verifier(rd_tools: Path) -> Any:
+    """Import decomp.tier_verifier.verify_track cleanly even when optional package extras are absent."""
+    tools_str = str(Path(rd_tools).resolve())
+    if tools_str not in sys.path:
+        sys.path.insert(0, tools_str)
+    try:
+        return importlib.import_module("decomp.tier_verifier").verify_track
+    except ModuleNotFoundError:
+        pkg = types.ModuleType("decomp")
+        pkg.__path__ = [str(Path(rd_tools).resolve() / "decomp")]
+        sys.modules["decomp"] = pkg
+        return importlib.import_module("decomp.tier_verifier").verify_track
 
 
 def detect_host_zig_target(override: str | None = None) -> str:
@@ -160,3 +178,16 @@ def resolve_zig_executable(zig_exe: str | Path | None = None) -> Path:
         if winget.is_file():
             return winget.resolve()
     raise FileNotFoundError("zig executable not found via --zig-exe, ZIG_EXE, PATH, or WinGet Links")
+
+
+def run_native_executable(
+    exe_path: Path, args: list[str], env: dict[str, str] | None = None, timeout: int | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Run a native binary directly or via a temp executable copy on non-exec POSIX mounts."""
+    if sys.platform == "win32" or os.access(exe_path, os.X_OK):
+        return subprocess.run([str(exe_path), *args], capture_output=True, text=True, encoding="utf-8", env=env, timeout=timeout)
+    with tempfile.TemporaryDirectory(prefix="ironframe_exec_") as tmp:
+        staged = Path(tmp) / exe_path.name
+        shutil.copy2(exe_path, staged)
+        os.chmod(staged, 0o755)
+        return subprocess.run([str(staged), *args], capture_output=True, text=True, encoding="utf-8", env=env, timeout=timeout)

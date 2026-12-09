@@ -1,9 +1,14 @@
+/* @module: IronFrame.D4Harness.ParityRomAndMapperTests */
+/* @purpose: Host parity tests 01..05 verifying vectors, jump tables, UNROM banking, BCD/HUD, and bridge LUT. */
 #include <stdio.h>
 #include <string.h>
 
 #include "metalgear_globals.h"
 #include "metalgear_functions.h"
+#include "nes_bus.h"
 #include "parity_harness.h"
+
+static NesBus s_test_bus;
 
 static int test_01_vectors_and_unrom(const char *dir, TestResult *r) {
     uint8_t prg7[PRG_BANK_SIZE];
@@ -54,64 +59,40 @@ static int test_02_inline_jump_table(const char *dir, TestResult *r) {
 }
 
 static int test_03_unrom_bank_switch(const char *dir, TestResult *r) {
-    uint8_t prg7[PRG_BANK_SIZE];
-    uint8_t bank[PRG_BANK_SIZE];
     r->name = "unrom_bank_switch_restore";
-    if (!d4_load_prg(dir, "PRG_FIXED_07.prg", prg7, sizeof(prg7))) {
-        snprintf(r->detail, sizeof(r->detail), "missing PRG_FIXED_07.prg");
+    if (!nes_bus_load_extracted_dir(&s_test_bus, dir)) {
+        snprintf(r->detail, sizeof(r->detail), "missing extracted PRG bank set");
         return 0;
     }
-    static const uint8_t sel_seq[12] = {
-        0xADu, 0x00u, 0x80u, 0x85u, 0x27u, 0xB9u, 0xD0u, 0xFFu, 0x99u, 0xD0u, 0xFFu, 0x60u
-    };
-    static const uint8_t rst_seq[9] = {
-        0xA4u, 0x27u, 0xB9u, 0xD0u, 0xFFu, 0x99u, 0xD0u, 0xFFu, 0x60u
-    };
-    int c94c_ok = (memcmp(&prg7[0x494Cu], sel_seq, sizeof(sel_seq)) == 0);
-    int c958_ok = (memcmp(&prg7[0x4958u], rst_seq, sizeof(rst_seq)) == 0);
-    int bank_ids_ok = 1;
-    for (uint8_t b = 0u; b < 7u; ++b) {
-        char fname[32];
-        snprintf(fname, sizeof(fname), "BANK_0%u.prg", (unsigned)b);
-        if (!d4_load_prg(dir, fname, bank, sizeof(bank)) || bank[0] != b) {
-            bank_ids_ok = 0;
-        }
-    }
-    g_fixed_tbl_ff99[0x37] = 0xFFu;
-    g_fixed_tbl_ff99[0x3d] = 0xFFu;
     unrom_select_bank_0();
-    int s0 = (g_fixed_tbl_ff99[0x37] == 0u);
+    int s0 = (g_current_prg_bank == 0u) && (s_test_bus.prg_bank == 0u);
     unrom_select_bank_6();
-    int s6 = (g_fixed_tbl_ff99[0x3d] == 6u);
-    snprintf(r->detail, sizeof(r->detail), "c94c=%d c958=%d bank_ids=%d bank0=%d bank6=%d",
-             c94c_ok, c958_ok, bank_ids_ok, s0, s6);
-    return c94c_ok && c958_ok && bank_ids_ok && s0 && s6;
+    int s6 = (g_current_prg_bank == 0u) && (s_test_bus.prg_bank == 6u) && (mg_rom_read_banked8(0x8000u) == 6u);
+    g_current_prg_bank = 3u;
+    unrom_restore_active_bank();
+    int s3 = (s_test_bus.prg_bank == 3u) && (mg_rom_read_banked8(0x8000u) == 3u);
+    snprintf(r->detail, sizeof(r->detail), "bank0=%d bank6=%d restore3=%d", s0, s6, s3);
+    return s0 && s6 && s3;
 }
 
 static int test_04_bcd_digit_conversion(const char *dir, TestResult *r) {
-    uint8_t prg7[PRG_BANK_SIZE];
+    (void)dir;
     r->name = "binary_to_bcd_hud_digit";
-    if (!d4_load_prg(dir, "PRG_FIXED_07.prg", prg7, sizeof(prg7))) {
-        snprintf(r->detail, sizeof(r->detail), "missing PRG_FIXED_07.prg");
-        return 0;
-    }
     static const uint8_t samples[6] = {0u, 9u, 10u, 99u, 100u, 255u};
-    int bcd_ok = (prg7[0x4A2Cu] == 0xA9u) && (prg7[0x4A34u] == 0x38u) &&
-                 (prg7[0x4A35u] == 0xE9u) && (prg7[0x4A36u] == 0x0Au);
+    int bcd_ok = 1;
     for (size_t k = 0; k < sizeof(samples); ++k) {
-        uint8_t v = samples[k];
-        uint8_t hundreds = (uint8_t)(v / 100u);
-        uint8_t rem = (uint8_t)(v % 100u);
-        uint8_t packed = (uint8_t)(((rem / 10u) << 4) | (rem % 10u));
-        if ((uint8_t)(hundreds * 100u + ((packed >> 4) * 10u) + (packed & 0x0Fu)) != v) {
+        g_zp_ptr0_lo = samples[k];
+        binary_to_bcd_zp80();
+        uint8_t val = (uint8_t)((g_zp_ptr1_hi * 100u) + ((g_zp_ptr1_lo >> 4) * 10u) + (g_zp_ptr1_lo & 0x0Fu));
+        if (val != samples[k]) {
             bcd_ok = 0;
         }
     }
     g_vram_transfer_queue[0] = 0u;
-    g_wram_0741 = 0u;
+    g_hud_vram_queue_hi = 0u;
     mg_b034_hud_init_vram_queue_header();
-    int hdr_ok = (g_vram_transfer_queue[0] == 1u) && (g_wram_0741 == 0x23u);
-    snprintf(r->detail, sizeof(r->detail), "ca2c_sig=%d hud_hdr=(%u,0x%02X)", bcd_ok, g_vram_transfer_queue[0], g_wram_0741);
+    int hdr_ok = (g_vram_transfer_queue[0] == 1u) && (g_hud_vram_queue_hi == 0x23u);
+    snprintf(r->detail, sizeof(r->detail), "ca2c_c=%d hud_hdr=(%u,0x%02X)", bcd_ok, g_vram_transfer_queue[0], g_hud_vram_queue_hi);
     return bcd_ok && hdr_ok;
 }
 
@@ -125,10 +106,13 @@ static int test_05_rolling_bridge_lut(const char *dir, TestResult *r) {
     static const uint8_t curve[6] = {0x1Fu, 0x07u, 0x03u, 0x03u, 0x07u, 0x1Fu};
     int rom_ok = (memcmp(&bank0[0x3995u], curve, sizeof(curve)) == 0);
     int sym_ok = (curve[0] == curve[5]) && (curve[1] == curve[4]) && (curve[2] == curve[3]);
-    int pit_sig = (bank0[0x3922u] == 0xC0u) && (bank0[0x3923u] == 0x1Cu) &&
-                  (bank0[0x3926u] == 0xC0u) && (bank0[0x3927u] == 0x84u);
-    snprintf(r->detail, sizeof(r->detail), "b995_curve=%d symmetric=%d pit_bound=%d", rom_ok, sym_ok, pit_sig);
-    return rom_ok && sym_ok && pit_sig;
+    g_player_sprite_x_slots[0] = 0x10u;
+    g_player_x = 0x10u;
+    g_player_max_health = 0x50u;
+    mg_b034_update_bridge_platforms_and_fall_check();
+    int fall_ok = (g_player_max_health == 0u) && (g_room_id == 0x05u) && (g_screen_transition_flag == 1u);
+    snprintf(r->detail, sizeof(r->detail), "b995_curve=%d symmetric=%d fall=%d", rom_ok, sym_ok, fall_ok);
+    return rom_ok && sym_ok && fall_ok;
 }
 
 int d4_run_rom_and_mapper_tests(const char *dir, TestResult *results) {
