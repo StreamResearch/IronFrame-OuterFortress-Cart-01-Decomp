@@ -3,19 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and this project uses rolling date-stamped tracking (`YYYY-MM-DD` + Git commit SHA).
 
 ## [Unreleased]
 
+
+### Changed
+- **Workspace Hygiene (`/clean` -- 2026-12-13)**: purged 576.59 KB of disposable caches.
 ### Changed
 - **Direct Product Inspection Hardening & Initial Reset (`Dev/docs/reports/archive/0.4.1.2026-12-08_0555.-.hardened-d4-d5-craftsmanship-gaps.md`):** Hardened `craftsmanship_d4_helpers.py` (`cpu_reg_shims`, `raw_uintptr_deref`), `d4b_validation_helpers.py` (`executionSubject == "decompiled_source"`), `verify_track_d5.py`, and regression tests; cleared un-earned reports to audit and remediate all craftsmanship/lockstep/D5 gaps (now resolved and archived).
 
 ### Added
-- **True `D5 / S5` Archival Gold Remediation (`Dev/scripts/craftsmanship_d4_mem_lower.py`, `Dev/scripts/d4_harness/d4b_lockstep_scenes.c`, `Dev/scripts/d5_asm_formatter.py`, `Dev/schemas/`):** Eliminated all `cpu_* = 0` shims (`g_cpu_regs`), raw `uintptr_t` derefs (`nes_mem_read/write_*`), and generic non-MMIO globals (`516/516` semantic globals in `globals_map.json`, `100%` semantic non-MMIO); fixed the 6502 `EOR #$FF; SEC; ADC` borrow bug in `mg_fxa_sub_u8_from_zp_u16`, OAM sprite cursor/attr preservation, `BANK_06` channel wrap/envelope pointers, and `$C6B7` inline jump-table dispatch across `D4_CleanSource` (`26/26` modules, `514` indexed symbols, `0` warnings, `0` tells); removed the 6502 CPU interpreter from `d4_harness/` (`8` C/H files total) and executed pure compiled `D4_CleanSource` (`vec_reset()` + `vec_nmi_handler()`) `D4b` lockstep (`"executionSubject": "decompiled_source"`, `103,408` invocations across `499/499` unique functions, `0` divergences, `0 / 650` `$C0B1` frame mismatches vs Mesen 2.1.1 and `reCart.Core.dll` `InterpreterOracle` with `joyBusReplay=live_mesen`); implemented symbolic `D5` formatter (`0` raw numeric `JSR`/`JMP`, `0` `loc_*` labels, `.word` jump tables, `0.9%` `.byte` lines overall / `1.9%` worst bank `BANK_03.asm`, `dataFallbackWords: 0`, `buildProvenance` recorded, `8/8` PRG / `131,088`-byte ROM `CRC32=25ba3d04`); certified `S5` Gold (`7/7` checks via `certify_s5_gold.py`, `62`-entry `.decomp` bundle); archived the resolved P1 report into `Dev/docs/reports/archive/`; and promoted `Dev/research.manifest.json` (`D5 / S5`) and `Dev/schemas/decomp_recipe.json` (`targetDecompTier: "D5"`) while holding SemVer at `0.4.1` pending `v1.0.0` sign-off.
+- **True `D5 / S5` Archival Gold Remediation (`Dev/scripts/craftsmanship_d4_mem_lower.py`, `Dev/scripts/d4_harness/d4b_lockstep_scenes.c`, `Dev/scripts/d5_asm_formatter.py`, `Dev/schemas/`):** Eliminated all `cpu_* = 0` shims (`g_cpu_regs`), raw `uintptr_t` derefs (`nes_mem_read/write_*`), and generic non-MMIO globals (`516/516` semantic globals in `globals_map.json`, `100%` semantic non-MMIO); fixed the 6502 `EOR #$FF; SEC; ADC` borrow bug in `sub_u8_from_zp_u16`, OAM sprite cursor/attr preservation, `BANK_06` channel wrap/envelope pointers, and `$C6B7` inline jump-table dispatch across `D4_CleanSource` (`26/26` modules, `514` indexed symbols, `0` warnings, `0` tells); removed the 6502 CPU interpreter from `d4_harness/` (`8` C/H files total) and executed pure compiled `D4_CleanSource` (`vec_reset()` + `vec_nmi_handler()`) `D4b` lockstep (`"executionSubject": "decompiled_source"`, `103,408` invocations across `499/499` unique functions, `0` divergences, `0 / 650` `$C0B1` frame mismatches vs Mesen 2.1.1 and `reCart.Core.dll` `InterpreterOracle` with `joyBusReplay=live_mesen`); implemented symbolic `D5` formatter (`0` raw numeric `JSR`/`JMP`, `0` `loc_*` labels, `.word` jump tables, `0.9%` `.byte` lines overall / `1.9%` worst bank `BANK_03.asm`, `dataFallbackWords: 0`, `buildProvenance` recorded, `8/8` PRG / `131,088`-byte ROM `CRC32=25ba3d04`); certified `S5` Gold (`7/7` checks via `certify_s5_gold.py`, `62`-entry `.decomp` bundle); archived the resolved P1 report into `Dev/docs/reports/archive/`; and promoted `Dev/research.manifest.json` (`D5 / S5`) and `Dev/schemas/decomp_recipe.json` (`targetDecompTier: "D5"`) while holding SemVer at `0.4.1` pending `v1.0.0` sign-off.
 - **`S5` Archival Gold Tooling (`Dev/scripts/certify_s5_gold.py`, `Dev/scripts/d4b_validation_helpers.py`, `Dev/scripts/materialize_decomp_tiers.py`, `Dev/scripts/tests/test_s5_gold_certification.py`):** Delivered clean-room `<= 250`-SLOC `S5` archival certification tooling and `D5_ByteExact` materializer.
 - **Cross-Platform Track Verification (`Dev/scripts/nes_cli_common.py`):** Added multi-level `Personal/R&D` tool discovery, `load_rd_tier_verifier`, and `run_native_executable` POSIX non-exec fallback.
 
-## [0.4.1] - 2026-12-01
+## [2026-12-21]
+
+### Changed
+- Switched from Semantic Versioning (`0.4.1`) to rolling date-stamped tracking (`YYYY-MM-DD` + Git commit SHA).
+
+## [2026-12-01]
 
 ### Fixed
 - **GitHub Pages Clean-Root Paths & Artifact Propagation (`.github/workflows/pages.yml`):** Updated `overview_srcs`, `extra_manuals`, `NAV_LABELS`, `TOP_NAV_ITEMS`, and `out_rel()` to read `Dev/docs/{FEATURES,ROADMAP}.md` and emit `.github/{CONTRIBUTING,SECURITY}.md` at site root (`CONTRIBUTING.html` / `SECURITY.html`) so `upload-pages-artifact` does not exclude `.github/`, excluded internal governance files (`CHARTER.md`, `DESIGN.md`) from the public Pages build, and added a 5-second metadata propagation pause before `deploy-pages@v4`.
@@ -23,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dynamic `reCart` Discovery & Clean-Root Release Packager (`Dev/scripts/d4b_oracle_bridges.py`, `Dev/scripts/package_release.py`):** Updated `resolve_recart_dir()` to probe `Builds/Latest/app`, highest `Builds/v*/app`, and `_SharedLibs/reCart`, slimmed `_ROOT_WHITELIST` and resolved `Dev/docs/FEATURES.md` in `package_release.py`, and added a tracked Markdown link-integrity regression test (`Dev/scripts/tests/test_scripts_cli_and_schemas.py`).
 - **Refreshed `v0.4.1` `.decomp` Bundle & Clean-Room Hardening (`IronFrame-OuterFortress-Cart-01.decomp`, `Dev/schemas/`, `Dev/docs/`):** Scrubbed remaining uncoded character/location names from `Dev/schemas/types/mg_world.h`, `Dev/schemas/call_graph.json`, `Dev/schemas/d4_rewrites/*.json`, `Dev/docs/{CHARTER,DESIGN}.md`, `Dev/AGENTS.md`, and `CHANGELOG.md`, tightened `craftsmanship_d4_helpers.py` / `craftsmanship_d4_normalizer.py` / `export_decomp_bundle.py` clean-room guards, re-exported the strict `55`-entry `v0.4.1` `.decomp` bundle, and refreshed version lockstep across `active.state`, `Dev/research.manifest.json`, and `Dev/schemas/decomp_recipe.json`.
 
-## [0.4.0] - 2026-11-23
+## [2026-11-23]
 
 ### Added
 - **Clean-Room C11 `NesBus` Runtime & Lockstep Scene Driver (`Dev/scripts/d4_harness/`):** Added modular `<= 250`-line C11 files (`nes_bus.h`, `nes_bus.c`, `nes_ppu_apu.c`, `nes_cpu_ops.c`, `nes_cpu_exec.c`, `d4b_lockstep_scenes.c`) implementing the RP2A03 6502 (`56` mnemonics / `151` opcodes), RP2C02 PPU registers/VRAM/OAM DMA, RP2A03 APU/DMC latches and stalls, iNES Mapper 2 UNROM bus-conflict bank latching, `--lockstep` CLI dispatch in `parity_runner_main.c`, `5`-scene / `650`-frame execution, and `8` live linked clean C11 subsystem checkpoints.
@@ -36,7 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Unified Verifier & `spec_coverage.json` v2 Schema (`Dev/scripts/verify_track_d5.py`, `Dev/schemas/spec_coverage.json`):** Updated `verify_track_d5.py` to enforce multi-scene execution lockstep and `4/4` specification spokes (`17/17` full checks, `11/11` offline synthetic) while staying within the `250`-SLOC budget, and refreshed `Dev/schemas/spec_coverage.json` via `decode_all_bank_tables.py --write-spec-coverage` (`unresolvedFieldCount: 0`, `5/5` checks).
 - **`v0.4.0` `.decomp` Bundle, Manifests & Documentation (`Dev/schemas/decomp_recipe.json`, `Dev/research.manifest.json`, `IronFrame-OuterFortress-Cart-01.decomp`, `Dev/docs/`):** Advanced `Dev/research.manifest.json` (`version: "0.4.0"`, execution lockstep verified), `Dev/schemas/decomp_recipe.json` (`packageVersion: "0.4.0"`), and the deterministic clean-room `IronFrame-OuterFortress-Cart-01.decomp` bundle (`55` entries, `347,247` bytes, `0` strict clean-room violations), and synchronized root documentation, `AGENTS.md`, `active.state`, and technical manuals while archiving `0.1.0` notes to keep the three-minor window (`0.4.0`, `0.3.0`, `0.2.0`).
 
-## [0.3.0] - 2026-11-22
+## [2026-11-22]
 
 ### Added
 - **Zero-Tell AST C11 Normalizer, Helpers & Synthetic Fixtures (`Dev/scripts/craftsmanship_d4_helpers.py`, `Dev/scripts/craftsmanship_d4_ast_cleaner.py`, `Dev/scripts/craftsmanship_d4_normalizer.py`, `Dev/scripts/tests/synthetic_d4_fixtures.py`):** Added `<= 250`-SLOC tools normalizing all `26` cohesive domain C modules and `8` headers (`34` C/header files, `507` symbols = `499` catalog functions + `8` synthesized adapters) into clean idiomatic C11 (`0` decompiler tells across all 6 tell classes, clean fixed-width `s8..u64` `ghidra_compat.h`, zero-suppression `.clangd` and `compile_commands.json` targeting `msp430-unknown-none-elf`), supporting `--offline-synthetic` and exit-code `2` `MISSING_CORPUS_MEDIA` containment.
@@ -51,7 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Header, Override & Pointer-Width Diagnostics (`Dev/schemas/types/mg_player.h`, `Dev/schemas/types/nes_hardware.h`, `Dev/schemas/d3_symbol_overrides.json`):** Renamed placeholder struct fields (`player_status_mask`, `*_zp72..76`, `unused_reg_4009_pad`, `unused_reg_400d_pad`) and `arg0` sub-entry parameters (`factor`, `table_index`), added non-colliding `g_actor_soa_ram[128]` (`0x0300`) and `g_apu_mmio_regs[24]` (`0x4000`) overrides (`2,344` header externs), unrolled `69` comma-operator `if (...)` conditions, eliminated dead stack variables (`284` warnings) and uninitialized register locals (`228` warnings), parenthesized `55` bitwise `&` expressions, and lowered `(short)(&g_* + idx)` / `(&g_*)[idx]` / int-to-pointer expressions cleanly without warning suppressions.
 - **Clean-Room CI Recipe & Normalizer Containment (`.github/workflows/ci.yml`, `Dev/scripts/craftsmanship_d4_normalizer.py`, `Dev/scripts/materialize_decomp_tiers.py`):** Allowed `excludedFiles: []` at `D4` in `.github/workflows/ci.yml`, relocated synthetic raw C test fixtures out of production scripts into `Dev/scripts/tests/synthetic_d4_fixtures.py` (with header-only fallback when `tests/` is absent), and isolated `craftsmanship_d4_normalizer.py` (`--log-dir` opt-in `None`, isolated temp `--out-dir` for `--offline-synthetic`).
 
-## [0.2.0] - 2026-11-20
+## [2026-11-20]
 
 ### Added
 - **Cohesive Domain Module Map & Symbol Override Schemas (`Dev/schemas/d3_module_map.json`, `Dev/schemas/d3_symbol_overrides.json`):** Added clean-room schemas partitioning all `499` indexed functions across `26` domain-grouped C modules (`10` fixed-bank `src/core/` modules and `16` switchable-bank `overlays/` modules), mapping `1` local label (`lbl_demo_input_loop`), `20` synthetic/bank-scoped symbol entries (`18` deduplicated externs), `44` raw function call overrides, `8` declarative bank/signature adapters, and `9` sub-entry prototypes with zero trademark tokens or C function bodies.

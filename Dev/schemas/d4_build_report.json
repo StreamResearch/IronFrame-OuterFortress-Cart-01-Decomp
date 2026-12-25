@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-09T10:38:18.445Z",
+  "generatedAtUtc": "2026-12-16T06:46:35.718Z",
   "tierMode": "tier_r",
   "target": "msp430-freestanding-none",
   "hostParityTarget": "x86-windows-gnu",
@@ -18,7 +18,7 @@
   ],
   "totalReadableFiles": 26,
   "compiledFileCount": 26,
-  "archivePath": "work/build/le16/libmetal_gear_d4.a",
+  "archivePath": "work/build/le16/libironframe_d4.a",
   "compilerErrorCount": 0,
   "compilerWarningCount": 0,
   "craftsmanshipTellCount": 0,

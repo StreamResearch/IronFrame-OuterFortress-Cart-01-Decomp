@@ -47,10 +47,10 @@ The table below reconciles code layout (`nes_bank_layout.json`), functional deco
 ## 3. Lifted Modules, Anchors & Schema Index
 
 - **Recovered `BANK_06` Audio Sequencer Functions (`4` functions):**
-  - `BANK_06` `$9382` — `mg_b56_audio_update_channel`
-  - `BANK_06` `$94EA` — `mg_b56_audio_dispatch_seq_mode`
-  - `BANK_06` `$94ED` — `mg_b56_audio_parse_seq_event` *(SCC peer with `$96E4`)*
-  - `BANK_06` `$96E4` — `mg_b56_audio_exec_control_opcode` *(SCC peer with `$94ED`)*
+  - `BANK_06` `$9382` — `audio_update_channel`
+  - `BANK_06` `$94EA` — `audio_dispatch_seq_mode`
+  - `BANK_06` `$94ED` — `audio_parse_seq_event` *(SCC peer with `$96E4`)*
+  - `BANK_06` `$96E4` — `audio_exec_control_opcode` *(SCC peer with `$94ED`)*
 - **Lifted Assembly Glue (`Corpus/work/lifted_asm/`):**
   - `ppu_joypad_io.s` (`149` lines) — PPU registers, OAM DMA, and controller read routines.
   - `unrom_trampoline.s` (`218` lines) — `$C932..$C958` UNROM bank-select stubs and `$FFD0` LUT references.

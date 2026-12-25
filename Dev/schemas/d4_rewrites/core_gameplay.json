@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-12-09T10:27:19.144Z",
-  "updatedAtUtc": "2026-12-09T10:27:19.144Z",
+  "generatedAtUtc": "2026-12-16T06:45:56.349Z",
+  "updatedAtUtc": "2026-12-16T06:45:56.349Z",
   "fileCount": 5,
   "symbolCount": 142,
   "files": [
@@ -29,8 +29,8 @@
       "symbols": [
         {
           "addressHex": "0x0000da42",
-          "symbol": "mg_fxb_check_actor_dir_collision",
-          "signature": "u8 mg_fxb_check_actor_dir_collision(u8 dir_index, u8 actor_slot)",
+          "symbol": "check_actor_dir_collision",
+          "signature": "u8 check_actor_dir_collision(u8 dir_index, u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -40,8 +40,8 @@
         },
         {
           "addressHex": "0x0000da6a",
-          "symbol": "mg_fxb_step_projectile_from_bank6",
-          "signature": "u8 mg_fxb_step_projectile_from_bank6(u8 proj_slot)",
+          "symbol": "step_projectile_from_bank6",
+          "signature": "u8 step_projectile_from_bank6(u8 proj_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -51,8 +51,8 @@
         },
         {
           "addressHex": "0x0000da88",
-          "symbol": "mg_fxb_backup_and_clear_actors",
-          "signature": "void mg_fxb_backup_and_clear_actors(void)",
+          "symbol": "backup_and_clear_actors",
+          "signature": "void backup_and_clear_actors(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -62,8 +62,8 @@
         },
         {
           "addressHex": "0x0000dab8",
-          "symbol": "mg_fxb_update_all_actors",
-          "signature": "void mg_fxb_update_all_actors(void)",
+          "symbol": "update_all_actors",
+          "signature": "void update_all_actors(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -73,8 +73,8 @@
         },
         {
           "addressHex": "0x0000dae3",
-          "symbol": "mg_fxb_dispatch_actor_slot_behavior",
-          "signature": "void mg_fxb_dispatch_actor_slot_behavior(u8 actor_type, u8 actor_slot)",
+          "symbol": "dispatch_actor_slot_behavior",
+          "signature": "void dispatch_actor_slot_behavior(u8 actor_type, u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -84,8 +84,8 @@
         },
         {
           "addressHex": "0x0000db05",
-          "symbol": "mg_fxb_dispatch_bank3_actor_state",
-          "signature": "void mg_fxb_dispatch_bank3_actor_state(u8 actor_slot)",
+          "symbol": "dispatch_bank3_actor_state",
+          "signature": "void dispatch_bank3_actor_state(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -95,8 +95,8 @@
         },
         {
           "addressHex": "0x0000db10",
-          "symbol": "mg_fxb_dispatch_bank4_actor_state",
-          "signature": "void mg_fxb_dispatch_bank4_actor_state(u8 actor_slot)",
+          "symbol": "dispatch_bank4_actor_state",
+          "signature": "void dispatch_bank4_actor_state(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -106,8 +106,8 @@
         },
         {
           "addressHex": "0x0000db19",
-          "symbol": "mg_fxa_check_special_room_tile",
-          "signature": "u8 mg_fxa_check_special_room_tile(void)",
+          "symbol": "check_special_room_tile",
+          "signature": "u8 check_special_room_tile(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -117,8 +117,8 @@
         },
         {
           "addressHex": "0x0000db3c",
-          "symbol": "mg_fxb_pathfind_actor_to_player",
-          "signature": "void mg_fxb_pathfind_actor_to_player(u8 actor_slot)",
+          "symbol": "pathfind_actor_to_player",
+          "signature": "void pathfind_actor_to_player(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -128,8 +128,8 @@
         },
         {
           "addressHex": "0x0000dbe0",
-          "symbol": "mg_fxb_calc_actor_dist_sq",
-          "signature": "void mg_fxb_calc_actor_dist_sq(u8 dir_index, u8 actor_slot)",
+          "symbol": "calc_actor_dist_sq",
+          "signature": "void calc_actor_dist_sq(u8 dir_index, u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -139,8 +139,8 @@
         },
         {
           "addressHex": "0x0000dc3f",
-          "symbol": "mg_fxa_actor_ai_noop_stub",
-          "signature": "bool mg_fxa_actor_ai_noop_stub(void)",
+          "symbol": "actor_ai_noop_stub",
+          "signature": "bool actor_ai_noop_stub(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -150,8 +150,8 @@
         },
         {
           "addressHex": "0x0000dc57",
-          "symbol": "mg_fxb_update_actor_ai_state",
-          "signature": "void mg_fxb_update_actor_ai_state(u8 actor_slot)",
+          "symbol": "update_actor_ai_state",
+          "signature": "void update_actor_ai_state(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -161,8 +161,8 @@
         },
         {
           "addressHex": "0x0000dce8",
-          "symbol": "mg_fxa_return_noop",
-          "signature": "void mg_fxa_return_noop(void)",
+          "symbol": "return_noop",
+          "signature": "void return_noop(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -172,8 +172,8 @@
         },
         {
           "addressHex": "0x0000dce9",
-          "symbol": "mg_fxa_step_actor_patrol_script",
-          "signature": "void mg_fxa_step_actor_patrol_script(u8 actor_idx)",
+          "symbol": "init_and_step_actor_patrol_script",
+          "signature": "void init_and_step_actor_patrol_script(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -183,8 +183,8 @@
         },
         {
           "addressHex": "0x0000dcf1",
-          "symbol": "mg_fxb_step_actor_patrol_script",
-          "signature": "void mg_fxb_step_actor_patrol_script(u8 actor_slot)",
+          "symbol": "step_actor_patrol_script",
+          "signature": "void step_actor_patrol_script(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -194,8 +194,8 @@
         },
         {
           "addressHex": "0x0000dd6e",
-          "symbol": "mg_fxa_update_actor_walk_sprite",
-          "signature": "void mg_fxa_update_actor_walk_sprite(u8 facing_dir, u8 actor_idx)",
+          "symbol": "update_actor_walk_sprite",
+          "signature": "void update_actor_walk_sprite(u8 facing_dir, u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -205,8 +205,8 @@
         },
         {
           "addressHex": "0x0000de0c",
-          "symbol": "mg_fxa_grant_actor_health_drop",
-          "signature": "void mg_fxa_grant_actor_health_drop(u8 actor_idx, u8 raw_byte)",
+          "symbol": "grant_actor_health_drop",
+          "signature": "void grant_actor_health_drop(u8 actor_idx, u8 raw_byte)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -216,8 +216,8 @@
         },
         {
           "addressHex": "0x0000de33",
-          "symbol": "mg_fxa_enter_actor_alert_spin",
-          "signature": "void mg_fxa_enter_actor_alert_spin(u8 actor_idx)",
+          "symbol": "enter_actor_alert_spin",
+          "signature": "void enter_actor_alert_spin(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -227,8 +227,8 @@
         },
         {
           "addressHex": "0x0000de40",
-          "symbol": "mg_fxa_tick_actor_alert_anim",
-          "signature": "void mg_fxa_tick_actor_alert_anim(u8 actor_idx)",
+          "symbol": "tick_actor_alert_anim",
+          "signature": "void tick_actor_alert_anim(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -238,8 +238,8 @@
         },
         {
           "addressHex": "0x0000deb9",
-          "symbol": "mg_fxb_dispatch_actor_dir_step",
-          "signature": "void mg_fxb_dispatch_actor_dir_step(s8 step_flags, u8 actor_idx)",
+          "symbol": "dispatch_actor_dir_step",
+          "signature": "void dispatch_actor_dir_step(s8 step_flags, u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -249,8 +249,8 @@
         },
         {
           "addressHex": "0x0000dec8",
-          "symbol": "mg_fxa_move_actor_down_clamped",
-          "signature": "void mg_fxa_move_actor_down_clamped(u8 actor_idx)",
+          "symbol": "move_actor_down_clamped",
+          "signature": "void move_actor_down_clamped(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -260,8 +260,8 @@
         },
         {
           "addressHex": "0x0000ded3",
-          "symbol": "mg_fxa_move_actor_up_clamped",
-          "signature": "void mg_fxa_move_actor_up_clamped(u8 actor_idx)",
+          "symbol": "move_actor_up_clamped",
+          "signature": "void move_actor_up_clamped(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -271,8 +271,8 @@
         },
         {
           "addressHex": "0x0000dedc",
-          "symbol": "mg_fxa_move_actor_right_clamped",
-          "signature": "void mg_fxa_move_actor_right_clamped(u8 actor_idx)",
+          "symbol": "move_actor_right_clamped",
+          "signature": "void move_actor_right_clamped(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -282,8 +282,8 @@
         },
         {
           "addressHex": "0x0000dee7",
-          "symbol": "mg_fxa_move_actor_left_clamped",
-          "signature": "void mg_fxa_move_actor_left_clamped(u8 actor_idx)",
+          "symbol": "move_actor_left_clamped",
+          "signature": "void move_actor_left_clamped(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -293,8 +293,8 @@
         },
         {
           "addressHex": "0x0000defb",
-          "symbol": "mg_fxa_start_actor_pause_state",
-          "signature": "void mg_fxa_start_actor_pause_state(u8 actor_idx)",
+          "symbol": "start_actor_pause_state",
+          "signature": "void start_actor_pause_state(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -304,8 +304,8 @@
         },
         {
           "addressHex": "0x0000df0f",
-          "symbol": "mg_fxa_tick_actor_pause_look",
-          "signature": "void mg_fxa_tick_actor_pause_look(u8 actor_idx)",
+          "symbol": "tick_actor_pause_look",
+          "signature": "void tick_actor_pause_look(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -315,8 +315,8 @@
         },
         {
           "addressHex": "0x0000df44",
-          "symbol": "mg_fxb_start_actor_chase_step",
-          "signature": "void mg_fxb_start_actor_chase_step(u8 actor_slot)",
+          "symbol": "start_actor_chase_step",
+          "signature": "void start_actor_chase_step(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -326,8 +326,8 @@
         },
         {
           "addressHex": "0x0000df72",
-          "symbol": "mg_fxa_set_actor_script_from_table",
-          "signature": "void mg_fxa_set_actor_script_from_table(u8 actor_idx)",
+          "symbol": "set_actor_script_from_table",
+          "signature": "void set_actor_script_from_table(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -337,8 +337,8 @@
         },
         {
           "addressHex": "0x0000df7e",
-          "symbol": "mg_fxb_update_actor_chase_step",
-          "signature": "void mg_fxb_update_actor_chase_step(u8 actor_slot)",
+          "symbol": "update_actor_chase_step",
+          "signature": "void update_actor_chase_step(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -348,8 +348,8 @@
         },
         {
           "addressHex": "0x0000dfad",
-          "symbol": "mg_fxb_choose_actor_chase_dir",
-          "signature": "u8 mg_fxb_choose_actor_chase_dir(u8 actor_slot)",
+          "symbol": "choose_actor_chase_dir",
+          "signature": "u8 choose_actor_chase_dir(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -359,8 +359,8 @@
         },
         {
           "addressHex": "0x0000e01e",
-          "symbol": "mg_fxb_start_actor_patrol_wait",
-          "signature": "void mg_fxb_start_actor_patrol_wait(u8 actor_slot)",
+          "symbol": "start_actor_patrol_wait",
+          "signature": "void start_actor_patrol_wait(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -370,8 +370,8 @@
         },
         {
           "addressHex": "0x0000e038",
-          "symbol": "mg_fxb_tick_actor_alert_or_fire",
-          "signature": "void mg_fxb_tick_actor_alert_or_fire(u8 actor_slot)",
+          "symbol": "tick_actor_alert_or_fire",
+          "signature": "void tick_actor_alert_or_fire(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -381,8 +381,8 @@
         },
         {
           "addressHex": "0x0000e05b",
-          "symbol": "mg_fxb_update_actor_attack_shot",
-          "signature": "void mg_fxb_update_actor_attack_shot(u8 actor_slot)",
+          "symbol": "update_actor_attack_shot",
+          "signature": "void update_actor_attack_shot(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -392,8 +392,8 @@
         },
         {
           "addressHex": "0x0000e07a",
-          "symbol": "mg_fxa_update_actor_projectile",
-          "signature": "void mg_fxa_update_actor_projectile(u8 actor_idx)",
+          "symbol": "update_actor_projectile",
+          "signature": "void update_actor_projectile(u8 actor_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -403,8 +403,8 @@
         },
         {
           "addressHex": "0x00008d34",
-          "symbol": "mg_b56_actor_spawn_alert_icon",
-          "signature": "void mg_b56_actor_spawn_alert_icon(u8 actor_slot)",
+          "symbol": "actor_spawn_alert_icon",
+          "signature": "void actor_spawn_alert_icon(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -423,8 +423,8 @@
       "symbols": [
         {
           "addressHex": "0x0000d647",
-          "symbol": "mg_fxb_tick_demo_mode_state",
-          "signature": "void mg_fxb_tick_demo_mode_state(void)",
+          "symbol": "tick_demo_mode_state",
+          "signature": "void tick_demo_mode_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -434,8 +434,8 @@
         },
         {
           "addressHex": "0x0000d657",
-          "symbol": "mg_fxb_start_attract_demo_sequence",
-          "signature": "void mg_fxb_start_attract_demo_sequence(void)",
+          "symbol": "start_attract_demo_sequence",
+          "signature": "void start_attract_demo_sequence(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -445,8 +445,8 @@
         },
         {
           "addressHex": "0x0000d68b",
-          "symbol": "mg_fxb_setup_demo_room_entities",
-          "signature": "void mg_fxb_setup_demo_room_entities(void)",
+          "symbol": "setup_demo_room_entities",
+          "signature": "void setup_demo_room_entities(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -456,8 +456,8 @@
         },
         {
           "addressHex": "0x0000d691",
-          "symbol": "mg_fxb_tick_paused_or_active_frame",
-          "signature": "void mg_fxb_tick_paused_or_active_frame(void)",
+          "symbol": "tick_paused_or_active_frame",
+          "signature": "void tick_paused_or_active_frame(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -467,8 +467,8 @@
         },
         {
           "addressHex": "0x0000d698",
-          "symbol": "mg_fxb_tick_attract_demo_input",
-          "signature": "void mg_fxb_tick_attract_demo_input(void)",
+          "symbol": "tick_attract_demo_input",
+          "signature": "void tick_attract_demo_input(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -478,8 +478,8 @@
         },
         {
           "addressHex": "0x0000d6b5",
-          "symbol": "mg_fxa_apply_demo_joypad_input",
-          "signature": "void mg_fxa_apply_demo_joypad_input(u8 cursor)",
+          "symbol": "apply_demo_joypad_input",
+          "signature": "void apply_demo_joypad_input(u8 cursor)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -489,8 +489,8 @@
         },
         {
           "addressHex": "0x0000d72c",
-          "symbol": "mg_fxb_toggle_gameplay_pause",
-          "signature": "void mg_fxb_toggle_gameplay_pause(void)",
+          "symbol": "toggle_gameplay_pause",
+          "signature": "void toggle_gameplay_pause(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -500,8 +500,8 @@
         },
         {
           "addressHex": "0x0000d752",
-          "symbol": "mg_fxa_init_new_game_state",
-          "signature": "void mg_fxa_init_new_game_state(void)",
+          "symbol": "init_new_game_state",
+          "signature": "void init_new_game_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -511,8 +511,8 @@
         },
         {
           "addressHex": "0x0000d758",
-          "symbol": "mg_fxa_init_continue_game_state",
-          "signature": "void mg_fxa_init_continue_game_state(void)",
+          "symbol": "init_continue_game_state",
+          "signature": "void init_continue_game_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -522,8 +522,8 @@
         },
         {
           "addressHex": "0x0000d7ce",
-          "symbol": "mg_fxa_dispatch_room_init_mode",
-          "signature": "void mg_fxa_dispatch_room_init_mode(void)",
+          "symbol": "dispatch_room_init_mode",
+          "signature": "void dispatch_room_init_mode(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -544,8 +544,8 @@
         },
         {
           "addressHex": "0x0000d80a",
-          "symbol": "mg_fxb_run_gameplay_simulation_tick",
-          "signature": "void mg_fxb_run_gameplay_simulation_tick(void)",
+          "symbol": "run_gameplay_simulation_tick",
+          "signature": "void run_gameplay_simulation_tick(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -555,8 +555,8 @@
         },
         {
           "addressHex": "0x0000d871",
-          "symbol": "mg_fxb_tick_demo_gameplay_frame",
-          "signature": "void mg_fxb_tick_demo_gameplay_frame(void)",
+          "symbol": "tick_demo_gameplay_frame",
+          "signature": "void tick_demo_gameplay_frame(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -566,8 +566,8 @@
         },
         {
           "addressHex": "0x0000d877",
-          "symbol": "mg_fxb_run_cutscene_and_restore_bank6",
-          "signature": "void mg_fxb_run_cutscene_and_restore_bank6(void)",
+          "symbol": "run_cutscene_and_restore_bank6",
+          "signature": "void run_cutscene_and_restore_bank6(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -577,8 +577,8 @@
         },
         {
           "addressHex": "0x0000d87d",
-          "symbol": "mg_fxa_run_dialog_phase_in_bank4",
-          "signature": "void mg_fxa_run_dialog_phase_in_bank4(void)",
+          "symbol": "run_dialog_phase_in_bank4",
+          "signature": "void run_dialog_phase_in_bank4(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -588,8 +588,8 @@
         },
         {
           "addressHex": "0x0000d886",
-          "symbol": "mg_fxb_load_transceiver_or_bank3_gfx",
-          "signature": "void mg_fxb_load_transceiver_or_bank3_gfx(void)",
+          "symbol": "load_transceiver_or_bank3_gfx",
+          "signature": "void load_transceiver_or_bank3_gfx(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -599,8 +599,8 @@
         },
         {
           "addressHex": "0x0000d8a6",
-          "symbol": "mg_fxb_update_transceiver_or_exit",
-          "signature": "void mg_fxb_update_transceiver_or_exit(void)",
+          "symbol": "update_transceiver_or_exit",
+          "signature": "void update_transceiver_or_exit(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -610,8 +610,8 @@
         },
         {
           "addressHex": "0x0000d8e2",
-          "symbol": "mg_fxa_queue_hud_and_bank2_digits",
-          "signature": "void mg_fxa_queue_hud_and_bank2_digits(void)",
+          "symbol": "queue_hud_and_bank2_digits",
+          "signature": "void queue_hud_and_bank2_digits(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -621,8 +621,8 @@
         },
         {
           "addressHex": "0x0000d8eb",
-          "symbol": "mg_fxa_fade_palette_to_room_in_bank3",
-          "signature": "void mg_fxa_fade_palette_to_room_in_bank3(void)",
+          "symbol": "fade_palette_to_room_in_bank3",
+          "signature": "void fade_palette_to_room_in_bank3(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -632,8 +632,8 @@
         },
         {
           "addressHex": "0x0000d8f1",
-          "symbol": "mg_fxa_update_screen_shake_in_bank0",
-          "signature": "void mg_fxa_update_screen_shake_in_bank0(void)",
+          "symbol": "update_screen_shake_in_bank0",
+          "signature": "void update_screen_shake_in_bank0(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -643,8 +643,8 @@
         },
         {
           "addressHex": "0x0000d8fa",
-          "symbol": "mg_fxb_tick_gameplay_and_score_hud",
-          "signature": "void mg_fxb_tick_gameplay_and_score_hud(void)",
+          "symbol": "tick_gameplay_and_score_hud",
+          "signature": "void tick_gameplay_and_score_hud(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -654,8 +654,8 @@
         },
         {
           "addressHex": "0x0000d903",
-          "symbol": "mg_fxa_run_ending_sequence_in_bank5",
-          "signature": "void mg_fxa_run_ending_sequence_in_bank5(void)",
+          "symbol": "run_ending_sequence_in_bank5",
+          "signature": "void run_ending_sequence_in_bank5(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -665,8 +665,8 @@
         },
         {
           "addressHex": "0x0000d90e",
-          "symbol": "mg_fxb_inc_zp80_ptr",
-          "signature": "void mg_fxb_inc_zp80_ptr(void)",
+          "symbol": "inc_zp80_ptr",
+          "signature": "void inc_zp80_ptr(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -676,8 +676,8 @@
         },
         {
           "addressHex": "0x00000000",
-          "symbol": "mg_fxb_inc_zp88_ptr",
-          "signature": "void mg_fxb_inc_zp88_ptr(void)",
+          "symbol": "inc_zp88_ptr",
+          "signature": "void inc_zp88_ptr(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -687,8 +687,8 @@
         },
         {
           "addressHex": "0x00000000",
-          "symbol": "mg_fxb_dec_zp80_ptr_nonzero",
-          "signature": "bool mg_fxb_dec_zp80_ptr_nonzero(void)",
+          "symbol": "dec_zp80_ptr_nonzero",
+          "signature": "bool dec_zp80_ptr_nonzero(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -698,8 +698,8 @@
         },
         {
           "addressHex": "0x0000d920",
-          "symbol": "mg_fxb_dec_zp88_ptr_nonzero",
-          "signature": "u8 mg_fxb_dec_zp88_ptr_nonzero(void)",
+          "symbol": "dec_zp88_ptr_nonzero",
+          "signature": "u8 dec_zp88_ptr_nonzero(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -709,8 +709,8 @@
         },
         {
           "addressHex": "0x0000d930",
-          "symbol": "mg_fxb_decompress_room_layout",
-          "signature": "void mg_fxb_decompress_room_layout(u8 room_id)",
+          "symbol": "decompress_room_layout",
+          "signature": "void decompress_room_layout(u8 room_id)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -720,8 +720,8 @@
         },
         {
           "addressHex": "0x0000d9d1",
-          "symbol": "mg_fxb_expand_room_metatile",
-          "signature": "void mg_fxb_expand_room_metatile(u8 metatile_id)",
+          "symbol": "expand_room_metatile",
+          "signature": "void expand_room_metatile(u8 metatile_id)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -731,8 +731,8 @@
         },
         {
           "addressHex": "0x0000da17",
-          "symbol": "mg_fxa_copy_4bytes_to_zp88",
-          "signature": "u8 mg_fxa_copy_4bytes_to_zp88(u8 offset)",
+          "symbol": "copy_4bytes_to_zp88",
+          "signature": "u8 copy_4bytes_to_zp88(u8 offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -742,8 +742,8 @@
         },
         {
           "addressHex": "0x0000da25",
-          "symbol": "mg_fxa_load_room_data_ptr",
-          "signature": "void mg_fxa_load_room_data_ptr(void)",
+          "symbol": "load_room_data_ptr",
+          "signature": "void load_room_data_ptr(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -753,8 +753,8 @@
         },
         {
           "addressHex": "0x00008188",
-          "symbol": "mg_b56_elevator_check_room_entry",
-          "signature": "void mg_b56_elevator_check_room_entry(void)",
+          "symbol": "elevator_check_room_entry",
+          "signature": "void elevator_check_room_entry(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -773,8 +773,8 @@
       "symbols": [
         {
           "addressHex": "0x0000f6ba",
-          "symbol": "mg_fxa_check_room_hostage_flag",
-          "signature": "void mg_fxa_check_room_hostage_flag(void)",
+          "symbol": "check_room_hostage_flag",
+          "signature": "void check_room_hostage_flag(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -784,8 +784,8 @@
         },
         {
           "addressHex": "0x0000f74c",
-          "symbol": "mg_fxb_update_prisoners_and_objectives",
-          "signature": "void mg_fxb_update_prisoners_and_objectives(void)",
+          "symbol": "update_prisoners_and_objectives",
+          "signature": "void update_prisoners_and_objectives(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -795,8 +795,8 @@
         },
         {
           "addressHex": "0x0000f89d",
-          "symbol": "mg_fxa_count_hostages_and_check_rank",
-          "signature": "void mg_fxa_count_hostages_and_check_rank(void)",
+          "symbol": "count_hostages_and_check_rank",
+          "signature": "void count_hostages_and_check_rank(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -806,8 +806,8 @@
         },
         {
           "addressHex": "0x0000f923",
-          "symbol": "mg_fxa_spawn_room_item_sprites",
-          "signature": "void mg_fxa_spawn_room_item_sprites(void)",
+          "symbol": "spawn_room_item_sprites",
+          "signature": "void spawn_room_item_sprites(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -817,8 +817,8 @@
         },
         {
           "addressHex": "0x0000f9e7",
-          "symbol": "mg_fxb_check_item_pickup",
-          "signature": "void mg_fxb_check_item_pickup(void)",
+          "symbol": "check_item_pickup",
+          "signature": "void check_item_pickup(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -828,8 +828,8 @@
         },
         {
           "addressHex": "0x0000fb29",
-          "symbol": "mg_fxa_collect_supply_item",
-          "signature": "void mg_fxa_collect_supply_item(u8 item_id)",
+          "symbol": "collect_supply_item",
+          "signature": "void collect_supply_item(u8 item_id)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -839,8 +839,8 @@
         },
         {
           "addressHex": "0x0000fb98",
-          "symbol": "mg_fxb_dispatch_cutscene_or_ending",
-          "signature": "void mg_fxb_dispatch_cutscene_or_ending(void)",
+          "symbol": "dispatch_cutscene_or_ending",
+          "signature": "void dispatch_cutscene_or_ending(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -850,8 +850,8 @@
         },
         {
           "addressHex": "0x0000fbbe",
-          "symbol": "mg_fxb_load_pause_menu_graphics",
-          "signature": "void mg_fxb_load_pause_menu_graphics(void)",
+          "symbol": "load_pause_menu_graphics",
+          "signature": "void load_pause_menu_graphics(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -870,8 +870,8 @@
       "symbols": [
         {
           "addressHex": "0x0000e16f",
-          "symbol": "mg_fxb_tick_player_and_world_state",
-          "signature": "void mg_fxb_tick_player_and_world_state(void)",
+          "symbol": "tick_player_and_world_state",
+          "signature": "void tick_player_and_world_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -881,8 +881,8 @@
         },
         {
           "addressHex": "0x0000e233",
-          "symbol": "mg_fxb_update_player_action_and_sprite",
-          "signature": "void mg_fxb_update_player_action_and_sprite(void)",
+          "symbol": "update_player_action_and_sprite",
+          "signature": "void update_player_action_and_sprite(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -892,8 +892,8 @@
         },
         {
           "addressHex": "0x0000e3a6",
-          "symbol": "mg_fxa_check_room_tile_trigger_sfx",
-          "signature": "void mg_fxa_check_room_tile_trigger_sfx(void)",
+          "symbol": "check_room_tile_trigger_sfx",
+          "signature": "void check_room_tile_trigger_sfx(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -903,8 +903,8 @@
         },
         {
           "addressHex": "0x0000e407",
-          "symbol": "mg_fxa_step_player_one_pixel",
-          "signature": "void mg_fxa_step_player_one_pixel(void)",
+          "symbol": "step_player_one_pixel",
+          "signature": "void step_player_one_pixel(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -914,8 +914,8 @@
         },
         {
           "addressHex": "0x0000e435",
-          "symbol": "mg_fxb_update_player_movement",
-          "signature": "void mg_fxb_update_player_movement(void)",
+          "symbol": "update_player_movement",
+          "signature": "void update_player_movement(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -925,8 +925,8 @@
         },
         {
           "addressHex": "0x0000e46e",
-          "symbol": "mg_fxb_apply_player_dir_step",
-          "signature": "void mg_fxb_apply_player_dir_step(u8 dir_index)",
+          "symbol": "apply_player_dir_step",
+          "signature": "void apply_player_dir_step(u8 dir_index)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -936,8 +936,8 @@
         },
         {
           "addressHex": "0x0000e49a",
-          "symbol": "mg_fxb_step_player_blocked_push",
-          "signature": "void mg_fxb_step_player_blocked_push(void)",
+          "symbol": "step_player_blocked_push",
+          "signature": "void step_player_blocked_push(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -947,8 +947,8 @@
         },
         {
           "addressHex": "0x0000e4c2",
-          "symbol": "mg_fxa_probe_entity_tile_collision",
-          "signature": "u8 mg_fxa_probe_entity_tile_collision(u8 dir_index, u8 entity_idx)",
+          "symbol": "probe_entity_tile_collision",
+          "signature": "u8 probe_entity_tile_collision(u8 dir_index, u8 entity_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -958,8 +958,8 @@
         },
         {
           "addressHex": "0x0000e4c8",
-          "symbol": "mg_fxb_probe_player_front_tiles",
-          "signature": "u8 mg_fxb_probe_player_front_tiles(void)",
+          "symbol": "probe_player_front_tiles",
+          "signature": "u8 probe_player_front_tiles(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -969,8 +969,8 @@
         },
         {
           "addressHex": "0x0000e55f",
-          "symbol": "mg_fxa_sample_room_tile_collision",
-          "signature": "u8 mg_fxa_sample_room_tile_collision(void)",
+          "symbol": "sample_room_tile_collision",
+          "signature": "u8 sample_room_tile_collision(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -980,8 +980,8 @@
         },
         {
           "addressHex": "0x0000e5bf",
-          "symbol": "mg_fxb_handle_player_hazard_tile",
-          "signature": "void mg_fxb_handle_player_hazard_tile(void)",
+          "symbol": "handle_player_hazard_tile",
+          "signature": "void handle_player_hazard_tile(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -991,8 +991,8 @@
         },
         {
           "addressHex": "0x0000e640",
-          "symbol": "mg_fxa_apply_sprite_nudge_offset",
-          "signature": "u8 mg_fxa_apply_sprite_nudge_offset(u8 anim_mode)",
+          "symbol": "apply_sprite_nudge_offset",
+          "signature": "u8 apply_sprite_nudge_offset(u8 anim_mode)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1002,8 +1002,8 @@
         },
         {
           "addressHex": "0x0000e660",
-          "symbol": "mg_fxa_tick_player_punch_anim",
-          "signature": "void mg_fxa_tick_player_punch_anim(void)",
+          "symbol": "tick_player_punch_anim",
+          "signature": "void tick_player_punch_anim(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1013,8 +1013,8 @@
         },
         {
           "addressHex": "0x0000e692",
-          "symbol": "mg_fxb_check_room_screen_edge_exit",
-          "signature": "void mg_fxb_check_room_screen_edge_exit(void)",
+          "symbol": "check_room_screen_edge_exit",
+          "signature": "void check_room_screen_edge_exit(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1024,8 +1024,8 @@
         },
         {
           "addressHex": "0x0000e77f",
-          "symbol": "mg_fxa_place_overlay_sprite_slot1",
-          "signature": "void mg_fxa_place_overlay_sprite_slot1(void)",
+          "symbol": "place_overlay_sprite_slot1",
+          "signature": "void place_overlay_sprite_slot1(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1035,8 +1035,8 @@
         },
         {
           "addressHex": "0x0000e7fe",
-          "symbol": "mg_fxb_update_guard_vision_and_alert",
-          "signature": "void mg_fxb_update_guard_vision_and_alert(void)",
+          "symbol": "update_guard_vision_and_alert",
+          "signature": "void update_guard_vision_and_alert(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1046,8 +1046,8 @@
         },
         {
           "addressHex": "0x0000e968",
-          "symbol": "mg_fxa_trigger_actor_alert",
-          "signature": "void mg_fxa_trigger_actor_alert(void)",
+          "symbol": "trigger_actor_alert",
+          "signature": "void trigger_actor_alert(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1057,8 +1057,8 @@
         },
         {
           "addressHex": "0x0000e96a",
-          "symbol": "mg_fxb_trigger_guard_alert_spot",
-          "signature": "void mg_fxb_trigger_guard_alert_spot(u8 actor_slot)",
+          "symbol": "trigger_guard_alert_spot",
+          "signature": "void trigger_guard_alert_spot(u8 actor_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1068,8 +1068,8 @@
         },
         {
           "addressHex": "0x0000e9c1",
-          "symbol": "mg_fxa_scan_actors_trigger_alert",
-          "signature": "void mg_fxa_scan_actors_trigger_alert(void)",
+          "symbol": "scan_actors_trigger_alert",
+          "signature": "void scan_actors_trigger_alert(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1079,8 +1079,8 @@
         },
         {
           "addressHex": "0x0000ea03",
-          "symbol": "mg_fxb_update_player_damage_and_blink",
-          "signature": "void mg_fxb_update_player_damage_and_blink(void)",
+          "symbol": "update_player_damage_and_blink",
+          "signature": "void update_player_damage_and_blink(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1090,8 +1090,8 @@
         },
         {
           "addressHex": "0x0000ea38",
-          "symbol": "mg_fxb_check_player_actor_overlap",
-          "signature": "void mg_fxb_check_player_actor_overlap(void)",
+          "symbol": "check_player_actor_overlap",
+          "signature": "void check_player_actor_overlap(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1101,8 +1101,8 @@
         },
         {
           "addressHex": "0x0000eb17",
-          "symbol": "mg_fxb_load_room_door_table_ptr",
-          "signature": "void mg_fxb_load_room_door_table_ptr(void)",
+          "symbol": "load_room_door_table_ptr",
+          "signature": "void load_room_door_table_ptr(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1112,8 +1112,8 @@
         },
         {
           "addressHex": "0x0000eb3b",
-          "symbol": "mg_fxa_check_player_door_entry",
-          "signature": "void mg_fxa_check_player_door_entry(void)",
+          "symbol": "check_player_door_entry",
+          "signature": "void check_player_door_entry(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1123,8 +1123,8 @@
         },
         {
           "addressHex": "0x0000eb5a",
-          "symbol": "mg_fxb_check_player_door_or_wall",
-          "signature": "void mg_fxb_check_player_door_or_wall(void)",
+          "symbol": "check_player_door_or_wall",
+          "signature": "void check_player_door_or_wall(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1134,8 +1134,8 @@
         },
         {
           "addressHex": "0x0000eb9b",
-          "symbol": "mg_fxb_open_vertical_door",
-          "signature": "void mg_fxb_open_vertical_door(void)",
+          "symbol": "open_vertical_door",
+          "signature": "void open_vertical_door(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1145,8 +1145,8 @@
         },
         {
           "addressHex": "0x0000ebc7",
-          "symbol": "mg_fxb_clear_init_mode_and_push",
-          "signature": "void mg_fxb_clear_init_mode_and_push(void)",
+          "symbol": "clear_init_mode_and_push",
+          "signature": "void clear_init_mode_and_push(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1156,8 +1156,8 @@
         },
         {
           "addressHex": "0x0000ebce",
-          "symbol": "mg_fxa_load_zp8c_8d_from_ptr88",
-          "signature": "u8 mg_fxa_load_zp8c_8d_from_ptr88(u8 end_offset)",
+          "symbol": "load_zp8c_8d_from_ptr88",
+          "signature": "u8 load_zp8c_8d_from_ptr88(u8 end_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1167,8 +1167,8 @@
         },
         {
           "addressHex": "0x0000ebd9",
-          "symbol": "mg_fxa_advance_door_scan_cursor",
-          "signature": "u8 mg_fxa_advance_door_scan_cursor(u8 entry_offset)",
+          "symbol": "advance_door_scan_cursor",
+          "signature": "u8 advance_door_scan_cursor(u8 entry_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1178,8 +1178,8 @@
         },
         {
           "addressHex": "0x0000ec39",
-          "symbol": "mg_fxa_set_door_exit_trigger",
-          "signature": "void mg_fxa_set_door_exit_trigger(void)",
+          "symbol": "set_door_exit_trigger",
+          "signature": "void set_door_exit_trigger(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1189,8 +1189,8 @@
         },
         {
           "addressHex": "0x0000ec44",
-          "symbol": "mg_fxa_advance_door_pos_by_32",
-          "signature": "void mg_fxa_advance_door_pos_by_32(void)",
+          "symbol": "advance_door_pos_by_32",
+          "signature": "void advance_door_pos_by_32(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1200,8 +1200,8 @@
         },
         {
           "addressHex": "0x0000ec52",
-          "symbol": "mg_fxa_sub_28_from_zp8d",
-          "signature": "void mg_fxa_sub_28_from_zp8d(void)",
+          "symbol": "door_ppu_hi_to_wram_page",
+          "signature": "void door_ppu_hi_to_wram_page(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1211,8 +1211,8 @@
         },
         {
           "addressHex": "0x0000ec5a",
-          "symbol": "mg_fxa_add_28_to_zp8d",
-          "signature": "void mg_fxa_add_28_to_zp8d(void)",
+          "symbol": "door_wram_page_to_ppu_hi",
+          "signature": "void door_wram_page_to_ppu_hi(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1222,8 +1222,8 @@
         },
         {
           "addressHex": "0x0000ec62",
-          "symbol": "mg_fxb_open_horizontal_door",
-          "signature": "void mg_fxb_open_horizontal_door(void)",
+          "symbol": "open_horizontal_door",
+          "signature": "void open_horizontal_door(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1233,8 +1233,8 @@
         },
         {
           "addressHex": "0x0000ecc5",
-          "symbol": "mg_fxb_finalize_door_vram_update",
-          "signature": "void mg_fxb_finalize_door_vram_update(void)",
+          "symbol": "finalize_door_vram_update",
+          "signature": "void finalize_door_vram_update(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1244,8 +1244,8 @@
         },
         {
           "addressHex": "0x0000ecde",
-          "symbol": "mg_fxa_scan_horizontal_doors",
-          "signature": "void mg_fxa_scan_horizontal_doors(void)",
+          "symbol": "scan_horizontal_doors",
+          "signature": "void scan_horizontal_doors(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1255,8 +1255,8 @@
         },
         {
           "addressHex": "0x0000ece4",
-          "symbol": "mg_fxb_open_elevator_or_gate",
-          "signature": "void mg_fxb_open_elevator_or_gate(void)",
+          "symbol": "open_elevator_or_gate",
+          "signature": "void open_elevator_or_gate(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1266,8 +1266,8 @@
         },
         {
           "addressHex": "0x0000ed72",
-          "symbol": "mg_fxb_probe_door_after_step",
-          "signature": "void mg_fxb_probe_door_after_step(void)",
+          "symbol": "probe_door_after_step",
+          "signature": "void probe_door_after_step(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1277,8 +1277,8 @@
         },
         {
           "addressHex": "0x0000ed82",
-          "symbol": "mg_fxa_check_door_unlock_state",
-          "signature": "u8 mg_fxa_check_door_unlock_state(void)",
+          "symbol": "check_door_unlock_state",
+          "signature": "u8 check_door_unlock_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1288,8 +1288,8 @@
         },
         {
           "addressHex": "0x0000eda8",
-          "symbol": "mg_fxb_handle_room_door_or_elevator",
-          "signature": "void mg_fxb_handle_room_door_or_elevator(void)",
+          "symbol": "handle_room_door_or_elevator",
+          "signature": "void handle_room_door_or_elevator(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1299,8 +1299,8 @@
         },
         {
           "addressHex": "0x0000ee22",
-          "symbol": "mg_fxa_add_stride_5",
-          "signature": "u8 mg_fxa_add_stride_5(u8 base_offset, u8 step_count)",
+          "symbol": "add_stride_5",
+          "signature": "u8 add_stride_5(u8 base_offset, u8 step_count)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1330,8 +1330,8 @@
       "symbols": [
         {
           "addressHex": "0x0000ee33",
-          "symbol": "mg_fxb_try_player_attack",
-          "signature": "void mg_fxb_try_player_attack(void)",
+          "symbol": "try_player_attack",
+          "signature": "void try_player_attack(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1341,8 +1341,8 @@
         },
         {
           "addressHex": "0x0000ee7a",
-          "symbol": "mg_fxa_spawn_weapon_slot_7a",
-          "signature": "void mg_fxa_spawn_weapon_slot_7a(void)",
+          "symbol": "spawn_weapon_slot_7a",
+          "signature": "void spawn_weapon_slot_7a(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1352,8 +1352,8 @@
         },
         {
           "addressHex": "0x0000ee9f",
-          "symbol": "mg_fxa_deploy_item_7b",
-          "signature": "void mg_fxa_deploy_item_7b(void)",
+          "symbol": "deploy_item_7b",
+          "signature": "void deploy_item_7b(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1363,8 +1363,8 @@
         },
         {
           "addressHex": "0x0000eebc",
-          "symbol": "mg_fxa_fire_equipped_weapon_sfx",
-          "signature": "void mg_fxa_fire_equipped_weapon_sfx(void)",
+          "symbol": "fire_equipped_weapon_sfx",
+          "signature": "void fire_equipped_weapon_sfx(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1374,8 +1374,8 @@
         },
         {
           "addressHex": "0x0000eef9",
-          "symbol": "mg_fxb_try_place_landmine",
-          "signature": "void mg_fxb_try_place_landmine(void)",
+          "symbol": "try_place_landmine",
+          "signature": "void try_place_landmine(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1385,8 +1385,8 @@
         },
         {
           "addressHex": "0x0000ef1f",
-          "symbol": "mg_fxa_fire_bullet_with_silencer_sfx",
-          "signature": "void mg_fxa_fire_bullet_with_silencer_sfx(void)",
+          "symbol": "fire_bullet_with_silencer_sfx",
+          "signature": "void fire_bullet_with_silencer_sfx(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1396,8 +1396,8 @@
         },
         {
           "addressHex": "0x0000ef55",
-          "symbol": "mg_fxa_play_weapon_or_empty_sfx",
-          "signature": "void mg_fxa_play_weapon_or_empty_sfx(void)",
+          "symbol": "play_weapon_or_empty_sfx",
+          "signature": "void play_weapon_or_empty_sfx(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1407,8 +1407,8 @@
         },
         {
           "addressHex": "0x0000ef60",
-          "symbol": "mg_fxb_spawn_player_projectile",
-          "signature": "void mg_fxb_spawn_player_projectile(void)",
+          "symbol": "spawn_player_projectile",
+          "signature": "void spawn_player_projectile(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1418,8 +1418,8 @@
         },
         {
           "addressHex": "0x0000f082",
-          "symbol": "mg_fxb_update_player_weapons_and_bombs",
-          "signature": "void mg_fxb_update_player_weapons_and_bombs(void)",
+          "symbol": "update_player_weapons_and_bombs",
+          "signature": "void update_player_weapons_and_bombs(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1429,8 +1429,8 @@
         },
         {
           "addressHex": "0x0000f0e6",
-          "symbol": "mg_fxa_step_projectile_movement",
-          "signature": "void mg_fxa_step_projectile_movement(u8 direction)",
+          "symbol": "step_projectile_movement",
+          "signature": "void step_projectile_movement(u8 direction)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1440,8 +1440,8 @@
         },
         {
           "addressHex": "0x0000f162",
-          "symbol": "mg_fxa_despawn_current_projectile",
-          "signature": "void mg_fxa_despawn_current_projectile(void)",
+          "symbol": "despawn_current_projectile",
+          "signature": "void despawn_current_projectile(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1451,8 +1451,8 @@
         },
         {
           "addressHex": "0x0000f164",
-          "symbol": "mg_fxa_despawn_projectile_slot",
-          "signature": "void mg_fxa_despawn_projectile_slot(u8 slot_idx)",
+          "symbol": "despawn_projectile_slot",
+          "signature": "void despawn_projectile_slot(u8 slot_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1462,8 +1462,8 @@
         },
         {
           "addressHex": "0x0000f199",
-          "symbol": "mg_fxb_step_active_projectile",
-          "signature": "void mg_fxb_step_active_projectile(u8 dir_index)",
+          "symbol": "step_active_projectile",
+          "signature": "void step_active_projectile(u8 dir_index)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1473,8 +1473,8 @@
         },
         {
           "addressHex": "0x0000f1ed",
-          "symbol": "mg_fxb_check_projectile_collision",
-          "signature": "u8 mg_fxb_check_projectile_collision(u8 proj_slot)",
+          "symbol": "check_projectile_collision",
+          "signature": "u8 check_projectile_collision(u8 proj_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1484,8 +1484,8 @@
         },
         {
           "addressHex": "0x0000f252",
-          "symbol": "mg_fxb_check_explosive_actor_hits",
-          "signature": "void mg_fxb_check_explosive_actor_hits(void)",
+          "symbol": "check_explosive_actor_hits",
+          "signature": "void check_explosive_actor_hits(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1495,8 +1495,8 @@
         },
         {
           "addressHex": "0x0000f2cc",
-          "symbol": "mg_fxb_check_projectile_hit_slot",
-          "signature": "u8 mg_fxb_check_projectile_hit_slot(u8 proj_slot, u8 target_slot)",
+          "symbol": "check_projectile_hit_slot",
+          "signature": "u8 check_projectile_hit_slot(u8 proj_slot, u8 target_slot)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1506,8 +1506,8 @@
         },
         {
           "addressHex": "0x0000f335",
-          "symbol": "mg_fxb_update_enemy_projectiles",
-          "signature": "void mg_fxb_update_enemy_projectiles(void)",
+          "symbol": "update_enemy_projectiles",
+          "signature": "void update_enemy_projectiles(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1517,8 +1517,8 @@
         },
         {
           "addressHex": "0x0000f365",
-          "symbol": "mg_fxa_queue_hud_health_and_rank",
-          "signature": "void mg_fxa_queue_hud_health_and_rank(void)",
+          "symbol": "queue_hud_health_and_rank",
+          "signature": "void queue_hud_health_and_rank(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1528,8 +1528,8 @@
         },
         {
           "addressHex": "0x0000f3d8",
-          "symbol": "mg_fxb_init_room_boss_encounter",
-          "signature": "void mg_fxb_init_room_boss_encounter(void)",
+          "symbol": "init_room_boss_encounter",
+          "signature": "void init_room_boss_encounter(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1539,8 +1539,8 @@
         },
         {
           "addressHex": "0x0000f469",
-          "symbol": "mg_fxb_update_boss_encounter",
-          "signature": "void mg_fxb_update_boss_encounter(void)",
+          "symbol": "update_boss_encounter",
+          "signature": "void update_boss_encounter(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1550,8 +1550,8 @@
         },
         {
           "addressHex": "0x0000f4ac",
-          "symbol": "mg_fxa_is_room_item_uncollected",
-          "signature": "u8 mg_fxa_is_room_item_uncollected(void)",
+          "symbol": "is_room_item_uncollected",
+          "signature": "u8 is_room_item_uncollected(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1561,8 +1561,8 @@
         },
         {
           "addressHex": "0x0000f4d7",
-          "symbol": "mg_fxb_apply_boss_damage",
-          "signature": "void mg_fxb_apply_boss_damage(u8 hit_kind)",
+          "symbol": "apply_boss_damage",
+          "signature": "void apply_boss_damage(u8 hit_kind)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1572,8 +1572,8 @@
         },
         {
           "addressHex": "0x0000f507",
-          "symbol": "mg_fxa_store_weapon_or_aux_state",
-          "signature": "void mg_fxa_store_weapon_or_aux_state(u8 state_val)",
+          "symbol": "store_weapon_or_aux_state",
+          "signature": "void store_weapon_or_aux_state(u8 state_val)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1594,8 +1594,8 @@
         },
         {
           "addressHex": "0x0000f5b7",
-          "symbol": "mg_fxb_init_room_hazards_bank0",
-          "signature": "void mg_fxb_init_room_hazards_bank0(void)",
+          "symbol": "init_room_hazards_bank0",
+          "signature": "void init_room_hazards_bank0(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1605,8 +1605,8 @@
         },
         {
           "addressHex": "0x0000f5c0",
-          "symbol": "mg_fxa_spawn_room_boss_or_prop",
-          "signature": "void mg_fxa_spawn_room_boss_or_prop(void)",
+          "symbol": "spawn_room_boss_or_prop",
+          "signature": "void spawn_room_boss_or_prop(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -1616,8 +1616,8 @@
         },
         {
           "addressHex": "0x0000f642",
-          "symbol": "mg_fxb_dispatch_room_gimmick_tick",
-          "signature": "void mg_fxb_dispatch_room_gimmick_tick(void)",
+          "symbol": "dispatch_room_gimmick_tick",
+          "signature": "void dispatch_room_gimmick_tick(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"

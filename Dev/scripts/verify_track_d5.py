@@ -102,7 +102,7 @@ def _check_schemas(paths: Any, checks: list[dict[str, Any]], tier_cur: str = "D3
     f_names = [str(e.get("name", "")) for e in f_list if isinstance(e, dict)]
     bad_f = [n for n in f_names if _BANNED_NAME_RE.match(n)]
     bad_p = [p.get("name") for e in f_list if isinstance(e, dict) for p in (e.get("params") or []) if _PARAM_PH_RE.match(str(p.get("name", "")))]
-    types_ok = (sc / "metalgear_types.h").is_file() and len(list((sc / "types").glob("*.h"))) >= 4
+    types_ok = (sc / "ironframe_types.h").is_file() and len(list((sc / "types").glob("*.h"))) >= 4
     s13_ok = (
         isinstance(cg, dict) and len(cg.get("functions") or {}) == 499 and not cg.get("strings")
         and isinstance(gi, dict) and len(gi.get("globals") or {}) >= 400 and isinstance(cl, dict) and bool(cl.get("function_to_domain"))
@@ -208,7 +208,7 @@ def _check_corpus_artifacts(paths: Any, entries: list[tuple[str, int | None, str
     d5_tier_ok = True if not is_d5 else (all((p := d5_dir / b.replace(".prg", ".asm")).is_file() and not _RAW_COL_RE.search(p.read_text(encoding="utf-8")) for b in _BANKS_8) and (d5_dir / "d5_byte_match.json").is_file())
     _rec(checks, "corpus_tiers_d1_to_d5", d1_ok and d2_cnt == 68 and len(d3_c) == 26 and not d3_raw and d4_ok and d5_tier_ok, f"d1={d1_ok}, d2={d2_cnt}/68, d3={len(d3_c)}/26, d4={d4_ok}, d5={d5_tier_ok}")
 
-    arch = paths.work_dir / "build" / "le16" / "libmetal_gear_d4.a"
+    arch = paths.work_dir / "build" / "le16" / "libironframe_d4.a"
     runner = paths.work_dir / "build" / "host" / ("d4_parity_runner.exe" if sys.platform == "win32" else "d4_parity_runner")
     if runner.is_file() and arch.is_file() and arch.stat().st_size > 0:
         proc = run_native_executable(runner, [str(paths.standalone_dir / "extracted")], timeout=20)

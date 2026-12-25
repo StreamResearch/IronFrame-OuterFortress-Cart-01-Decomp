@@ -13,12 +13,24 @@
 
 /* Top-level engine mode in ZP $10 (dispatched by sub_c104 jump table) */
 typedef enum MgGameMode {
-    MG_MODE_TITLE_OR_ATTRACT = 0x00,
-    MG_MODE_ACTIVE_GAME      = 0x01,
-    MG_MODE_PASSWORD_ENTRY   = 0x02,
-    MG_MODE_GAME_OVER        = 0x03,
-    MG_MODE_ENDING           = 0x04
+    MG_MODE_ATTRACT_DEMO_ENTER = 0x00,
+    MG_MODE_TITLE_SCREEN       = 0x01,
+    MG_MODE_ATTRACT_DEMO_TICK  = 0x02,
+    MG_MODE_START_OR_CONTINUE  = 0x03,
+    MG_MODE_TITLE_SUBMODE      = 0x04,
+    MG_MODE_GAMEPLAY_OR_PAUSE  = 0x05,
+    MG_MODE_GAME_OVER_SUBMODE  = 0x06,
+    MG_MODE_INTRO_CUTSCENE     = 0x07,
+    MG_MODE_ROOM_ENTRY         = 0x08,
+    MG_MODE_PASSWORD_SCREEN    = 0x09
 } MgGameMode;
+
+/* Boot, room, menu & SFX constants shared by core reset/input handlers */
+#define MG_ROOM_PENDING_NONE        0xFFu /* Sentinel: no room transition queued */
+#define MG_ROOM_INITIAL             0x00u /* Opening dock/boot room index */
+#define MG_TITLE_MENU_OPTION_COUNT  0x02u /* Title choices: Start vs Password */
+#define MG_SFX_SILENCE_INIT         0x00u /* Audio reset/silence command */
+#define MG_SFX_TITLE_CURSOR_MOVE    0x33u /* Title screen cursor toggle SFX */
 
 /* Gameplay sub-state in ZP $2C (dispatched by sub_d7ce jump table) */
 typedef enum MgPlaySubState {
@@ -137,5 +149,8 @@ typedef struct MgInventoryState {
 typedef struct MgResetSignature {
     uint8_t magic[16]; /* +0x00: $07F0-$07FF initialized to 0xF0..0xFF at $C031 */
 } MgResetSignature; /* 0x10 (16 bytes) */
+
+/* Player action state threshold used by menu override rooms */
+#define MG_PLAYER_STATE_MENU_OVERRIDE   0x15u   /* Action state enabling menu text upload */
 
 #endif /* MG_SCHEMAS_MG_PLAYER_H */

@@ -61,10 +61,10 @@ _SYNTH_GLOBALS = "".join([
 _SYNTH_FUNCS = "\n".join((
     "void vec_reset(void);", "void vec_nmi_handler(void);", "void unrom_select_bank_0(void);",
     "void unrom_select_bank_6(void);", "void unrom_restore_active_bank(void);", "void binary_to_bcd_zp80(void);",
-    "void mg_b034_hud_init_vram_queue_header(void);", "void mg_b034_update_bridge_platforms_and_fall_check(void);",
-    "void mg_b034_set_timer_state_67(u8 v);", "void mg_b034_tick_countdown_timer_and_hud(void);",
-    "u8 mg_fxa_tick_state_timer(void);", "void mg_fxa_enter_game_mode(u8 m);",
-    "void mg_fxa_advance_game_mode(void);", "void mg_b56_audio_sync_pause_mute(void);", "void mg_b56_audio_ramp_dmc_dac(void);",
+    "void hud_init_vram_queue_header(void);", "void update_bridge_platforms_and_fall_check(void);",
+    "void set_timer_state_67(u8 v);", "void tick_countdown_timer_and_hud(void);",
+    "u8 tick_state_timer(void);", "void enter_game_mode(u8 m);",
+    "void advance_game_mode(void);", "void audio_sync_pause_mute(void);", "void audio_ramp_dmc_dac(void);",
 )) + "\n"
 
 
@@ -97,8 +97,8 @@ def _probe_target(zig: Path, env: dict[str, str], work_dir: Path) -> str:
 
 
 def generate_globals_defs(globals_h: Path, dst_c: Path) -> int:
-    """Emit zero-initialized definitions for every extern data declaration in metalgear_globals.h."""
-    lines = ['#include "metalgear_globals.h"\n']
+    """Emit zero-initialized definitions for every extern data declaration in ironframe_globals.h."""
+    lines = ['#include "ironframe_globals.h"\n']
     for raw in globals_h.read_text(encoding="utf-8").splitlines():
         if m := EXTERN_DECL_RE.match(raw):
             decl = m.group(1).strip()
@@ -111,7 +111,7 @@ def generate_globals_defs(globals_h: Path, dst_c: Path) -> int:
 
 def generate_host_stubs(functions_h: Path, compat_h: Path, defined_syms: set[str], dst_c: Path) -> int:
     """Emit synthetic fallback definitions for offline unit tests (unused in full 26-TU live links)."""
-    lines = ['#include "metalgear_functions.h"\n']
+    lines = ['#include "ironframe_functions.h"\n']
     if compat_h.is_file() and "halt_baddata" in compat_h.read_text(encoding="utf-8", errors="replace"):
         lines.append("void halt_baddata(void) {}\n")
     count = 0
@@ -132,7 +132,7 @@ def generate_host_stubs(functions_h: Path, compat_h: Path, defined_syms: set[str
 
 
 def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], readable_dir: Path, work_dir: Path) -> tuple[str, int, int, int, list[str]]:
-    """Compile all 26 readable/*.c translation units and archive libmetal_gear_d4.a."""
+    """Compile all 26 readable/*.c translation units and archive libironframe_d4.a."""
     target = _probe_target(zig, env, work_dir)
     obj_dir = work_dir / "build" / "le16" / "obj"
     obj_dir.mkdir(parents=True, exist_ok=True)
@@ -148,7 +148,7 @@ def run_pass1_archive(zig: Path, env: dict[str, str], c_files: list[Path], reada
         if rc == 0:
             objs.append(obj)
             compiled_c += 1
-    arch = work_dir / "build" / "le16" / "libmetal_gear_d4.a"
+    arch = work_dir / "build" / "le16" / "libironframe_d4.a"
     arch.unlink(missing_ok=True)
     if objs and errors == 0:
         rc_a, _, _, err_a = _run_zig(zig, env, ["ar", "rcs", str(arch), *(str(o) for o in objs)])
@@ -206,11 +206,11 @@ def _run_offline_synthetic(zig: Path, zig_ver: str, host_target: str, out_dir: P
         env, inc = _zig_env(work), work / "synth_inc"
         target = _probe_target(zig, env, work)
         inc.mkdir(parents=True, exist_ok=True)
-        (inc / "metalgear_types.h").write_text(_SYNTH_TYPES_H, encoding="utf-8")
-        (inc / "metalgear_globals.h").write_text('#pragma once\n#include "metalgear_types.h"\n' + _SYNTH_GLOBALS, encoding="utf-8")
-        (inc / "metalgear_functions.h").write_text('#pragma once\n#include "metalgear_types.h"\n' + _SYNTH_FUNCS, encoding="utf-8")
+        (inc / "ironframe_types.h").write_text(_SYNTH_TYPES_H, encoding="utf-8")
+        (inc / "ironframe_globals.h").write_text('#pragma once\n#include "ironframe_types.h"\n' + _SYNTH_GLOBALS, encoding="utf-8")
+        (inc / "ironframe_functions.h").write_text('#pragma once\n#include "ironframe_types.h"\n' + _SYNTH_FUNCS, encoding="utf-8")
         stubs_c = work / "synth_stubs.c"
-        generate_host_stubs(inc / "metalgear_functions.h", inc / "none.h", set(), stubs_c)
+        generate_host_stubs(inc / "ironframe_functions.h", inc / "none.h", set(), stubs_c)
         errs, wrns, checks, tus = 0, 0, [], [*harness_c, stubs_c]
         for src in tus:
             rc, e, w, err = _run_zig(zig, env, ["cc", "-target", host_target, *synth_flags, "-I", str(inc), "-I", str(harness_dir), "-c", str(src), "-o", str(work / f"{src.stem}.o")])
@@ -241,7 +241,7 @@ def main() -> int:
     paths = resolve_paths(data_dir=args.data_dir)
     extracted_dir = paths.standalone_dir / "extracted"
     if not args.offline_synthetic:
-        missing = [lbl for p, lbl in ((paths.readable_dir / "include" / "metalgear_globals.h", "readable/include/metalgear_globals.h"), (extracted_dir / "PRG_FIXED_07.prg", "standalone/extracted/PRG_FIXED_07.prg")) if not p.is_file()]
+        missing = [lbl for p, lbl in ((paths.readable_dir / "include" / "ironframe_globals.h", "readable/include/ironframe_globals.h"), (extracted_dir / "PRG_FIXED_07.prg", "standalone/extracted/PRG_FIXED_07.prg")) if not p.is_file()]
         if missing:
             payload = missing_media_payload(paths.corpus_root, missing, "Required readable C tree or extracted PRGs missing.")
             write_json_log(args.log_dir, "build_and_verify_d4", payload)
@@ -261,7 +261,7 @@ def main() -> int:
         parity_ok, t_pass, t_tot, tests, p2_errs, p2_wrns, p2_diags = run_pass2_host(zig, env, host_target, c_files, paths.readable_dir, extracted_dir, work_dir)
     tot_errs, tot_wrns = p1_errs + p2_errs, p1_wrns + p2_wrns
     s4_ok = tot_errs == 0 and tot_wrns == 0 and tell_count == 0 and parity_ok and compiled_c == len(c_files) and len(c_files) > 0
-    d4_report = _build_d4_report(target, host_target, zig_ver, STRICT_D4_FLAGS, len(c_files), compiled_c, "work/build/le16/libmetal_gear_d4.a", tot_errs, tot_wrns, tell_count, s4_ok, t_pass, t_tot, tests)
+    d4_report = _build_d4_report(target, host_target, zig_ver, STRICT_D4_FLAGS, len(c_files), compiled_c, "work/build/le16/libironframe_d4.a", tot_errs, tot_wrns, tell_count, s4_ok, t_pass, t_tot, tests)
     s4_report = {"schemaVersion": 2, "gameId": GAME_ID, "generatedAtUtc": d4_report["generatedAtUtc"], "isPassed": s4_ok, "compilerErrorCount": tot_errs, "compilerWarningCount": tot_wrns, "assertionsPassedCount": t_pass, "assertionsTotalCount": t_tot, "checks": tests}
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "d4_build_report.json").write_text(json.dumps(d4_report, indent=2) + "\n", encoding="utf-8")

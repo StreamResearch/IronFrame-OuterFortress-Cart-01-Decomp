@@ -2,7 +2,7 @@
 /* @purpose: RP2C02 PPU register/VRAM emulation, RP2A03 APU/joypad callbacks for compiled D4 C. */
 #include <string.h>
 
-#include "metalgear_globals.h"
+#include "ironframe_globals.h"
 #include "nes_bus.h"
 
 static uint16_t nt_map(const NesBus *bus, uint16_t addr) {

@@ -17,7 +17,7 @@ This manual defines the recovered C11 type system, 6502 memory map, cartridge he
 
 ## 1. Recovered Type System (`Dev/schemas/types/*.h`)
 
-[spec_coverage.json](../schemas/spec_coverage.json) (`schemaVersion: 2`) records `definedStructCount: 22`, `definedEnumCount: 22`, and `unresolvedFieldCount: 0` across [metalgear_types.h](../schemas/metalgear_types.h) (`14` lines, defining `nes_addr_t` and including all `4` domain type headers):
+[spec_coverage.json](../schemas/spec_coverage.json) (`schemaVersion: 2`) records `definedStructCount: 22`, `definedEnumCount: 22`, and `unresolvedFieldCount: 0` across [ironframe_types.h](../schemas/ironframe_types.h) (`14` lines, defining `nes_addr_t` and including all `4` domain type headers):
 
 | Header | Lines | Target Scope |
 | :--- | ---: | :--- |
@@ -26,13 +26,13 @@ This manual defines the recovered C11 type system, 6502 memory map, cartridge he
 | [mg_world.h](../schemas/types/mg_world.h) | `99` | Actor Structure-of-Arrays slots, room/building/floor IDs, doors/elevators, guard AI & collision state |
 | [mg_audio.h](../schemas/types/mg_audio.h) | `95` | 6-channel sound driver slots, sequencer parse state, note/envelope timers, control opcodes |
 
-Inside `Corpus/readable/include/`, these type headers (including `D4` placeholder-free renames in `mg_player.h` — `player_status_mask`, `*_zp72..76` — and `nes_hardware.h` — `unused_reg_4009_pad`, `unused_reg_400d_pad`) combine with `metalgear_globals.h` (backing `u8 g_nes_wram[2048]` 1:1 hardware SRAM, `g_*` semantic WRAM/ROM defines covering all `516` entries in `globals_map.json`, and `0` raw Ghidra externs), `metalgear_functions.h` (including `8` synthesized `D3` adapters and `9` sub-entry prototypes with clean `factor` / `table_index` parameters), and clean `ghidra_compat.h` (`s8..u64` fixed-width freestanding scalar aliases inside `#ifndef GHIDRA_COMPAT_FIXED_INTS`, zero P-code macros; `8` headers total incl. `types/`) to support 16-bit freestanding C11 parity builds across all `26` `D4_CleanSource` C modules under `-Wall -Wextra -Wno-unused-parameter`.
+Inside `Corpus/readable/include/`, these type headers (including `D4` placeholder-free renames in `mg_player.h` — `player_status_mask`, `*_zp72..76` — and `nes_hardware.h` — `unused_reg_4009_pad`, `unused_reg_400d_pad`) combine with `ironframe_globals.h` (backing `u8 g_nes_wram[2048]` 1:1 hardware SRAM, `g_*` semantic WRAM/ROM defines covering all `516` entries in `globals_map.json`, and `0` raw Ghidra externs), `ironframe_functions.h` (including `8` synthesized `D3` adapters and `9` sub-entry prototypes with clean `factor` / `table_index` parameters), and clean `ghidra_compat.h` (`s8..u64` fixed-width freestanding scalar aliases inside `#ifndef GHIDRA_COMPAT_FIXED_INTS`, zero P-code macros; `8` headers total incl. `types/`) to support 16-bit freestanding C11 parity builds across all `26` `D4_CleanSource` C modules under `-Wall -Wextra -Wno-unused-parameter`.
 
 ---
 
 ## 2. Mapped 6502 Address-Space Globals (`2,324 / 2,324`)
 
-[globals_map.json](../schemas/globals_map.json) and [globals_index.json](../schemas/globals_index.json) classify every global symbol (`100%` of `2,324` referenced labels) across `10` hardware and ROM address bands (augmented by `22` override entries in `d3_symbol_overrides.json`, deduplicated into `20` unique `g_*` declarations in `metalgear_globals.h`):
+[globals_map.json](../schemas/globals_map.json) and [globals_index.json](../schemas/globals_index.json) classify every global symbol (`100%` of `2,324` referenced labels) across `10` hardware and ROM address bands (augmented by `22` override entries in `d3_symbol_overrides.json`, deduplicated into `20` unique `g_*` declarations in `ironframe_globals.h`):
 
 | Address Range | Memory Region | Mapped Globals | Notes |
 | :--- | :--- | ---: | :--- |

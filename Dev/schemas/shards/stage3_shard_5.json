@@ -3,7 +3,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b7ea",
     "ghidra_name": "FUN_b7ea",
-    "name": "mg_b56_transceiver_wait_confirm",
+    "name": "transceiver_wait_confirm",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -14,7 +14,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b81f",
     "ghidra_name": "FUN_b81f",
-    "name": "mg_b56_transceiver_clear_dialog_row",
+    "name": "transceiver_clear_dialog_row",
     "return_type": "void",
     "params": [
       {
@@ -30,7 +30,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b8d0",
     "ghidra_name": "FUN_b8d0",
-    "name": "mg_b56_transceiver_update_freq_hud",
+    "name": "transceiver_update_freq_hud",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -41,7 +41,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b95e",
     "ghidra_name": "FUN_b95e",
-    "name": "mg_b56_transceiver_draw_border_col",
+    "name": "transceiver_draw_border_col",
     "return_type": "uint8_t",
     "params": [],
     "domain": "bank_05",
@@ -52,7 +52,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf3b",
     "ghidra_name": "FUN_bf3b",
-    "name": "mg_b56_ending_play_second_call",
+    "name": "ending_play_second_call",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -63,7 +63,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf60",
     "ghidra_name": "FUN_bf60",
-    "name": "mg_b56_ending_fadeout_tick",
+    "name": "ending_fadeout_tick",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -74,7 +74,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf67",
     "ghidra_name": "FUN_bf67",
-    "name": "mg_b56_ending_fadeout_step",
+    "name": "ending_fadeout_step",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -85,7 +85,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b658",
     "ghidra_name": "FUN_b658",
-    "name": "mg_b56_transceiver_state_dispatch",
+    "name": "transceiver_state_dispatch",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -96,7 +96,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b66e",
     "ghidra_name": "FUN_b66e",
-    "name": "mg_b56_transceiver_clear_and_reply",
+    "name": "transceiver_clear_and_reply",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -107,7 +107,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000be6a",
     "ghidra_name": "FUN_be6a",
-    "name": "mg_b56_ending_sequence_dispatch",
+    "name": "ending_sequence_dispatch",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -118,7 +118,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bee7",
     "ghidra_name": "FUN_bee7",
-    "name": "mg_b56_ending_wait_before_scan",
+    "name": "ending_wait_before_scan",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -129,7 +129,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf28",
     "ghidra_name": "FUN_bf28",
-    "name": "mg_b56_ending_sweep_freq_to_78",
+    "name": "ending_sweep_freq_to_78",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -140,7 +140,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b6bb",
     "ghidra_name": "FUN_b6bb",
-    "name": "mg_b56_transceiver_match_call",
+    "name": "transceiver_match_call",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -151,7 +151,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b79a",
     "ghidra_name": "FUN_b79a",
-    "name": "mg_b56_transceiver_stream_dialog",
+    "name": "transceiver_stream_dialog",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -162,7 +162,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf17",
     "ghidra_name": "FUN_bf17",
-    "name": "mg_b56_ending_delay_and_clear",
+    "name": "ending_delay_and_clear",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -173,7 +173,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf3f",
     "ghidra_name": "FUN_bf3f",
-    "name": "mg_b56_ending_start_epilogue_bgm",
+    "name": "ending_start_epilogue_bgm",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -184,7 +184,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b686",
     "ghidra_name": "FUN_b686",
-    "name": "mg_b56_transceiver_auto_call_wait",
+    "name": "transceiver_auto_call_wait",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -195,7 +195,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b83a",
     "ghidra_name": "FUN_b83a",
-    "name": "mg_b56_transceiver_fill_vram_tail",
+    "name": "transceiver_fill_vram_tail",
     "return_type": "void",
     "params": [
       {
@@ -211,7 +211,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000b8f9",
     "ghidra_name": "FUN_b8f9",
-    "name": "mg_b56_transceiver_init_screen",
+    "name": "transceiver_init_screen",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -222,7 +222,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000beff",
     "ghidra_name": "FUN_beff",
-    "name": "mg_b56_ending_play_first_call",
+    "name": "ending_play_first_call",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -233,7 +233,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bf4f",
     "ghidra_name": "FUN_bf4f",
-    "name": "mg_b56_ending_play_final_call",
+    "name": "ending_play_final_call",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -244,7 +244,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000be87",
     "ghidra_name": "FUN_be87",
-    "name": "mg_b56_ending_init_sequence",
+    "name": "ending_init_sequence",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -255,7 +255,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000be9a",
     "ghidra_name": "FUN_be9a",
-    "name": "mg_b56_ending_animate_explosion",
+    "name": "ending_animate_explosion",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -266,7 +266,7 @@
     "program": "BANK_05.prg",
     "address": "0x0000bed5",
     "ghidra_name": "FUN_bed5",
-    "name": "mg_b56_ending_open_transceiver",
+    "name": "ending_open_transceiver",
     "return_type": "void",
     "params": [],
     "domain": "bank_05",
@@ -277,7 +277,7 @@
     "program": "BANK_06.prg",
     "address": "0x00008188",
     "ghidra_name": "FUN_8188",
-    "name": "mg_b56_elevator_check_room_entry",
+    "name": "elevator_check_room_entry",
     "return_type": "void",
     "params": [],
     "domain": "core",
@@ -288,7 +288,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009295",
     "ghidra_name": "FUN_9295",
-    "name": "mg_b56_audio_backup_pause_state",
+    "name": "audio_backup_pause_state",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -299,7 +299,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009322",
     "ghidra_name": "FUN_9322",
-    "name": "mg_b56_audio_ramp_dmc_dac",
+    "name": "audio_ramp_dmc_dac",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -310,7 +310,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009449",
     "ghidra_name": "FUN_9449",
-    "name": "mg_b56_audio_check_note_release",
+    "name": "audio_check_note_release",
     "return_type": "void",
     "params": [
       {
@@ -326,7 +326,7 @@
     "program": "BANK_06.prg",
     "address": "0x000094ea",
     "ghidra_name": "FUN_94ea",
-    "name": "mg_b56_audio_dispatch_seq_mode",
+    "name": "audio_dispatch_seq_mode",
     "return_type": "void",
     "params": [
       {
@@ -342,7 +342,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000969a",
     "ghidra_name": "FUN_969a",
-    "name": "mg_b56_audio_advance_seq_ptr",
+    "name": "audio_advance_seq_ptr",
     "return_type": "void",
     "params": [
       {
@@ -362,7 +362,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000985b",
     "ghidra_name": "FUN_985b",
-    "name": "mg_b56_audio_trigger_sfx_slot1",
+    "name": "audio_trigger_sfx_slot1",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -373,7 +373,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009866",
     "ghidra_name": "FUN_9866",
-    "name": "mg_b56_audio_calc_gate_duration",
+    "name": "audio_calc_gate_duration",
     "return_type": "uint8_t",
     "params": [
       {
@@ -393,7 +393,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009891",
     "ghidra_name": "FUN_9891",
-    "name": "mg_b56_audio_load_seq_ptr",
+    "name": "audio_load_seq_ptr",
     "return_type": "void",
     "params": [
       {
@@ -409,7 +409,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000989e",
     "ghidra_name": "FUN_989e",
-    "name": "mg_b56_audio_read_branch_ptr",
+    "name": "audio_read_branch_ptr",
     "return_type": "void",
     "params": [
       {
@@ -429,7 +429,7 @@
     "program": "BANK_06.prg",
     "address": "0x000098ab",
     "ghidra_name": "FUN_98ab",
-    "name": "mg_b56_audio_check_sfx_override",
+    "name": "audio_check_sfx_override",
     "return_type": "uint8_t",
     "params": [
       {
@@ -449,7 +449,7 @@
     "program": "BANK_06.prg",
     "address": "0x000098d8",
     "ghidra_name": "FUN_98d8",
-    "name": "mg_b56_audio_reset_apu_channels",
+    "name": "audio_reset_apu_channels",
     "return_type": "uint8_t",
     "params": [],
     "domain": "bank_06",
@@ -460,7 +460,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000993b",
     "ghidra_name": "FUN_993b",
-    "name": "mg_b56_audio_apu_write_delay",
+    "name": "audio_apu_write_delay",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -471,7 +471,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009a96",
     "ghidra_name": "FUN_9a96",
-    "name": "mg_b56_audio_trigger_dmc_sample",
+    "name": "audio_trigger_dmc_sample",
     "return_type": "uint8_t",
     "params": [
       {
@@ -491,7 +491,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009202",
     "ghidra_name": "FUN_9202",
-    "name": "mg_b56_audio_write_pulse_regs",
+    "name": "audio_write_pulse_regs",
     "return_type": "void",
     "params": [
       {
@@ -511,7 +511,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000920b",
     "ghidra_name": "FUN_920b",
-    "name": "mg_b56_audio_write_pulse_active",
+    "name": "audio_write_pulse_active",
     "return_type": "void",
     "params": [
       {
@@ -531,7 +531,7 @@
     "program": "BANK_06.prg",
     "address": "0x000093ef",
     "ghidra_name": "FUN_93ef",
-    "name": "mg_b56_audio_step_volume_env",
+    "name": "audio_step_volume_env",
     "return_type": "void",
     "params": [
       {
@@ -547,7 +547,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009484",
     "ghidra_name": "FUN_9484",
-    "name": "mg_b56_audio_step_vibrato",
+    "name": "audio_step_vibrato",
     "return_type": "void",
     "params": [
       {
@@ -563,7 +563,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009946",
     "ghidra_name": "FUN_9946",
-    "name": "mg_b56_audio_write_apu_ctrl",
+    "name": "audio_write_apu_ctrl",
     "return_type": "void",
     "params": [
       {
@@ -583,7 +583,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009956",
     "ghidra_name": "FUN_9956",
-    "name": "mg_b56_audio_silence_all_channels",
+    "name": "audio_silence_all_channels",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -594,7 +594,7 @@
     "program": "BANK_06.prg",
     "address": "0x000099bb",
     "ghidra_name": "FUN_99bb",
-    "name": "mg_b56_audio_init_track_channels",
+    "name": "audio_init_track_channels",
     "return_type": "uint8_t",
     "params": [
       {
@@ -614,7 +614,7 @@
     "program": "BANK_06.prg",
     "address": "0x00008d34",
     "ghidra_name": "FUN_8d34",
-    "name": "mg_b56_actor_spawn_alert_icon",
+    "name": "actor_spawn_alert_icon",
     "return_type": "void",
     "params": [
       {
@@ -630,7 +630,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000927c",
     "ghidra_name": "FUN_927c",
-    "name": "mg_b56_audio_restore_pulse2",
+    "name": "audio_restore_pulse2",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -641,7 +641,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009382",
     "ghidra_name": "FUN_9382",
-    "name": "mg_b56_audio_update_channel",
+    "name": "audio_update_channel",
     "return_type": "void",
     "params": [
       {
@@ -657,7 +657,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000940d",
     "ghidra_name": "FUN_940d",
-    "name": "mg_b56_audio_apply_attenuation",
+    "name": "audio_apply_attenuation",
     "return_type": "void",
     "params": [
       {
@@ -677,7 +677,7 @@
     "program": "BANK_06.prg",
     "address": "0x00009860",
     "ghidra_name": "FUN_9860",
-    "name": "mg_b56_audio_trigger_sfx_slot2",
+    "name": "audio_trigger_sfx_slot2",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -688,7 +688,7 @@
     "program": "BANK_06.prg",
     "address": "0x0000922b",
     "ghidra_name": "FUN_922b",
-    "name": "mg_b56_audio_sync_pause_mute",
+    "name": "audio_sync_pause_mute",
     "return_type": "void",
     "params": [],
     "domain": "bank_06",
@@ -699,7 +699,7 @@
     "program": "BANK_06.prg",
     "address": "0x000097dc",
     "ghidra_name": "FUN_97dc",
-    "name": "mg_b56_audio_setup_note_timing",
+    "name": "audio_setup_note_timing",
     "return_type": "void",
     "params": [
       {
@@ -719,7 +719,7 @@
     "program": "BANK_06.prg",
     "address": "0x000095e4",
     "ghidra_name": "FUN_95e4",
-    "name": "mg_b56_audio_play_bgm_note",
+    "name": "audio_play_bgm_note",
     "return_type": "void",
     "params": [
       {
@@ -739,7 +739,7 @@
     "program": "BANK_06.prg",
     "address": "0x000094ed",
     "ghidra_name": "FUN_94ed",
-    "name": "mg_b56_audio_parse_seq_event",
+    "name": "audio_parse_seq_event",
     "return_type": "void",
     "params": [
       {
@@ -759,7 +759,7 @@
     "program": "BANK_06.prg",
     "address": "0x000096e4",
     "ghidra_name": "FUN_96e4",
-    "name": "mg_b56_audio_exec_control_opcode",
+    "name": "audio_exec_control_opcode",
     "return_type": "void",
     "params": [
       {

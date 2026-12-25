@@ -96,17 +96,17 @@ def _emit_headers_and_configs(src_dir: Path, out_dir: Path, schemas_dir: Path, c
         shutil.copytree(types_src, inc_out / "types", dirs_exist_ok=True)
     elif (src_dir / "include/types").is_dir():
         shutil.copytree(src_dir / "include/types", inc_out / "types", dirs_exist_ok=True)
-    mt_src = schemas_dir / "metalgear_types.h" if (schemas_dir / "metalgear_types.h").is_file() else src_dir / "include/metalgear_types.h"
+    mt_src = schemas_dir / "ironframe_types.h" if (schemas_dir / "ironframe_types.h").is_file() else src_dir / "include/ironframe_types.h"
     if mt_src.is_file():
-        shutil.copy2(mt_src, inc_out / "metalgear_types.h")
+        shutil.copy2(mt_src, inc_out / "ironframe_types.h")
     (inc_out / "ghidra_compat.h").write_text(_GHIDRA_COMPAT_D4, encoding="utf-8")
-    mg_src = src_dir / "include/metalgear_globals.h"
+    mg_src = src_dir / "include/ironframe_globals.h"
     if mg_src.is_file():
         mg_txt = re.sub(r"^/\* D3 mapped globals[^\n]*\*/\s*", "", mg_src.read_text(encoding="utf-8"))
         extra = "".join(f"extern {decl};\n" for decl in ("uint8_t g_actor_soa_ram[128]", "uint8_t g_apu_mmio_regs[24]") if decl not in mg_txt)
         hdr = "/* @module: IronFrame.NES.Globals */\n/* @purpose: Extern declarations for mapped NES WRAM, RAM, and MMIO symbols. */\n"
-        (inc_out / "metalgear_globals.h").write_text(hdr + mg_txt + ("\n" + extra if extra else ""), encoding="utf-8")
-    mf_src = src_dir / "include/metalgear_functions.h"
+        (inc_out / "ironframe_globals.h").write_text(hdr + mg_txt + ("\n" + extra if extra else ""), encoding="utf-8")
+    mf_src = src_dir / "include/ironframe_functions.h"
     if mf_src.is_file():
         lines = []
         for ln in mf_src.read_text(encoding="utf-8").splitlines():
@@ -115,7 +115,7 @@ def _emit_headers_and_configs(src_dir: Path, out_dir: Path, schemas_dir: Path, c
                     ln = re.sub(r"^[^;]+;", sig + ";", ln)
             lines.append(_norm_proto_types(ln))
         hdr = "/* @module: IronFrame.NES.Functions */\n/* @purpose: Clean-room ANSI-C function prototypes across core and overlay modules. */\n"
-        (inc_out / "metalgear_functions.h").write_text(hdr + "\n".join(lines) + "\n", encoding="utf-8")
+        (inc_out / "ironframe_functions.h").write_text(hdr + "\n".join(lines) + "\n", encoding="utf-8")
     out_posix = out_dir.resolve().as_posix()
     flags_yaml = "\n".join(f"    - {f}" for f in ("-target", "msp430-unknown-none-elf", *STRICT_D4_FLAGS, f"-I{out_posix}/include"))
     (out_dir / ".clangd").write_text(f"CompileFlags:\n  Add:\n{flags_yaml}\nIndex:\n  Background: Build\nHover:\n  ShowAKA: Yes\n", encoding="utf-8")
@@ -224,9 +224,9 @@ def _run_offline_synthetic(out_dir: Path, rewrites_dir: Path | None, scripts_dir
     inc = out_dir / "include"
     inc.mkdir(parents=True, exist_ok=True)
     (inc / "ghidra_compat.h").write_text(_GHIDRA_COMPAT_D4, encoding="utf-8")
-    (inc / "metalgear_types.h").write_text("/* @module: IronFrame.NES.Types */\n#pragma once\n#include \"ghidra_compat.h\"\n", encoding="utf-8")
-    (inc / "metalgear_globals.h").write_text("/* @module: IronFrame.NES.Globals */\n#pragma once\nextern uint8_t g_vram_transfer_queue[32];\n", encoding="utf-8")
-    (inc / "metalgear_functions.h").write_text("/* @module: IronFrame.NES.Functions */\n#pragma once\nu8 synthetic_tick(u8 slot);\n", encoding="utf-8")
+    (inc / "ironframe_types.h").write_text("/* @module: IronFrame.NES.Types */\n#pragma once\n#include \"ghidra_compat.h\"\n", encoding="utf-8")
+    (inc / "ironframe_globals.h").write_text("/* @module: IronFrame.NES.Globals */\n#pragma once\nextern uint8_t g_vram_transfer_queue[32];\n", encoding="utf-8")
+    (inc / "ironframe_functions.h").write_text("/* @module: IronFrame.NES.Functions */\n#pragma once\nu8 synthetic_tick(u8 slot);\n", encoding="utf-8")
     raw_fn = _load_syn_raw_block(scripts_dir)
     out_posix = out_dir.resolve().as_posix()
     flags_yaml = "\n".join(f"    - {f}" for f in ("-target", "msp430-unknown-none-elf", *STRICT_D4_FLAGS, f"-I{out_posix}/include"))
@@ -236,13 +236,13 @@ def _run_offline_synthetic(out_dir: Path, rewrites_dir: Path | None, scripts_dir
         cleaned, info = clean_function_block(raw_fn, {"g_zp_ptr0": 0x0080}, {"g_vram_transfer_queue"})
         mod = out_dir / "src/core/synthetic_mod.c"
         mod.parent.mkdir(parents=True, exist_ok=True)
-        mod.write_text("/* @module: IronFrame.NES.Synthetic */\n#include \"../../include/metalgear_types.h\"\n" + cleaned + "\n", encoding="utf-8")
+        mod.write_text("/* @module: IronFrame.NES.Synthetic */\n#include \"../../include/ironframe_types.h\"\n" + cleaned + "\n", encoding="utf-8")
         cdb.append({"directory": out_posix, "file": f"{out_posix}/src/core/synthetic_mod.c", "arguments": ["clang", *STRICT_D4_FLAGS, "-c", f"{out_posix}/src/core/synthetic_mod.c"]})
         syms.append({"addressHex": "0x00008000", "symbol": info["symbol"], "signature": info["signature"], "localRenames": info["localRenames"], "transformsApplied": info["transformsApplied"], "docstringSummary": "Processes a synthetic queue update.", "isZeroTellsVerified": True})
     else:
         mod = out_dir / "src/core/synthetic_decl.c"
         mod.parent.mkdir(parents=True, exist_ok=True)
-        mod.write_text("/* @module: IronFrame.NES.Synthetic */\n#include \"../../include/metalgear_types.h\"\nextern uint8_t g_vram_transfer_queue[32];\n", encoding="utf-8")
+        mod.write_text("/* @module: IronFrame.NES.Synthetic */\n#include \"../../include/ironframe_types.h\"\nextern uint8_t g_vram_transfer_queue[32];\n", encoding="utf-8")
         cdb.append({"directory": out_posix, "file": f"{out_posix}/src/core/synthetic_decl.c", "arguments": ["clang", *STRICT_D4_FLAGS, "-c", f"{out_posix}/src/core/synthetic_decl.c"]})
     (out_dir / "compile_commands.json").write_text(json.dumps(cdb, indent=2), encoding="utf-8")
     tells, detail = count_d4_craftsmanship_tells(out_dir)

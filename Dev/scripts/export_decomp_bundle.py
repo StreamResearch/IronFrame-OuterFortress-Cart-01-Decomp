@@ -36,12 +36,11 @@ _SKIP_EXTS = frozenset({".pyc", ".pyo", ".tmp"})
 _FORBIDDEN_PREFIXES = ("corpus/", "archive/", "dev/data/", "dev/logs/", ".git/", "dev/docs/plans/", "dev/docs/reports/", "dev/docs/tests/", "dev/docs/archive/", f"{_GHIDRA_PROJ}/")
 _FORBIDDEN_TOKENS = ("_".join(("ghidra", "psx", "ldr")), " ".join(("gnu", "general", "public", "license")), *(f"lib{s}.h" for s in ("gpu", "gte", "gs", "cd", "spu", "sn", "snd", "etc", "api")))
 _TRADEMARK_TOKENS = (
-    "kon" + "ami", "metal " + "gear", "metal" + "gear", "big " + "boss",
+    "kon" + "ami", "metal " + "gear", "metal" + "gear", "metal" + "_gear", "big " + "boss",
     "solid " + "sna" + "ke", "outer " + "heaven", "fox" + "hound", "schne" + "ider",
     "petro" + "vich", "jenni" + "fer",
 )
 _TRADEMARK_WORD_RE = re.compile(r"\b" + "sna" + r"ke\b", re.I)
-_PRESERVED_HDR_RE = re.compile(r"metal" + r"gear_(?:types|globals|functions)\.h", re.IGNORECASE)
 _WORKSTATION_RE = re.compile(r"[A-Za-z]:[/\\]+(?:Users|Projects|Programs|Python)", re.IGNORECASE)
 _PII_TOKEN, _FILE_URI_NEEDLE = "ja" + "nov", "file" + ":///"
 _C_STRIP_RE = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.DOTALL)
@@ -120,8 +119,7 @@ def _check_header_and_json_rules(norm: str, text: str, strict: bool, in_archive:
         if ext in (".json", ".py", ".h", ".c", ".md"):
             if _WORKSTATION_RE.search(text) or _FILE_URI_NEEDLE in text_low or _PII_TOKEN in text_low:
                 errs.append(f"workstation_path_leak:{norm}")
-            brand_txt = _PRESERVED_HDR_RE.sub("", text_low) if ext == ".py" else text_low
-            if any(tok in brand_txt for tok in _TRADEMARK_TOKENS) or _TRADEMARK_WORD_RE.search(brand_txt):
+            if any(tok in text_low or tok in norm_low for tok in _TRADEMARK_TOKENS) or _TRADEMARK_WORD_RE.search(text_low) or _TRADEMARK_WORD_RE.search(norm_low):
                 errs.append(f"trademark_token_leak:{norm}")
     return errs
 

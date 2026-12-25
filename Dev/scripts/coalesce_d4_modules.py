@@ -141,19 +141,19 @@ def _synth_trampoline_block(spec: dict[str, Any]) -> str:
 
 
 def rewrite_headers(inc_dir: Path, schemas: dict[str, Any]) -> None:
-    """Regenerate metalgear_globals.h and metalgear_functions.h with zero raw Ghidra aliases."""
+    """Regenerate ironframe_globals.h and ironframe_functions.h with zero raw Ghidra aliases."""
     ov, gmap = schemas["overrides"], schemas["globalsMap"]
     seen = {g["name"] for g in gmap}
     g_lines = [
-        '#pragma once\n#include "metalgear_types.h"\n', f"/* D3 mapped globals ({len(gmap)} mapped + deduplicated synthetic entries) */",
+        '#pragma once\n#include "ironframe_types.h"\n', f"/* D3 mapped globals ({len(gmap)} mapped + deduplicated synthetic entries) */",
         *[f"{_format_c_decl(g['c_type'], g['name'])} /* {g['address']} [{g['program_scope']}] */" for g in gmap],
     ]
     for ent in ov.get("syntheticGlobals") or []:
         if (nm := ent["mappedName"]) not in seen:
             seen.add(nm)
             g_lines.append(f"{_format_c_decl(ent['cType'], nm)} /* {ent['addressHex']} [{ent['programScope']}] */")
-    (inc_dir / "metalgear_globals.h").write_text("\n".join(g_lines) + "\n", encoding="utf-8", newline="\n")
-    fh_path, kept = inc_dir / "metalgear_functions.h", []
+    (inc_dir / "ironframe_globals.h").write_text("\n".join(g_lines) + "\n", encoding="utf-8", newline="\n")
+    fh_path, kept = inc_dir / "ironframe_functions.h", []
     for ln in fh_path.read_text(encoding="utf-8", errors="replace").splitlines():
         if "Cross-bank / raw" in ln or "D3 trampoline" in ln:
             break
@@ -223,7 +223,7 @@ def coalesce_tier_dir(src_dir: Path, dst_dir: Path, schemas_dir: Path) -> dict[s
             old_c.unlink()
     tramps = [t for t in (schemas["overrides"].get("trampolineDeclarations") or [])]
     sym_to_rel: dict[str, str] = {}
-    hdr = '#include "../../include/metalgear_types.h"\n#include "../../include/metalgear_globals.h"\n#include "../../include/metalgear_functions.h"\n\n'
+    hdr = '#include "../../include/ironframe_types.h"\n#include "../../include/ironframe_globals.h"\n#include "../../include/ironframe_functions.h"\n\n'
     for rel, blocks in sorted(grouped.items()):
         if not blocks:
             continue
@@ -258,8 +258,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(res, indent=2))
             return 0
     src_dir = args.src_dir.resolve() if args.src_dir else paths.readable_dir
-    if not (src_dir / "include" / "metalgear_globals.h").is_file() or not any(src_dir.rglob("*.c")):
-        payload = ncc.missing_media_payload(src_dir, ["readable/*.c", "readable/include/metalgear_globals.h"], "Source readable C tree missing.")
+    if not (src_dir / "include" / "ironframe_globals.h").is_file() or not any(src_dir.rglob("*.c")):
+        payload = ncc.missing_media_payload(src_dir, ["readable/*.c", "readable/include/ironframe_globals.h"], "Source readable C tree missing.")
         ncc.write_json_log(args.log_dir, "coalesce_d4_modules", payload)
         print(json.dumps(payload, indent=2))
         return 2

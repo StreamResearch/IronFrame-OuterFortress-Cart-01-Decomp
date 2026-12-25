@@ -8,9 +8,9 @@
 
 | Folder / File | Purpose | Count / Notes |
 | :--- | :--- | :--- |
-| `Corpus/readable/include/metalgear_types.h` | Root type umbrella (`ghidra_compat.h` + `nes_hardware.h`, `mg_player.h`, `mg_world.h`, `mg_audio.h`) | `22` structs, `22` enums (`D4` clean fields) |
-| `Corpus/readable/include/metalgear_globals.h` | Typed `extern` declarations from [globals_map.json](../../schemas/globals_map.json) + deduplicated overrides ([d3_symbol_overrides.json](../../schemas/d3_symbol_overrides.json)) | `2,344` mapped `extern`s (`0` raw) |
-| `Corpus/readable/include/metalgear_functions.h` | Typed prototypes across all `499` catalog functions + `8` `D3` adapters + `9` sub-entry prototypes (`factor`, `table_index`) | `0` raw `FUN_*`/`func_0x*` |
+| `Corpus/readable/include/ironframe_types.h` | Root type umbrella (`ghidra_compat.h` + `nes_hardware.h`, `mg_player.h`, `mg_world.h`, `mg_audio.h`) | `22` structs, `22` enums (`D4` clean fields) |
+| `Corpus/readable/include/ironframe_globals.h` | Typed `extern` declarations from [globals_map.json](../../schemas/globals_map.json) + deduplicated overrides ([d3_symbol_overrides.json](../../schemas/d3_symbol_overrides.json)) | `2,344` mapped `extern`s (`0` raw) |
+| `Corpus/readable/include/ironframe_functions.h` | Typed prototypes across all `499` catalog functions + `8` `D3` adapters + `9` sub-entry prototypes (`factor`, `table_index`) | `0` raw `FUN_*`/`func_0x*` |
 | `Corpus/readable/include/ghidra_compat.h` | Clean fixed-width freestanding scalar typedefs (`s8..u64` inside `#ifndef GHIDRA_COMPAT_FIXED_INTS`; `0` P-code macros) | Generated (`D4_CleanSource`) |
 | `Corpus/readable/src/core/*.c` | Zero-tell `D4_CleanSource` fixed PRG bank (`PRG_FIXED_07.prg`, `$C000–$FFFF`) domain C11 modules | `246` funcs (+`8` adapters) / `10` modules (`0` warns) |
 | `Corpus/readable/overlays/BANK_00.prg/ .. BANK_06.prg/` | Zero-tell `D4_CleanSource` switchable `$8000–$BFFF` UNROM bank (`BANK_00`..`BANK_06`) domain C11 modules | `253` funcs / `16` modules (`0` warns) |

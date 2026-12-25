@@ -61,9 +61,9 @@ class TestTiersAndCoalesce(unittest.TestCase):
             for sub in ("include", "src/core", "overlays/BANK_03.prg"):
                 (src / sub).mkdir(parents=True, exist_ok=True)
             (src / "include" / "ghidra_compat.h").write_text("#pragma once\n#include <stdint.h>\ntypedef uint8_t byte;\n", encoding="utf-8")
-            (src / "include" / "metalgear_types.h").write_text('#pragma once\n#include "ghidra_compat.h"\n', encoding="utf-8")
-            (src / "include" / "metalgear_globals.h").write_text('#pragma once\nextern uint8_t DAT_0740;\n', encoding="utf-8")
-            (src / "include" / "metalgear_functions.h").write_text(
+            (src / "include" / "ironframe_types.h").write_text('#pragma once\n#include "ghidra_compat.h"\n', encoding="utf-8")
+            (src / "include" / "ironframe_globals.h").write_text('#pragma once\nextern uint8_t DAT_0740;\n', encoding="utf-8")
+            (src / "include" / "ironframe_functions.h").write_text(
                 '#pragma once\nvoid unrom_restore_active_bank(void);\n/* Cross-bank / raw */\nvoid FUN_99a8(byte s);\n',
                 encoding="utf-8",
             )
@@ -73,8 +73,8 @@ class TestTiersAndCoalesce(unittest.TestCase):
                 encoding="utf-8",
             )
             (src / "overlays/BANK_03.prg/bank_03_01.c").write_text(
-                '/** @address 0x0000be73 */\n// Function: mg_b034_bank03_check_room_radio_triggers @ 0x0000be73\n'
-                'void mg_b034_bank03_check_room_radio_triggers(void) { FUN_99a8(1); FUN_f5ac(0); }\n',
+                '/** @address 0x0000be73 */\n// Function: bank03_check_room_radio_triggers @ 0x0000be73\n'
+                'void bank03_check_room_radio_triggers(void) { FUN_99a8(1); FUN_f5ac(0); }\n',
                 encoding="utf-8",
             )
             res = coal.coalesce_tier_dir(src, dst, PROJECT_ROOT / "Dev" / "schemas")
@@ -84,9 +84,9 @@ class TestTiersAndCoalesce(unittest.TestCase):
             core_u = (dst / "src/core/core_unrom_and_math.c").read_text(encoding="utf-8")
             for tramp in self.schemas["overrides"]["trampolineDeclarations"]:
                 self.assertIn(tramp["name"], core_u)
-            fh = (dst / "include/metalgear_functions.h").read_text(encoding="utf-8")
+            fh = (dst / "include/ironframe_functions.h").read_text(encoding="utf-8")
             self.assertNotIn("FUN_99a8", fh)
-            gh = (dst / "include/metalgear_globals.h").read_text(encoding="utf-8")
+            gh = (dst / "include/ironframe_globals.h").read_text(encoding="utf-8")
             self.assertIn("g_b03_rom_tbl_bf00", gh)
 
     def test_materialize_offline_synthetic_and_missing_media(self) -> None:
@@ -122,7 +122,7 @@ class TestTiersAndCoalesce(unittest.TestCase):
             for tree in (r_dir, d2_dir):
                 (tree / "include").mkdir(parents=True, exist_ok=True)
                 (tree / "src/core").mkdir(parents=True, exist_ok=True)
-                (tree / "include/metalgear_globals.h").write_text("#pragma once\n", encoding="utf-8")
+                (tree / "include/ironframe_globals.h").write_text("#pragma once\n", encoding="utf-8")
                 (tree / "include/ghidra_compat.h").write_text("#pragma once\n", encoding="utf-8")
                 for i in range(68):
                     (tree / "src/core" / f"core_{i:02d}.c").write_text("/* D2_KEEP_MARKER */\nvoid f(void) {}\n", encoding="utf-8")
@@ -136,9 +136,9 @@ class TestD4Craftsmanship(unittest.TestCase):
     def test_ast_cleaner_clears_all_six_tell_classes(self) -> None:
         raw = "\n".join([
             "/**\n * Steps one actor frame.\n * @address 0x00008000 (PRG_FIXED_07.prg)\n * @callers none\n */",
-            "// Function: mg_fxa_sample_tick @ 0x00008000",
+            "// Function: sample_tick @ 0x00008000",
             "/* WARNING: Unknown calling convention */",
-            "byte mg_fxa_sample_tick(byte slot, byte acc_in) {",
+            "byte sample_tick(byte slot, byte acc_in) {",
             "  undefined1 bStack0000;",
             "  byte bVar1; sbyte cVar1; byte unaff_retaddr_00;",
             "  bStack0000 = slot;",
@@ -158,12 +158,12 @@ class TestD4Craftsmanship(unittest.TestCase):
         src = "/* @module: IronFrame.NES.Test */\n" + cleaned + "\n"
         self.assertEqual(cd4h.find_d4_craftsmanship_tells(src), {}, cleaned)
         self.assertEqual(len(cd4h.extract_d4_func_blocks(src)), 1)
-        self.assertIn("* @symbol mg_fxa_sample_tick", src)
+        self.assertIn("* @symbol sample_tick", src)
         self.assertIn("g_vram_transfer_queue[(u8)((slot) + 0x01u)]", src)
         self.assertIn("0x0080u", src)
         self.assertNotIn("bStack0000", src)
         self.assertNotIn("joined_r0x", src)
-        self.assertEqual(info["symbol"], "mg_fxa_sample_tick")
+        self.assertEqual(info["symbol"], "sample_tick")
         bad_tells = cd4h.find_d4_craftsmanship_tells("u8 in_A = 0;\nu8 cpu_y = 0;\n*(u8 *)(uintptr_t)(0x4000) = 1;\n")
         self.assertIn("raw_locals", bad_tells)
         self.assertIn("cpu_reg_shims", bad_tells)
@@ -173,7 +173,7 @@ class TestD4Craftsmanship(unittest.TestCase):
         self.assertNotIn("cpu_a", reg_clean)
         self.assertEqual(cd4h.find_d4_craftsmanship_tells(reg_clean), {}, reg_clean)
         sub_raw = "\n".join([
-            "void mg_fxa_sub_u8_from_zp_u16(byte subtrahend,byte zp_addr) {",
+            "void sub_u8_from_zp_u16(byte subtrahend,byte zp_addr) {",
             "  byte bVar1 = 0;",
             "  bVar1 = *(byte *)(uintptr_t)zp_addr;",
             "  *(byte *)(uintptr_t)zp_addr = (byte)((subtrahend ^ 0xff) + bVar1 + '\\x01');",

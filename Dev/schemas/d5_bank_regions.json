@@ -104,12 +104,12 @@
         }
       ],
       "extraLabels": {
-        "0xac54": "mg_b034_pause_draw_weapons_menu",
-        "0xaca2": "mg_b034_pause_draw_weapon_ammo_digits",
-        "0xad1c": "mg_b034_pause_update_weapon_cursor",
-        "0xadbc": "mg_b034_pause_draw_equip_menu",
-        "0xaef2": "mg_b034_pause_update_equip_cursor",
-        "0xb71c": "mg_b034_laser_blast_hitbox_tbl"
+        "0xac54": "pause_draw_weapons_menu",
+        "0xaca2": "pause_draw_weapon_ammo_digits",
+        "0xad1c": "pause_update_weapon_cursor",
+        "0xadbc": "pause_draw_equip_menu",
+        "0xaef2": "pause_update_equip_cursor",
+        "0xb71c": "laser_blast_hitbox_tbl"
       },
       "dataRanges": [
         [
@@ -304,9 +304,9 @@
         }
       ],
       "extraLabels": {
-        "0xbf97": "mg_b12_cutscene_check_elevator_door",
-        "0xbfbe": "mg_b12_cutscene_scroll_elevator",
-        "0xbfd0": "mg_b12_cutscene_advance_intro_timer"
+        "0xbf97": "cutscene_check_elevator_door",
+        "0xbfbe": "cutscene_scroll_elevator",
+        "0xbfd0": "cutscene_advance_intro_timer"
       }
     },
     "BANK_03.prg": {
@@ -632,17 +632,17 @@
         }
       ],
       "extraLabels": {
-        "0x9742": "mg_b56_audio_op_set_envelope",
-        "0x975c": "mg_b56_audio_op_set_sweep_and_duty",
-        "0x9796": "mg_b56_audio_op_set_loop_or_repeat",
-        "0x98c3": "mg_b56_audio_op_noop",
-        "0x98d8": "mg_b56_audio_op_set_noise_mode",
-        "0x98e8": "mg_b56_audio_op_silence_channel",
-        "0x990f": "mg_b56_audio_opcode_dispatch_tbl",
-        "0x9923": "mg_b56_audio_note_period_tbl",
-        "0x993b": "mg_b56_audio_apu_write_delay",
-        "0x998c": "mg_b56_audio_mute_channel_with_regs",
-        "0x91f8": "mg_b56_audio_write_pulse_mute"
+        "0x9742": "audio_op_set_envelope",
+        "0x975c": "audio_op_set_sweep_and_duty",
+        "0x9796": "audio_op_set_loop_or_repeat",
+        "0x98c3": "audio_op_noop",
+        "0x98d8": "audio_op_set_noise_mode",
+        "0x98e8": "audio_op_silence_channel",
+        "0x990f": "audio_opcode_dispatch_tbl",
+        "0x9923": "audio_note_period_tbl",
+        "0x993b": "audio_apu_write_delay",
+        "0x998c": "audio_mute_channel_with_regs",
+        "0x91f8": "audio_write_pulse_mute"
       }
     },
     "PRG_FIXED_07.prg": {
@@ -1075,11 +1075,11 @@
         }
       ],
       "extraLabels": {
-        "0xc428": "mg_fxa_submode_noop_rts",
-        "0xc429": "mg_fxa_set_timer_80_and_next_submode",
-        "0xf591": "mg_fxa_orphan_rts_stub",
+        "0xc428": "submode_noop_rts",
+        "0xc429": "set_timer_80_and_next_submode",
+        "0xf591": "orphan_rts_stub",
         "0xc6ff": "load_dialog_bank_from_pair_index",
-        "0xc70c": "init_dialog_stream_reader",
+        "0xc70c": "step_dialog_stream_reader",
         "0xc804": "init_fixed_trig_velocity_step",
         "0xc885": "dispatch_quadrant_sign_jump_tbl",
         "0xc8a6": "quadrant_sign_jump_tbl",
@@ -1098,8 +1098,8 @@
         "0xca5a": "copy_zp00_to_oam_meta_var",
         "0xd49a": "upload_bank3_vram_stream_if_nonzero",
         "0xd57d": "ppu_upload_inline_and_wait_nmi",
-        "0xd915": "mg_fxb_inc_zp88_ptr",
-        "0xd91c": "mg_fxb_dec_zp80_ptr_nonzero",
+        "0xd915": "inc_zp88_ptr",
+        "0xd91c": "dec_zp80_ptr_nonzero",
         "0xdc54": "jmp_player_interaction_done",
         "0xd7b8": "g_continue_start_room_id_tbl",
         "0xee2a": "trampoline_bank4_resolve_room_transition"

@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "metalgear_globals.h"
-#include "metalgear_functions.h"
+#include "ironframe_globals.h"
+#include "ironframe_functions.h"
 #include "nes_bus.h"
 #include "parity_harness.h"
 
@@ -90,7 +90,7 @@ static int test_04_bcd_digit_conversion(const char *dir, TestResult *r) {
     }
     g_vram_transfer_queue[0] = 0u;
     g_hud_vram_queue_hi = 0u;
-    mg_b034_hud_init_vram_queue_header();
+    hud_init_vram_queue_header();
     int hdr_ok = (g_vram_transfer_queue[0] == 1u) && (g_hud_vram_queue_hi == 0x23u);
     snprintf(r->detail, sizeof(r->detail), "ca2c_c=%d hud_hdr=(%u,0x%02X)", bcd_ok, g_vram_transfer_queue[0], g_hud_vram_queue_hi);
     return bcd_ok && hdr_ok;
@@ -109,7 +109,7 @@ static int test_05_rolling_bridge_lut(const char *dir, TestResult *r) {
     g_player_sprite_x_slots[0] = 0x10u;
     g_player_x = 0x10u;
     g_player_max_health = 0x50u;
-    mg_b034_update_bridge_platforms_and_fall_check();
+    update_bridge_platforms_and_fall_check();
     int fall_ok = (g_player_max_health == 0u) && (g_room_id == 0x05u) && (g_screen_transition_flag == 1u);
     snprintf(r->detail, sizeof(r->detail), "b995_curve=%d symmetric=%d fall=%d", rom_ok, sym_ok, fall_ok);
     return rom_ok && sym_ok && fall_ok;

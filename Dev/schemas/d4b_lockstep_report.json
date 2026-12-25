@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "gameId": "ironframe-outerfortress-cart-01",
-  "generatedAtUtc": "2026-12-09T10:38:30.838Z",
+  "generatedAtUtc": "2026-12-16T06:46:48.738Z",
   "oracleType": "mesen",
   "executionSubject": "decompiled_source",
   "mismatchedFrames": 0,
@@ -37,7 +37,7 @@
     {
       "name": "d4_clean_source_checkpoints",
       "isPassed": true,
-      "detail": "passed=8/8 compiledCalls=103408 uniqueFuncs=499 divergences=0"
+      "detail": "passed=8/8 nmiFrames=650 busCalls=103408 linkedFuncs=499 divergences=0"
     },
     {
       "name": "recart_interpreter_oracle_witness",

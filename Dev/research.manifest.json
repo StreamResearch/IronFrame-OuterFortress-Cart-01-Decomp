@@ -4,7 +4,8 @@
   "manifestType": "research-repo",
   "appId": "ironframe-outerfortress-cart-01-decomp",
   "researchId": "ironframe-outerfortress-cart-01-decomp",
-  "version": "0.4.1",
+  "versioningPolicy": "rolling-dated",
+  "version": null,
   "gameId": "ironframe-outerfortress-cart-01",
   "title": "IronFrame OuterFortress (Cart) 01",
   "platform": "nes",
@@ -204,7 +205,7 @@
       "verifiedAtUtc": null
     }
   },
-  "updatedAtUtc": "2026-12-09T10:38:18.447Z",
+  "updatedAtUtc": "2026-12-21T09:06:50.812Z",
   "builds": {
     "d4Report": "schemas/d4_build_report.json",
     "d4bReport": "schemas/d4b_lockstep_report.json",

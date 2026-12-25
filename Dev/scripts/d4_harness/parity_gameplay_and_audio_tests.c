@@ -2,8 +2,8 @@
 /* @purpose: Host parity tests 06..10 verifying countdown timer, mode reset, codec LUT, pause audio, and room pointers. */
 #include <stdio.h>
 
-#include "metalgear_globals.h"
-#include "metalgear_functions.h"
+#include "ironframe_globals.h"
+#include "ironframe_functions.h"
 #include "nes_bus.h"
 #include "parity_harness.h"
 
@@ -20,15 +20,15 @@ static int test_06_self_destruct_countdown(const char *dir, TestResult *r) {
                  (bank0[0x3F52u] == 0xC9u) && (bank0[0x3F53u] == 0x07u) &&
                  (bank0[0x3F7Au] == 0x20u) && (bank0[0x3F7Bu] == 0x2Cu) && (bank0[0x3F7Cu] == 0xCAu);
     g_countdown_timer_state = 0u;
-    mg_b034_set_timer_state_67(7u);
+    set_timer_state_67(7u);
     int set_ok = (g_countdown_timer_state == 7u);
     g_countdown_timer_active = 1u;
     g_frame_counter = 3u;
-    mg_b034_tick_countdown_timer_and_hud();
+    tick_countdown_timer_and_hud();
     int tick_ok = (g_countdown_timer_state == 0u);
     g_state_timer_lo = 2u;
     g_state_timer_hi = 0u;
-    u8 rem = mg_fxa_tick_state_timer();
+    u8 rem = tick_state_timer();
     int state_ok = (g_state_timer_lo == 1u) && (rem != 0u);
     snprintf(r->detail, sizeof(r->detail), "sig=%d timer_67=(7->%u) state_lo=%u", sig_ok && set_ok, g_countdown_timer_state, g_state_timer_lo);
     return sig_ok && set_ok && tick_ok && state_ok;
@@ -46,11 +46,11 @@ static int test_07_alert_and_mode_reset(const char *dir, TestResult *r) {
     int rom_ok = (prg7[0x423Fu] != 0xFFu) && (bank0[0x2765u] != 0xFFu) && (bank0[0x2771u] != 0xFFu);
     g_game_submode = 9u;
     g_title_exit_flag = 1u;
-    mg_fxa_enter_game_mode(4u);
+    enter_game_mode(4u);
     int m1 = (g_game_mode == 4u) && (g_state_timer_lo == 0x50u) &&
              (g_game_submode == 0u) && (g_title_exit_flag == 0u);
     g_game_submode = 3u;
-    mg_fxa_advance_game_mode();
+    advance_game_mode();
     int m2 = (g_game_mode == 5u) && (g_game_submode == 0u);
     snprintf(r->detail, sizeof(r->detail), "rom=%d enter=%d advance=%u", rom_ok, m1, g_game_mode);
     return rom_ok && m1 && m2;
@@ -108,7 +108,7 @@ static int test_09_bank06_audio_pause_mute(const char *dir, TestResult *r) {
     g_pause_flag = 1u;
     g_audio_pause_latch = 0u;
     g_snd_saved_track_id = 0x31u;
-    mg_b56_audio_sync_pause_mute();
+    audio_sync_pause_mute();
     int pause_ok = (g_audio_pause_latch == 1u) && (g_snd_pause_state == 0x31u) && (g_snd_pause_backup[0] == saved_d8) &&
                    (s_gp_bus.apu.regs[0u] == 0x30u) && (s_gp_bus.apu.regs[4u] == 0x30u) &&
                    (s_gp_bus.apu.regs[12u] == 0x30u) && (s_gp_bus.apu.regs[1u] == 0x7Fu) &&
@@ -118,7 +118,7 @@ static int test_09_bank06_audio_pause_mute(const char *dir, TestResult *r) {
     g_snd_ch_freq_lo_backup = 0u;
     g_snd_ch_freq_hi_backup = 0u;
     g_pause_flag = 0u;
-    mg_b56_audio_sync_pause_mute();
+    audio_sync_pause_mute();
     int resume_ok = (g_audio_pause_latch == 0u) && (g_snd_pause_state == 0u) &&
                     (g_snd_ch_seq_hi_backup == saved_d8) && (g_snd_ch_freq_lo_backup == 0x46u) &&
                     (g_snd_ch_freq_hi_backup == 0x47u);
@@ -126,7 +126,7 @@ static int test_09_bank06_audio_pause_mute(const char *dir, TestResult *r) {
     g_snd_dmc_dac_ramp = 0u;
     g_audio_pause_saved_mode = 12u;
     s_gp_bus.apu.regs[0x11u] = 0u;
-    mg_b56_audio_ramp_dmc_dac();
+    audio_ramp_dmc_dac();
     int dmc_ok = (g_audio_pause_saved_mode == 8u) && (s_gp_bus.apu.regs[0x11u] == 8u);
 
     snprintf(r->detail, sizeof(r->detail), "note_lut_12=%d fe_loop_sig=%d pause=%d resume=%d dmc=%d",

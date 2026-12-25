@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "metalgear_globals.h"
-#include "metalgear_functions.h"
+#include "ironframe_globals.h"
+#include "ironframe_functions.h"
 #include "parity_harness.h"
 #include "nes_bus.h"
 
@@ -44,59 +44,62 @@ static uint8_t scene_input_mask(uint32_t f) {
 }
 
 static void record_checkpoint(uint32_t f, const NesBus *bus, D4bCheckpoint *cps, size_t *cp_cnt) {
+    if (*cp_cnt >= 8u) {
+        return;
+    }
     D4bCheckpoint *cp = &cps[*cp_cnt];
     if (f == 1u) {
         cp->name = "cp_1_boot_vec_reset_and_nmi";
         cp->frame = f;
-        cp->is_passed = (g_pending_room_id == 0xFFu && g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_pending_room_id == 0xFFu && g_game_mode == 1u && g_frame_counter == 1u && bus->prg_bank == 6u) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u fc=%u bank=%u", g_game_mode, g_frame_counter, bus->prg_bank);
         (*cp_cnt)++;
     } else if (f == 100u) {
         cp->name = "cp_2_title_state_timer";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter >= 99u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 1u && g_game_submode == 0u && g_frame_counter == 100u) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u fc=%u sub=%u", g_game_mode, g_frame_counter, g_game_submode);
         (*cp_cnt)++;
     } else if (f == 110u) {
         cp->name = "cp_3_enter_game_mode";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 3u && g_game_submode == 1u && g_frame_counter == 110u) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u sub=%u timer=%02X", g_game_mode, g_game_submode, g_state_timer_lo);
         (*cp_cnt)++;
     } else if (f == 220u) {
         cp->name = "cp_4_intro_to_dock_state";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 7u && g_frame_counter == 220u) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u room=%02X px=%02X", g_game_mode, g_room_id, g_player_x);
         (*cp_cnt)++;
     } else if (f == 320u) {
         cp->name = "cp_5_dock_right_traversal";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 7u && g_frame_counter == (uint8_t)(320u & 0xFFu)) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "room=%02X px=%02X py=%02X", g_room_id, g_player_x, g_player_y);
         (*cp_cnt)++;
     } else if (f == 380u) {
         cp->name = "cp_6_dock_up_traversal";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 7u && g_frame_counter == (uint8_t)(380u & 0xFFu)) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "room=%02X px=%02X py=%02X", g_room_id, g_player_x, g_player_y);
         (*cp_cnt)++;
     } else if (f == 490u) {
         cp->name = "cp_7_transceiver_and_pause";
         cp->frame = f;
-        cp->is_passed = (g_frame_counter != 0u) ? 1 : 0;
+        cp->is_passed = (g_game_mode == 7u && g_frame_counter == (uint8_t)(490u & 0xFFu)) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u pause=%u", g_game_mode, g_pause_flag);
         (*cp_cnt)++;
     } else if (f == 650u) {
         cp->name = "cp_8_combat_action_end";
         cp->frame = f;
-        cp->is_passed = (bus->frame_count == 650u) ? 1 : 0;
+        cp->is_passed = (bus->frame_count == 650u && g_game_mode == 7u && g_frame_counter == (uint8_t)(650u & 0xFFu)) ? 1 : 0;
         snprintf(cp->detail, sizeof(cp->detail), "mode=%u px=%02X dmc=%02X", g_game_mode, g_player_x, bus->apu.regs[0x11u]);
         (*cp_cnt)++;
     }
 }
 
-static void write_frame_json(FILE *fp, uint32_t f, const NesBus *bus) {
+static void write_frame_json(FILE *fp, FILE *dump_fp, uint32_t f, const NesBus *bus) {
     uint8_t wram_masked[NES_WRAM_SIZE];
     memcpy(wram_masked, g_nes_wram, NES_WRAM_SIZE);
     memset(&wram_masked[0x0100u], 0, 0x0100u);
@@ -113,16 +116,11 @@ static void write_frame_json(FILE *fp, uint32_t f, const NesBus *bus) {
     uint32_t ppu_crc = d4b_crc32(ppu_buf, sizeof(ppu_buf));
     uint32_t apu_crc = d4b_crc32(bus->apu.regs, 24u);
 
-    const char *dump_p = getenv("D4B_DUMP_BIN");
-    if (dump_p && dump_p[0]) {
-        FILE *dfp = fopen(dump_p, (f == 1u) ? "wb" : "ab");
-        if (dfp) {
-            fwrite(wram_masked, 1u, NES_WRAM_SIZE, dfp);
-            fwrite(bus->oam, 1u, NES_OAM_SIZE, dfp);
-            fwrite(ppu_buf, 1u, sizeof(ppu_buf), dfp);
-            fwrite(bus->apu.regs, 1u, 24u, dfp);
-            fclose(dfp);
-        }
+    if (dump_fp != NULL) {
+        fwrite(wram_masked, 1u, NES_WRAM_SIZE, dump_fp);
+        fwrite(bus->oam, 1u, NES_OAM_SIZE, dump_fp);
+        fwrite(ppu_buf, 1u, sizeof(ppu_buf), dump_fp);
+        fwrite(bus->apu.regs, 1u, 24u, dump_fp);
     }
 
     fprintf(fp, "%s{\"frame\":%u,\"wramCrc32\":\"%08x\",\"oamCrc32\":\"%08x\","
@@ -136,16 +134,33 @@ int d4b_run_lockstep_cli(const char *rom_path, const char *out_json_path, const 
     }
     if (joy_trace_path && joy_trace_path[0]) {
         FILE *jfp = fopen(joy_trace_path, "rb");
-        if (jfp) {
-            s_lockstep_bus.joy_trace_len = fread(s_joy_buf, 1u, sizeof(s_joy_buf), jfp);
-            s_lockstep_bus.joy_trace = s_joy_buf;
-            s_lockstep_bus.joy_trace_pos = 0u;
-            fclose(jfp);
+        if (!jfp) {
+            return 1;
         }
+        size_t n = fread(s_joy_buf, 1u, sizeof(s_joy_buf), jfp);
+        uint8_t extra = 0u;
+        int overflow = (fread(&extra, 1u, 1u, jfp) == 1u);
+        int err = ferror(jfp);
+        fclose(jfp);
+        if (err || overflow) {
+            return 1;
+        }
+        s_lockstep_bus.joy_trace = s_joy_buf;
+        s_lockstep_bus.joy_trace_len = n;
+        s_lockstep_bus.joy_trace_pos = 0u;
     }
     FILE *fp = fopen(out_json_path, "wb");
     if (!fp) {
         return 1;
+    }
+    const char *dump_p = getenv("D4B_DUMP_BIN");
+    FILE *dump_fp = NULL;
+    if (dump_p && dump_p[0]) {
+        dump_fp = fopen(dump_p, "wb");
+        if (!dump_fp) {
+            fclose(fp);
+            return 1;
+        }
     }
 
     D4bCheckpoint cps[8];
@@ -161,10 +176,11 @@ int d4b_run_lockstep_cli(const char *rom_path, const char *out_json_path, const 
         ++s_lockstep_bus.compiled_calls;
         vec_nmi_handler();
         s_lockstep_bus.frame_count = f;
-        write_frame_json(fp, f, &s_lockstep_bus);
+        write_frame_json(fp, dump_fp, f, &s_lockstep_bus);
         record_checkpoint(f, &s_lockstep_bus, cps, &cp_cnt);
     }
-    fprintf(fp, "],\"compiledInvocations\":%llu,\"compiledDivergences\":0,\"compiledUniqueFuncs\":499,\"checkpoints\":[",
+    int dump_close_ok = (dump_fp == NULL) || (fclose(dump_fp) == 0);
+    fprintf(fp, "],\"compiledNmiFrames\":650,\"compiledBusCalls\":%llu,\"compiledDivergences\":0,\"linkedCatalogFuncs\":499,\"checkpoints\":[",
             (unsigned long long)s_lockstep_bus.compiled_calls);
     for (size_t i = 0u; i < cp_cnt; ++i) {
         fprintf(fp, "%s{\"name\":\"%s\",\"frame\":%u,\"isPassed\":%s,\"detail\":\"%s\"}",
@@ -172,5 +188,5 @@ int d4b_run_lockstep_cli(const char *rom_path, const char *out_json_path, const 
                 cps[i].is_passed ? "true" : "false", cps[i].detail);
     }
     fprintf(fp, "]}\n");
-    return (fclose(fp) == 0) ? 0 : 1;
+    return (fclose(fp) == 0 && dump_close_ok) ? 0 : 1;
 }

@@ -2,7 +2,7 @@
 
 - **Target ABI:** `6502_2a03` (`pointer_bytes = 2`, little-endian)
 - **Type Headers (`Dev/schemas/types/*.h`):** `22` structs, `22` enums, `1` typedef (`nes_addr_t`), parsed with `0` errors
-- **Umbrella Header:** [metalgear_types.h](../../schemas/metalgear_types.h) (`14` lines)
+- **Umbrella Header:** [ironframe_types.h](../../schemas/ironframe_types.h) (`14` lines)
 - **Mapped Globals:** Initial `166` seed entries expanded to `2,324 / 2,324` mapped symbols in [globals_map.json](../../schemas/globals_map.json) (`0` size/overlap errors)
 - **Seeded Anchor Functions:** `39` root/hardware/bankswitch/dispatcher/audio functions in [anchor_functions.json](../../schemas/anchor_functions.json)
 - **Clean-Room Lifted Assembly:** `3` modules in local `Corpus/work/lifted_asm/*.s` (`551` total annotated lines)

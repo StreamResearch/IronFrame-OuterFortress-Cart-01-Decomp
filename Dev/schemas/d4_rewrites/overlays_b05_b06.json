@@ -15,8 +15,8 @@
   ],
   "isZeroDecompilerTellsVerified": true,
   "isZeroWarningsVerified": true,
-  "generatedAtUtc": "2026-12-09T10:27:19.144Z",
-  "updatedAtUtc": "2026-12-09T10:27:19.144Z",
+  "generatedAtUtc": "2026-12-16T06:45:56.349Z",
+  "updatedAtUtc": "2026-12-16T06:45:56.349Z",
   "fileCount": 4,
   "symbolCount": 56,
   "files": [
@@ -29,8 +29,8 @@
       "symbols": [
         {
           "addressHex": "0x0000be6a",
-          "symbol": "mg_b56_ending_sequence_dispatch",
-          "signature": "void mg_b56_ending_sequence_dispatch(void)",
+          "symbol": "ending_sequence_dispatch",
+          "signature": "void ending_sequence_dispatch(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -40,8 +40,8 @@
         },
         {
           "addressHex": "0x0000be87",
-          "symbol": "mg_b56_ending_init_sequence",
-          "signature": "void mg_b56_ending_init_sequence(void)",
+          "symbol": "ending_init_sequence",
+          "signature": "void ending_init_sequence(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -51,8 +51,8 @@
         },
         {
           "addressHex": "0x0000be9a",
-          "symbol": "mg_b56_ending_animate_explosion",
-          "signature": "void mg_b56_ending_animate_explosion(void)",
+          "symbol": "ending_animate_explosion",
+          "signature": "void ending_animate_explosion(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -62,8 +62,8 @@
         },
         {
           "addressHex": "0x0000bed5",
-          "symbol": "mg_b56_ending_open_transceiver",
-          "signature": "void mg_b56_ending_open_transceiver(void)",
+          "symbol": "ending_open_transceiver",
+          "signature": "void ending_open_transceiver(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -73,8 +73,8 @@
         },
         {
           "addressHex": "0x0000bee7",
-          "symbol": "mg_b56_ending_wait_before_scan",
-          "signature": "void mg_b56_ending_wait_before_scan(void)",
+          "symbol": "ending_wait_before_scan",
+          "signature": "void ending_wait_before_scan(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -84,8 +84,8 @@
         },
         {
           "addressHex": "0x0000beff",
-          "symbol": "mg_b56_ending_play_first_call",
-          "signature": "void mg_b56_ending_play_first_call(void)",
+          "symbol": "ending_play_first_call",
+          "signature": "void ending_play_first_call(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -95,8 +95,8 @@
         },
         {
           "addressHex": "0x0000bf17",
-          "symbol": "mg_b56_ending_delay_and_clear",
-          "signature": "void mg_b56_ending_delay_and_clear(void)",
+          "symbol": "ending_delay_and_clear",
+          "signature": "void ending_delay_and_clear(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -106,8 +106,8 @@
         },
         {
           "addressHex": "0x0000bf28",
-          "symbol": "mg_b56_ending_sweep_freq_to_78",
-          "signature": "void mg_b56_ending_sweep_freq_to_78(void)",
+          "symbol": "ending_sweep_freq_to_78",
+          "signature": "void ending_sweep_freq_to_78(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -117,8 +117,8 @@
         },
         {
           "addressHex": "0x0000bf3b",
-          "symbol": "mg_b56_ending_play_second_call",
-          "signature": "void mg_b56_ending_play_second_call(void)",
+          "symbol": "ending_play_second_call",
+          "signature": "void ending_play_second_call(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -128,8 +128,8 @@
         },
         {
           "addressHex": "0x0000bf3f",
-          "symbol": "mg_b56_ending_start_epilogue_bgm",
-          "signature": "void mg_b56_ending_start_epilogue_bgm(void)",
+          "symbol": "ending_start_epilogue_bgm",
+          "signature": "void ending_start_epilogue_bgm(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -139,8 +139,8 @@
         },
         {
           "addressHex": "0x0000bf4f",
-          "symbol": "mg_b56_ending_play_final_call",
-          "signature": "void mg_b56_ending_play_final_call(void)",
+          "symbol": "ending_play_final_call",
+          "signature": "void ending_play_final_call(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -150,8 +150,8 @@
         },
         {
           "addressHex": "0x0000bf60",
-          "symbol": "mg_b56_ending_fadeout_tick",
-          "signature": "void mg_b56_ending_fadeout_tick(void)",
+          "symbol": "ending_fadeout_tick",
+          "signature": "void ending_fadeout_tick(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -161,8 +161,8 @@
         },
         {
           "addressHex": "0x0000bf67",
-          "symbol": "mg_b56_ending_fadeout_step",
-          "signature": "void mg_b56_ending_fadeout_step(void)",
+          "symbol": "ending_fadeout_step",
+          "signature": "void ending_fadeout_step(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -181,8 +181,8 @@
       "symbols": [
         {
           "addressHex": "0x0000b658",
-          "symbol": "mg_b56_transceiver_state_dispatch",
-          "signature": "void mg_b56_transceiver_state_dispatch(void)",
+          "symbol": "transceiver_state_dispatch",
+          "signature": "void transceiver_state_dispatch(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -192,8 +192,8 @@
         },
         {
           "addressHex": "0x0000b66e",
-          "symbol": "mg_b56_transceiver_clear_and_reply",
-          "signature": "void mg_b56_transceiver_clear_and_reply(void)",
+          "symbol": "transceiver_clear_and_reply",
+          "signature": "void transceiver_clear_and_reply(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -203,8 +203,8 @@
         },
         {
           "addressHex": "0x0000b686",
-          "symbol": "mg_b56_transceiver_auto_call_wait",
-          "signature": "void mg_b56_transceiver_auto_call_wait(void)",
+          "symbol": "transceiver_auto_call_wait",
+          "signature": "void transceiver_auto_call_wait(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -214,8 +214,8 @@
         },
         {
           "addressHex": "0x0000b6bb",
-          "symbol": "mg_b56_transceiver_match_call",
-          "signature": "void mg_b56_transceiver_match_call(void)",
+          "symbol": "transceiver_match_call",
+          "signature": "void transceiver_match_call(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -225,8 +225,8 @@
         },
         {
           "addressHex": "0x0000b79a",
-          "symbol": "mg_b56_transceiver_stream_dialog",
-          "signature": "void mg_b56_transceiver_stream_dialog(void)",
+          "symbol": "transceiver_stream_dialog",
+          "signature": "void transceiver_stream_dialog(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -236,8 +236,8 @@
         },
         {
           "addressHex": "0x0000b7ea",
-          "symbol": "mg_b56_transceiver_wait_confirm",
-          "signature": "void mg_b56_transceiver_wait_confirm(void)",
+          "symbol": "transceiver_wait_confirm",
+          "signature": "void transceiver_wait_confirm(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -247,8 +247,8 @@
         },
         {
           "addressHex": "0x0000b81f",
-          "symbol": "mg_b56_transceiver_clear_dialog_row",
-          "signature": "void mg_b56_transceiver_clear_dialog_row(u8 row_step)",
+          "symbol": "transceiver_clear_dialog_row",
+          "signature": "void transceiver_clear_dialog_row(u8 row_step)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -258,8 +258,8 @@
         },
         {
           "addressHex": "0x0000b83a",
-          "symbol": "mg_b56_transceiver_fill_vram_tail",
-          "signature": "void mg_b56_transceiver_fill_vram_tail(u8 fill_value)",
+          "symbol": "transceiver_fill_vram_tail",
+          "signature": "void transceiver_fill_vram_tail(u8 fill_value)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -269,8 +269,8 @@
         },
         {
           "addressHex": "0x0000b8d0",
-          "symbol": "mg_b56_transceiver_update_freq_hud",
-          "signature": "void mg_b56_transceiver_update_freq_hud(void)",
+          "symbol": "transceiver_update_freq_hud",
+          "signature": "void transceiver_update_freq_hud(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -280,8 +280,8 @@
         },
         {
           "addressHex": "0x0000b8f9",
-          "symbol": "mg_b56_transceiver_init_screen",
-          "signature": "void mg_b56_transceiver_init_screen(void)",
+          "symbol": "transceiver_init_screen",
+          "signature": "void transceiver_init_screen(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -291,8 +291,8 @@
         },
         {
           "addressHex": "0x0000b95e",
-          "symbol": "mg_b56_transceiver_draw_border_col",
-          "signature": "void mg_b56_transceiver_draw_border_col(void)",
+          "symbol": "transceiver_draw_border_col",
+          "signature": "void transceiver_draw_border_col(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -311,8 +311,8 @@
       "symbols": [
         {
           "addressHex": "0x00009202",
-          "symbol": "mg_b56_audio_write_pulse_regs",
-          "signature": "void mg_b56_audio_write_pulse_regs(u8 channel_idx, u8 apu_reg_offset)",
+          "symbol": "audio_write_pulse_regs",
+          "signature": "void audio_write_pulse_regs(u8 channel_idx, u8 apu_reg_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -322,8 +322,8 @@
         },
         {
           "addressHex": "0x0000920b",
-          "symbol": "mg_b56_audio_write_pulse_active",
-          "signature": "void mg_b56_audio_write_pulse_active(u8 channel_idx, u8 apu_reg_offset)",
+          "symbol": "audio_write_pulse_active",
+          "signature": "void audio_write_pulse_active(u8 channel_idx, u8 apu_reg_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -333,8 +333,8 @@
         },
         {
           "addressHex": "0x0000922b",
-          "symbol": "mg_b56_audio_sync_pause_mute",
-          "signature": "void mg_b56_audio_sync_pause_mute(void)",
+          "symbol": "audio_sync_pause_mute",
+          "signature": "void audio_sync_pause_mute(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -344,8 +344,8 @@
         },
         {
           "addressHex": "0x0000927c",
-          "symbol": "mg_b56_audio_restore_pulse2",
-          "signature": "void mg_b56_audio_restore_pulse2(void)",
+          "symbol": "audio_restore_pulse2",
+          "signature": "void audio_restore_pulse2(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -355,8 +355,8 @@
         },
         {
           "addressHex": "0x00009295",
-          "symbol": "mg_b56_audio_backup_pause_state",
-          "signature": "void mg_b56_audio_backup_pause_state(void)",
+          "symbol": "audio_backup_pause_state",
+          "signature": "void audio_backup_pause_state(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -366,8 +366,8 @@
         },
         {
           "addressHex": "0x00009322",
-          "symbol": "mg_b56_audio_ramp_dmc_dac",
-          "signature": "void mg_b56_audio_ramp_dmc_dac(void)",
+          "symbol": "audio_ramp_dmc_dac",
+          "signature": "void audio_ramp_dmc_dac(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -388,8 +388,8 @@
         },
         {
           "addressHex": "0x00009382",
-          "symbol": "mg_b56_audio_update_channel",
-          "signature": "void mg_b56_audio_update_channel(u8 channel_idx)",
+          "symbol": "audio_update_channel",
+          "signature": "void audio_update_channel(u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -399,8 +399,8 @@
         },
         {
           "addressHex": "0x000093ef",
-          "symbol": "mg_b56_audio_step_volume_env",
-          "signature": "void mg_b56_audio_step_volume_env(u8 channel_idx)",
+          "symbol": "audio_step_volume_env",
+          "signature": "void audio_step_volume_env(u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -410,8 +410,8 @@
         },
         {
           "addressHex": "0x0000940d",
-          "symbol": "mg_b56_audio_apply_attenuation",
-          "signature": "void mg_b56_audio_apply_attenuation(u8 volume, u8 channel_idx)",
+          "symbol": "audio_apply_attenuation",
+          "signature": "void audio_apply_attenuation(u8 volume, u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -421,8 +421,8 @@
         },
         {
           "addressHex": "0x00009449",
-          "symbol": "mg_b56_audio_check_note_release",
-          "signature": "void mg_b56_audio_check_note_release(u8 channel_idx)",
+          "symbol": "audio_check_note_release",
+          "signature": "void audio_check_note_release(u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -432,8 +432,8 @@
         },
         {
           "addressHex": "0x00009484",
-          "symbol": "mg_b56_audio_step_vibrato",
-          "signature": "void mg_b56_audio_step_vibrato(u8 channel_idx)",
+          "symbol": "audio_step_vibrato",
+          "signature": "void audio_step_vibrato(u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -452,8 +452,8 @@
       "symbols": [
         {
           "addressHex": "0x000094ea",
-          "symbol": "mg_b56_audio_dispatch_seq_mode",
-          "signature": "void mg_b56_audio_dispatch_seq_mode(u8 channel_flags, u8 channel_idx)",
+          "symbol": "audio_dispatch_seq_mode",
+          "signature": "void audio_dispatch_seq_mode(u8 channel_flags, u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -463,8 +463,8 @@
         },
         {
           "addressHex": "0x000094ed",
-          "symbol": "mg_b56_audio_parse_seq_event",
-          "signature": "void mg_b56_audio_parse_seq_event(u8 channel_idx, u8 seq_offset)",
+          "symbol": "audio_parse_seq_event",
+          "signature": "void audio_parse_seq_event(u8 channel_idx, u8 seq_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -474,8 +474,8 @@
         },
         {
           "addressHex": "0x000095e4",
-          "symbol": "mg_b56_audio_play_bgm_note",
-          "signature": "void mg_b56_audio_play_bgm_note(u8 channel_idx, u8 seq_offset)",
+          "symbol": "audio_play_bgm_note",
+          "signature": "void audio_play_bgm_note(u8 channel_idx, u8 seq_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -485,8 +485,8 @@
         },
         {
           "addressHex": "0x0000969a",
-          "symbol": "mg_b56_audio_advance_seq_ptr",
-          "signature": "void mg_b56_audio_advance_seq_ptr(u8 channel_idx, u8 byte_offset)",
+          "symbol": "audio_advance_seq_ptr",
+          "signature": "void audio_advance_seq_ptr(u8 channel_idx, u8 byte_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -496,8 +496,8 @@
         },
         {
           "addressHex": "0x000096e4",
-          "symbol": "mg_b56_audio_exec_control_opcode",
-          "signature": "void mg_b56_audio_exec_control_opcode(u8 opcode_low, u8 channel_idx, u8 seq_offset)",
+          "symbol": "audio_exec_control_opcode",
+          "signature": "void audio_exec_control_opcode(u8 opcode_low, u8 channel_idx, u8 seq_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -507,8 +507,8 @@
         },
         {
           "addressHex": "0x000097dc",
-          "symbol": "mg_b56_audio_setup_note_timing",
-          "signature": "void mg_b56_audio_setup_note_timing(u8 channel_idx, u8 seq_offset)",
+          "symbol": "audio_setup_note_timing",
+          "signature": "void audio_setup_note_timing(u8 channel_idx, u8 seq_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -518,8 +518,8 @@
         },
         {
           "addressHex": "0x0000985b",
-          "symbol": "mg_b56_audio_trigger_sfx_slot1",
-          "signature": "void mg_b56_audio_trigger_sfx_slot1(void)",
+          "symbol": "audio_trigger_sfx_slot1",
+          "signature": "void audio_trigger_sfx_slot1(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -529,8 +529,8 @@
         },
         {
           "addressHex": "0x00009860",
-          "symbol": "mg_b56_audio_trigger_sfx_slot2",
-          "signature": "void mg_b56_audio_trigger_sfx_slot2(void)",
+          "symbol": "audio_trigger_sfx_slot2",
+          "signature": "void audio_trigger_sfx_slot2(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -540,8 +540,8 @@
         },
         {
           "addressHex": "0x00009866",
-          "symbol": "mg_b56_audio_calc_gate_duration",
-          "signature": "u8 mg_b56_audio_calc_gate_duration(u8 gate_nibble, u8 channel_idx)",
+          "symbol": "audio_calc_gate_duration",
+          "signature": "u8 audio_calc_gate_duration(u8 gate_nibble, u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -551,8 +551,8 @@
         },
         {
           "addressHex": "0x00009891",
-          "symbol": "mg_b56_audio_load_seq_ptr",
-          "signature": "void mg_b56_audio_load_seq_ptr(u8 channel_idx)",
+          "symbol": "audio_load_seq_ptr",
+          "signature": "void audio_load_seq_ptr(u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -562,8 +562,8 @@
         },
         {
           "addressHex": "0x0000989e",
-          "symbol": "mg_b56_audio_read_branch_ptr",
-          "signature": "u8 mg_b56_audio_read_branch_ptr(u8 channel_idx, u8 seq_offset)",
+          "symbol": "audio_read_branch_ptr",
+          "signature": "u8 audio_read_branch_ptr(u8 channel_idx, u8 seq_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -573,8 +573,8 @@
         },
         {
           "addressHex": "0x000098ab",
-          "symbol": "mg_b56_audio_check_sfx_override",
-          "signature": "u8 mg_b56_audio_check_sfx_override(u8 reg_value, u8 channel_idx)",
+          "symbol": "audio_check_sfx_override",
+          "signature": "u8 audio_check_sfx_override(u8 reg_value, u8 channel_idx)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -584,8 +584,8 @@
         },
         {
           "addressHex": "0x000098d8",
-          "symbol": "mg_b56_audio_reset_apu_channels",
-          "signature": "void mg_b56_audio_reset_apu_channels(void)",
+          "symbol": "audio_reset_apu_channels",
+          "signature": "void audio_reset_apu_channels(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -595,8 +595,8 @@
         },
         {
           "addressHex": "0x0000993b",
-          "symbol": "mg_b56_audio_apu_write_delay",
-          "signature": "void mg_b56_audio_apu_write_delay(void)",
+          "symbol": "audio_apu_write_delay",
+          "signature": "void audio_apu_write_delay(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -606,8 +606,8 @@
         },
         {
           "addressHex": "0x00009946",
-          "symbol": "mg_b56_audio_write_apu_ctrl",
-          "signature": "void mg_b56_audio_write_apu_ctrl(u8 ctrl_value, u8 apu_reg_offset)",
+          "symbol": "audio_write_apu_ctrl",
+          "signature": "void audio_write_apu_ctrl(u8 ctrl_value, u8 apu_reg_offset)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -617,8 +617,8 @@
         },
         {
           "addressHex": "0x00009956",
-          "symbol": "mg_b56_audio_silence_all_channels",
-          "signature": "void mg_b56_audio_silence_all_channels(void)",
+          "symbol": "audio_silence_all_channels",
+          "signature": "void audio_silence_all_channels(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -628,8 +628,8 @@
         },
         {
           "addressHex": "0x00000000",
-          "symbol": "mg_b56_audio_mute_hw_regs",
-          "signature": "void mg_b56_audio_mute_hw_regs(void)",
+          "symbol": "audio_mute_hw_regs",
+          "signature": "void audio_mute_hw_regs(void)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -650,8 +650,8 @@
         },
         {
           "addressHex": "0x000099bb",
-          "symbol": "mg_b56_audio_init_track_channels",
-          "signature": "void mg_b56_audio_init_track_channels(u8 sound_id)",
+          "symbol": "audio_init_track_channels",
+          "signature": "void audio_init_track_channels(u8 sound_id)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"
@@ -661,8 +661,8 @@
         },
         {
           "addressHex": "0x00009a96",
-          "symbol": "mg_b56_audio_trigger_dmc_sample",
-          "signature": "void mg_b56_audio_trigger_dmc_sample(u8 sample_id)",
+          "symbol": "audio_trigger_dmc_sample",
+          "signature": "void audio_trigger_dmc_sample(u8 sample_id)",
           "localRenames": {},
           "transformsApplied": [
             "hand_crafted_6502_lift"

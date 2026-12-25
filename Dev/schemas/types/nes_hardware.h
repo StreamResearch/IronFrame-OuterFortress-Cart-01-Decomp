@@ -182,4 +182,57 @@ typedef struct NesVramCmdQueue {
     uint8_t buffer[128];  /* +0x01: $0740-$07BF command/tile stream ($FF/$FE/$FD ops) */
 } NesVramCmdQueue; /* 0x81 (129 bytes) */
 
+/* Named MMIO register addresses, memory region bounds, and hardware init constants */
+#define NES_APU_STATUS_ADDR             0x4015u /* APU channel enable/status register */
+#define NES_APU_FRAME_CTR_ADDR          0x4017u /* APU frame counter & controller 2 port */
+#define NES_APU_ENABLE_ALL_MELODIC      0x0Fu   /* Enable Pulse 1/2, Triangle, Noise */
+#define NES_APU_FRAME_5STEP_NO_IRQ      0xC0u   /* 5-step sequencer mode, frame IRQ off */
+#define NES_FDS_CTRL_BOOT_INIT          0x47u   /* Leftover FDS $4025 init shadow */
+
+#define NES_OAM_SHADOW_PAGE             0x02u   /* OAM sprite DMA source page ($0200-$02FF) */
+#define NES_NAMETABLE_0_HI              0x20u   /* Base nametable $2000 high byte */
+#define NES_NAMETABLE_0_LO              0x00u   /* Base nametable $2000 low byte */
+#define NES_PPU_BOOT_CTRL_MASK          ((uint8_t)(PPU_CTRL_NMI_ENABLE | PPU_CTRL_SPR_PATTERN))
+#define NES_PPU_TRANSITION_BLANK_FRAMES 0x05u   /* Delay frames before unblanking PPU */
+
+#define NES_WRAM_ZP_CLEAR_START         0x0010u /* First zero-page byte cleared on reset */
+#define NES_WRAM_ZP_NEWGAME_START       0x0022u /* Zero-page range cleared on new game */
+#define NES_WRAM_ZP_NEWGAME_END         0x00F0u /* End (exclusive) of new-game ZP clear */
+#define NES_WRAM_ZP_END                 0x00FFu /* Final zero-page byte address */
+#define NES_WRAM_STATE_PAGE_FIRST       0x03u   /* First Actor/Audio SoA RAM page ($0300) */
+#define NES_WRAM_STATE_PAGE_LAST        0x06u   /* Last general game WRAM page ($0600) */
+#define NES_WRAM_STATE_START            0x0300u /* Start of Actor/Audio/Game state WRAM */
+#define NES_WRAM_STATE_END              0x0700u /* End (exclusive) of page $03..$06 clear */
+#define NES_WRAM_PAGE7_BASE             0x0700u /* Base of WRAM stack/VRAM-queue/boot page */
+#define NES_WRAM_PAGE7_HI               0x07u   /* High byte of page $0700 */
+#define NES_WRAM_PAGE7_RESET_LIMIT      0xCFu   /* Top offset ($07CF) cleared before sig */
+#define NES_WRAM_WARM_SIG_START         0x00F0u /* Offset of 16-byte warm-boot magic tail */
+#define NES_WRAM_PAGE_LAST_OFFSET       0x00FFu /* Last offset within a 256-byte page */
+#define NES_JOYPAD_BIT_COUNT            8u      /* Serial bits clocked per controller poll */
+
+/* OAM entry layout & hardware sprite constants */
+#define NES_OAM_OFF_Y                   0u      /* Sprite byte +0: screen Y minus 1 */
+#define NES_OAM_OFF_TILE                1u      /* Sprite byte +1: CHR tile index */
+#define NES_OAM_OFF_ATTR                2u      /* Sprite byte +2: palette/priority/flip */
+#define NES_OAM_OFF_X                   3u      /* Sprite byte +3: screen X position */
+#define NES_OAM_ENTRY_BYTES             4u      /* Bytes per OAM sprite slot */
+#define NES_OAM_OFFSCREEN_Y             0xF4u   /* Hidden sprite Y coordinate below screen */
+#define NES_OAM_LAST_BYTE               0xFFu   /* Final byte offset in 256-byte OAM page */
+#define NES_OAM_PAGE_SIZE               0x100u  /* Full 256-byte OAM shadow buffer size */
+#define NES_TILE_PX                     8u      /* Pixels per NES 8x8 tile step */
+#define OAM_ATTR_LOW_NIBBLE_MASK        0x0Fu   /* Entity attribute low bits (palette/state) */
+#define OAM_ATTR_FLIP_PAL_MASK          0xC3u   /* Keeps H/V flip (bits 6-7) + palette (0-1) */
+#define OAM_ATTR_BASE_MASK              0xF3u   /* Clears bits 2-3 before merging tile attr */
+
+/* Attribute table & bank/ZP address constants */
+#define NES_NT0_ATTR_TABLE_HI           0x23u   /* Nametable 0 attribute table ($23C0) hi */
+#define NES_NT0_ATTR_TABLE_LO           0xC0u   /* Nametable 0 attribute table ($23C0) lo */
+#define NES_PRG_BANKED_WINDOW_BASE      0x8000u /* UNROM switchable PRG-ROM bank window */
+#define NES_ZP_PTR0_ADDR                0x80u   /* Zero-page pointer 0 ($0080/$0081) */
+#define NES_ZP_VRAM_DEST_PTR_ADDR       0x92u   /* Zero-page VRAM destination pointer ($0092/$0093) */
+#define NES_PRG_BANK_TABLE_LO_ADDR      0x8001u /* Banked PRG-ROM pointer table low-byte base */
+#define NES_PRG_BANK_TABLE_HI_ADDR      0x8002u /* Banked PRG-ROM pointer table high-byte base */
+#define NES_PPU_MASK_BG_SPR_MASK        ((uint8_t)(PPU_MASK_SHOW_BG | PPU_MASK_SHOW_SPR))
+#define NES_PPU_MASK_GAMEPLAY_DEFAULT   ((uint8_t)(PPU_MASK_BG_LEFT_8PX | PPU_MASK_SPR_LEFT_8PX | PPU_MASK_SHOW_BG | PPU_MASK_SHOW_SPR))
+
 #endif /* MG_SCHEMAS_NES_HARDWARE_H */

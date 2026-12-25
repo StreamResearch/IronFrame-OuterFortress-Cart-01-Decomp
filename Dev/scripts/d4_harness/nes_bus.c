@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "metalgear_globals.h"
+#include "ironframe_globals.h"
 #include "nes_bus.h"
 
 u8 g_nes_wram[2048] = {0};

@@ -86,7 +86,7 @@ def _materialize_d1_raw(paths: ncc.TrackPaths, dst: Path) -> dict[str, Any]:
 
 
 def _materialize_d2_structured(paths: ncc.TrackPaths, dst: Path, tools_dir: Path | None) -> dict[str, Any]:
-    if dst.is_dir() and sum(1 for _ in dst.rglob("*.c")) == 68 and (dst / "include" / "metalgear_globals.h").is_file():
+    if dst.is_dir() and sum(1 for _ in dst.rglob("*.c")) == 68 and (dst / "include" / "ironframe_globals.h").is_file():
         _rewrite_tree_paths(dst)
         return {"path": str(dst), "cFileCount": 68, "preserved": True}
     ts = _heartbeat(0.0, "Materializing D2_Structured...", force=True)

@@ -23,10 +23,11 @@ typedef enum MgAudioChannelId {
 
 /* Sound / music command codes passed in A to sub_99a8 (BANK_06) */
 typedef enum MgSoundCommandId {
-    MG_SND_NONE          = 0x00,
-    MG_SND_PAUSE_CHIME   = 0x33, /* Called in sub_ff5d on Start pause */
-    MG_SND_GAME_START    = 0x3D, /* Called in sub_c189 on mode 1 start */
-    MG_SND_PLAYER_DEATH  = 0x61  /* Called in sub_d862 when $6D HP == 0 */
+    MG_SND_NONE              = 0x00,
+    MG_SND_PAUSE_CHIME       = 0x33, /* Called in sub_ff5d on Start pause */
+    MG_SND_DIALOG_TEXT_BLIP  = 0x36, /* Typewriter blip per printed dialog glyph */
+    MG_SND_GAME_START        = 0x3D, /* Called in sub_c189 on mode 1 start */
+    MG_SND_PLAYER_DEATH      = 0x61  /* Called in sub_d862 when $6D HP == 0 */
 } MgSoundCommandId;
 
 /* Channel status bitflags in $03AA,X (checked against #$41 in sub_9202) */

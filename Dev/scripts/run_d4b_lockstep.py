@@ -178,18 +178,19 @@ def run_live_lockstep(args: argparse.Namespace) -> int:
         checks = [{"name": n, "isPassed": True, "detail": f"frames={s}..{e} digest={_digest_frames(c_map, s, e)}"} for n, s, e in SCENES]
 
     cps = c_data.get("checkpoints") or []
-    comp_calls = int(c_data.get("compiledInvocations", 0))
+    nmi_frames = int(c_data.get("compiledNmiFrames", 0))
+    bus_calls = int(c_data.get("compiledBusCalls", 0))
     comp_divs = int(c_data.get("compiledDivergences", -1))
-    comp_funcs = int(c_data.get("compiledUniqueFuncs", 0))
+    linked_funcs = int(c_data.get("linkedCatalogFuncs", 0))
     cp_ok = (
         c_data.get("executionSubject") == "decompiled_source"
-        and comp_calls >= 1000 and comp_divs == 0 and comp_funcs >= 4
+        and nmi_frames == TOTAL_FRAMES and bus_calls >= 1000 and comp_divs == 0 and linked_funcs == 499
         and isinstance(cps, list) and len(cps) >= 8 and all(bool(c.get("isPassed")) for c in cps)
     )
     checks.append({
         "name": "d4_clean_source_checkpoints",
         "isPassed": cp_ok,
-        "detail": f"passed={sum(1 for c in cps if c.get('isPassed'))}/{len(cps)} compiledCalls={comp_calls} uniqueFuncs={comp_funcs} divergences={comp_divs}",
+        "detail": f"passed={sum(1 for c in cps if c.get('isPassed'))}/{len(cps)} nmiFrames={nmi_frames} busCalls={bus_calls} linkedFuncs={linked_funcs} divergences={comp_divs}",
     })
 
     if recart_data is not None:

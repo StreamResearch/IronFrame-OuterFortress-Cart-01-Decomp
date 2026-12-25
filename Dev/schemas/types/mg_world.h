@@ -96,4 +96,71 @@ typedef struct MgRoomScratchBlock {
     uint8_t bytes[46]; /* +0x00: ZP $3F-$6C (0x2E bytes cleared on room init) */
 } MgRoomScratchBlock; /* 0x2E (46 bytes) */
 
+/* Entity pool, metasprite header flags, and OAM sprite-cycling constants */
+#define MG_ENTITY_POOL_SLOTS            0x20u /* Total entity slots ($0300-$031F) */
+#define MG_META_MODE_GRID               0xC0u /* Header bits 6+7 set: N x N tile grid */
+#define MG_META_FLAG_TILE_ORDER         0x80u /* Column tile index increment direction */
+#define MG_META_FLAG_EXPLICIT_XY        0x40u /* Per-sprite X/Y/tile stream layout */
+#define MG_META_COUNT_MASK              0x3Fu /* Low 6 bits: sprite count or grid size */
+#define MG_META_COLS_PER_ROW            0x02u /* Two 8px columns per standard strip row */
+#define MG_OAM_SHUFFLE_ALT_MODE         0x04u /* g_room_init_mode using alternate shuffle step */
+#define MG_OAM_SHUFFLE_STEP_ALT         0x4Cu /* Alternate OAM rotation stride (+19 slots) */
+#define MG_OAM_SHUFFLE_STEP_STD         0xC0u /* Standard OAM rotation stride (+48 slots) */
+
+/* Menu block upload, entity pool size, dialog stream & orbit trig constants */
+#define MG_ADDR_MENU_ALT_ROOM_IDS_TBL   0xC619u /* Room IDs using player state menu override */
+#define MG_MENU_ALT_ROOM_COUNT          5u      /* Count of room IDs in alt-menu table */
+#define MG_MENU_TEXT_BLOCK_BYTES        0x80u   /* Menu text block transfer byte length */
+#define MG_STATUS_ATTR_ROW_BYTES        0x30u   /* Status bar attribute row transfer bytes */
+#define MG_ENTITY_SOA_POOL_BYTES        0x80u   /* Full $0300-$037F SoA entity pool size */
+#define MG_ZP_ACTOR_TABLE_BYTES         0x42u   /* Zero-page actor scratch range ($0098-$00D9) */
+
+#define MG_ROOM_INIT_MODE_DIALOG_A      0x05u   /* Room mode reading dialog text from Bank 1 */
+#define MG_ROOM_INIT_MODE_INTRO_TEXT    0x0Cu   /* Intro text mode suppressing chirp >= tile 9 */
+#define MG_INTRO_MUTE_TILE_THRESHOLD    9u      /* Actor scratch threshold muting intro chirp */
+
+#define MG_DIALOG_ID_HI_BIT             0x80u   /* Selects upper ($BEFA) vs lower ($BDFA) table */
+#define MG_ADDR_DIALOG_PTR_LO_TBL       0xBDFAu /* Lower 128 dialog pointer table (Bank 0) */
+#define MG_ADDR_DIALOG_PTR_HI_TBL       0xBEFAu /* Upper 128 dialog pointer table (Bank 0) */
+#define MG_DIALOG_MODE_IDLE             0u      /* Dialog reader uninitialized / inactive */
+#define MG_DIALOG_MODE_STREAMING        1u      /* Dialog reader streaming active lines */
+#define MG_DIALOG_MODE_END_WAIT         2u      /* Dialog end opcode ($FF) latched */
+#define MG_DIALOG_MODE_PAGE_WAIT        3u      /* Dialog page-break opcode ($FD) latched */
+#define MG_DIALOG_CTRL_END              0xFFu   /* Control byte: terminate dialog stream */
+#define MG_DIALOG_CTRL_NEWLINE          0xFEu   /* Control byte: load next line PPU address */
+#define MG_DIALOG_CTRL_PAGE_BREAK       0xFDu   /* Control byte: pause for page advance */
+#define MG_VRAM_PKT_END_SENTINEL        0xFFu   /* NMI VRAM packet terminator byte */
+
+#define MG_ADDR_TRIG_SIN_TBL_PTR        0xC8ACu /* Fixed-ROM pointer to 64-entry sine LUT */
+#define MG_ADDR_TRIG_COS_TBL_PTR        0xC8EEu /* Fixed-ROM pointer to 64-entry cosine LUT */
+#define MG_TRIG_QUADRANT_STEPS          0x40u   /* Angle steps per 90-degree quadrant (64/256) */
+
+/* PPU RLE preset, VRAM queue, and chunked CHR-RAM stream constants */
+#define MG_ROOM_CHR_STREAM_BASE_A       0x0Cu   /* Base CHR tile stream ID for bank bit 0 == 0 */
+#define MG_ROOM_CHR_STREAM_BASE_B       0x0Fu   /* Base CHR tile stream ID for bank bit 0 == 1 */
+#define MG_PPU_RLE_END_SENTINEL         0xFFu   /* End-of-packet sentinel in preset RLE stream */
+#define MG_PPU_RLE_SET_ADDR_OP          0x7Fu   /* Reload 16-bit PPU destination address */
+#define MG_PPU_RLE_LITERAL_FLAG         0x80u   /* High bit set: literal copy; clear: fill run */
+#define MG_PPU_RLE_LEN_MASK             0x7Fu   /* 7-bit run/literal length mask */
+#define MG_VRAM_QUEUE_OP_END            0xFFu   /* Terminate tile stream without flushing tail */
+#define MG_VRAM_QUEUE_OP_FLUSH_END      0xFEu   /* Append $FF/$00 terminator and finish */
+#define MG_VRAM_QUEUE_OP_NEXT_PKT       0xFDu   /* Close current packet and open next header */
+#define MG_VRAM_QUEUE_PKT_HDR_FLAG      0x01u   /* Leading packet header byte in VRAM queue */
+#define MG_VRAM_QUEUE_BLANK_STREAM_BIT  0x80u   /* Stream ID high bit: zero payload after header */
+#define MG_VRAM_QUEUE_HDR_PASS_BYTES    2u      /* Leading address bytes preserved when blanking */
+#define MG_CHR_STREAM_IDLE              0xFFu   /* Chunked CHR/nametable uploader idle sentinel */
+#define MG_CHR_STREAM_CHUNK_BYTES       96u     /* Max bytes streamed per chunked VBlank slice ($60) */
+#define MG_CHR_STREAM_HDR_BYTES         4u      /* 4-byte stream header (ppu_hi/lo, len_hi/lo) */
+#define MG_ADDR_INLINE_PPU_FILL_PKT     0xD57Du /* Inline PPU fill packet address in fixed ROM */
+
+/* Room bank/tileset bitmasks and preset PPU layout offsets */
+#define MG_ROOM_BANK_SELECT_BIT0        0x01u   /* Bit 0 of room bank table: selects CHR base A vs B */
+#define MG_ROOM_BANK_MASK               0x03u   /* 2-bit PRG bank selector field in room bank table */
+#define MG_ROOM_CHR_SLOT_MASK           0x03u   /* 2-bit CHR slot selector (bits 6-7 of meta index) */
+#define MG_ROOM_TILESET_IDX_MASK        0x1Fu   /* 5-bit tileset table index (bits 0-4 of meta index) */
+#define MG_VRAM_STREAM_HUD_INIT         0x15    /* Gameplay HUD initial tile stream ID */
+#define MG_PPU_LAYOUT_RESET_OFF         0u      /* Preset PPU layout offset: screen reset */
+#define MG_PPU_LAYOUT_HUD_OFF           2u      /* Preset PPU layout offset: gameplay HUD */
+#define MG_PPU_LAYOUT_DEFAULT_OFF       4u      /* Preset PPU layout offset: default screen layout */
+
 #endif /* MG_SCHEMAS_MG_WORLD_H */
